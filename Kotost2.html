@@ -28,6 +28,23 @@
             overflow: hidden;
         }
 
+        /* --- ЛЕТАЮЩИЙ КОТ --- */
+        #flying-cat {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            background: #000;
+            box-shadow: 0 0 15px rgba(255, 127, 0, 0.5);
+            z-index: 9999;
+            pointer-events: none; /* Чтобы он не мешал кликать */
+            transition: top 2s ease-in-out, left 2s ease-in-out, transform 0.5s;
+            object-fit: cover;
+            top: 50px;
+            left: 50px;
+        }
+
         /* --- БОКОВАЯ ПАНЕЛЬ --- */
         #sidebar {
             width: 260px;
@@ -60,7 +77,7 @@
         }
 
         /* --- ОСНОВНАЯ ОБЛАСТЬ --- */
-        #main { flex: 1; display: flex; flex-direction: column; height: 100%; }
+        #main { flex: 1; display: flex; flex-direction: column; height: 100%; position: relative; }
         header {
             background-color: var(--panel); padding: 12px 15px;
             display: flex; align-items: center;
@@ -70,7 +87,7 @@
             display: none; background: none; border: none; color: var(--gold);
             font-size: 26px; margin-right: 15px; cursor: pointer;
         }
-        header img {
+        header img.logo {
             width: 36px; height: 36px; margin-right: 10px;
             border-radius: 50%; background: #000; object-fit: cover;
         }
@@ -97,7 +114,7 @@
         }
         .error-msg { color: var(--red); font-size: 13px; text-align: center; }
 
-        /* Стили для кода и картинок */
+        /* Стили для кода */
         .code-container {
             background: #0a0502; border: 1px solid var(--border);
             border-radius: 8px; margin: 10px 0; overflow: hidden;
@@ -121,16 +138,6 @@
             border: 2px solid var(--accent);
         }
 
-        /* Спойлер для размышлений */
-        details.reasoning {
-            background: #110a03; border: 1px dashed var(--gold);
-            border-radius: 8px; padding: 10px; margin-bottom: 10px;
-            font-size: 13px; color: #aaa;
-        }
-        details.reasoning summary {
-            cursor: pointer; color: var(--gold); font-weight: bold;
-        }
-
         /* Поле ввода */
         .input-area {
             background-color: var(--panel);
@@ -149,14 +156,8 @@
             font-size: 20px; cursor: pointer; padding: 5px;
         }
         .tool-btn:hover { color: var(--accent); }
-        .toggle-reasoning {
-            display: flex; align-items: center; gap: 5px; cursor: pointer;
-        }
-        .toggle-reasoning input { accent-color: var(--accent); width: 16px; height: 16px; }
 
-        .input-row {
-            display: flex; gap: 10px; align-items: flex-end;
-        }
+        .input-row { display: flex; gap: 10px; align-items: flex-end; }
 
         textarea {
             flex: 1; background-color: #0a0502; color: var(--text);
@@ -176,17 +177,20 @@
         }
         #send-btn:disabled { background-color: #555; color: #888; }
 
-        /* --- АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ --- */
         @media (max-width: 768px) {
             #sidebar { position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; transform: translateX(-100%); }
             #sidebar.open { transform: translateX(0); }
             #overlay.show { display: block; }
             #menu-btn { display: block; }
             .message { max-width: 95%; }
+            #flying-cat { width: 40px; height: 40px; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Летающий кот -->
+    <img id="flying-cat" src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Кот">
 
     <div id="overlay" onclick="toggleSidebar()"></div>
 
@@ -200,7 +204,7 @@
     <div id="main">
         <header>
             <button id="menu-btn" onclick="toggleSidebar()">☰</button>
-            <img src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость">
+            <img class="logo" src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость">
             <h1>Котость ИИ</h1>
         </header>
 
@@ -213,9 +217,6 @@
                     <button class="tool-btn" onclick="generateImage()" title="Сгенерировать картинку">🎨</button>
                     <input type="file" id="file-input" style="display: none;" accept=".py,.txt,.html,.js,.css,.json,.md" onchange="handleFileUpload(event)">
                 </div>
-                <label class="toggle-reasoning">
-                    <input type="checkbox" id="reasoning-checkbox"> 🧠 Рассуждать (медленно, умно)
-                </label>
             </div>
             
             <div class="input-row">
@@ -226,7 +227,35 @@
     </div>
 
     <script>
-        const API_URL = "https://text.pollinations.ai/openai";
+        // --- ЛОГИКА ЛЕТАЮЩЕГО КОТА ---
+        const flyingCat = document.getElementById('flying-cat');
+        let catDir = 1; // 1 - вправо, -1 - влево
+
+        function moveCat() {
+            // Случайные координаты в пределах экрана
+            const maxX = window.innerWidth - 80;
+            const maxY = window.innerHeight - 80;
+            
+            const newX = Math.max(10, Math.floor(Math.random() * maxX));
+            const newY = Math.max(10, Math.floor(Math.random() * maxY));
+
+            // Поворачиваем кота в сторону движения
+            if (newX > parseInt(flyingCat.style.left || 0)) {
+                catDir = -1; // Смотрит влево, если летит вправо (отзеркаливаем картинку, если нужно)
+                flyingCat.style.transform = 'scaleX(-1)';
+            } else {
+                catDir = 1;
+                flyingCat.style.transform = 'scaleX(1)';
+            }
+
+            flyingCat.style.left = newX + 'px';
+            flyingCat.style.top = newY + 'px';
+        }
+
+        // Кот летает каждые 2.5 секунды
+        setInterval(moveCat, 2500);
+
+        // --- ОСТАЛЬНАЯ ЛОГИКА ---
         const IMG_URL = "https://image.pollinations.ai/prompt/";
         const CAT_SOUND_URL = "https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/meow.wav";
         
@@ -236,7 +265,6 @@
         const chatList = document.getElementById('chat-list');
         const sidebar = document.getElementById('sidebar');
         const overlay = document.getElementById('overlay');
-        const reasoningCheckbox = document.getElementById('reasoning-checkbox');
 
         const meowSound = new Audio(CAT_SOUND_URL);
         function playMeow() {
@@ -244,7 +272,6 @@
             meowSound.play().catch(e => {});
         }
 
-        // --- ЧАТЫ ---
         let chats = JSON.parse(localStorage.getItem('kotost_chats')) || [];
         let currentChatId = null;
 
@@ -276,12 +303,10 @@
             currentChatId = id;
             const chat = chats.find(c => c.id === id);
             if (!chat) return;
-
             chatBox.innerHTML = '';
             chat.messages.forEach(msg => {
-                renderMessage(msg.role === 'user' ? 'user' : 'bot', msg.content, msg.reasoning);
+                renderMessage(msg.role === 'user' ? 'user' : 'bot', msg.content);
             });
-
             renderChatList();
             if (window.innerWidth <= 768 && sidebar.classList.contains('open')) toggleSidebar();
         }
@@ -297,23 +322,13 @@
             });
         }
 
-        // --- ОТРИСОВКА СООБЩЕНИЙ С КОДОМ И КАРТИНКАМИ ---
-        function renderMessage(sender, text, reasoningText = null) {
+        function renderMessage(sender, text) {
             const msgDiv = document.createElement('div');
             msgDiv.classList.add('message', sender === 'user' ? 'user-msg' : 'bot-msg');
-
-            // Если есть рассуждения, добавляем спойлер
-            if (reasoningText) {
-                const details = document.createElement('details');
-                details.className = 'reasoning';
-                details.innerHTML = `<summary>🧠 Показать размышления</summary><div style="white-space: pre-wrap; margin-top:10px;">${reasoningText}</div>`;
-                msgDiv.appendChild(details);
-            }
 
             const contentDiv = document.createElement('div');
             contentDiv.style.whiteSpace = 'pre-wrap';
             
-            // Парсим Markdown-блоки кода и картинки
             let htmlText = text
                 .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
                 .replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
@@ -323,7 +338,6 @@
                     if (lang === 'html') {
                         runBtn = `<button onclick="runHtml(document.getElementById('${id}').textContent)">▶ Запустить</button>`;
                     }
-                    // Используем encodeURIComponent для безопасной передачи кода в кнопки
                     return `
                     <div class="code-container">
                         <div class="code-header">
@@ -345,7 +359,6 @@
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
-        // Глобальные функции для кнопок кода
         window.copyCode = function(code) {
             navigator.clipboard.writeText(code).then(() => alert("Код скопирован!"));
         };
@@ -365,7 +378,6 @@
             win.document.close();
         };
 
-        // --- ЗАГРУЗКА ФАЙЛОВ ---
         function handleFileUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -379,9 +391,8 @@
             reader.readAsText(file);
         }
 
-        // --- ГЕНЕРАЦИЯ КАРТИНОК ---
         function generateImage() {
-            const prompt = prompt("Что нарисовать? (например: кот в шапке)");
+            const prompt = prompt("Что нарисовать?");
             if (!prompt) return;
 
             if (!currentChatId) createNewChat();
@@ -399,15 +410,43 @@
             playMeow();
         }
 
-        // --- ОТПРАВКА СООБЩЕНИЙ ---
+        // --- БЕЗОПАСНАЯ ОТПРАВКА ЗАПРОСОВ (2 Сервера + задержка) ---
+        async function fetchAI(messages) {
+            // Сервер 1: LLM7 (хорош для кода)
+            try {
+                const res1 = await fetch("https://api.llm7.io/v1/chat/completions", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' },
+                    body: JSON.stringify({ model: 'gpt-4o-mini', messages })
+                });
+                if (res1.ok) {
+                    const data = await res1.json();
+                    return data.choices[0].message.content;
+                }
+            } catch (e) { console.log("LLM7 упал, пробуем Pollinations..."); }
+
+            // Небольшая пауза перед вторым сервером
+            await new Promise(r => setTimeout(r, 1500));
+
+            // Сервер 2: Pollinations
+            const res2 = await fetch("https://text.pollinations.ai/openai", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Referer': 'https://google.com' },
+                body: JSON.stringify({ model: 'openai', messages })
+            });
+            if (res2.ok) {
+                const data = await res2.json();
+                return data.choices[0].message.content;
+            }
+            throw new Error("Все сервера перегружены. Подожди 5 секунд.");
+        }
+
         async function sendMessage() {
             const prompt = userInput.value.trim();
             if (!prompt) return;
 
             if (!currentChatId) createNewChat();
             const currentChat = chats.find(c => c.id === currentChatId);
-
-            const useReasoning = reasoningCheckbox.checked;
 
             userInput.disabled = true;
             sendBtn.disabled = true;
@@ -427,35 +466,19 @@
 
             try {
                 const apiMessages = [
-                    { role: 'system', content: 'Ты — Котость, дружелюбный кот-программист. Отвечай по-русски, иногда вставляй "мяу". Если просят код, ОБЯЗАТЕЛЬНО оборачивай его в ```язык ... ```. Если просят нарисовать картинку, возвращай markdown ![описание](https://image.pollinations.ai/prompt/описание).' },
-                    ...currentChat.messages.slice(-10)
+                    { role: 'system', content: 'Ты — Котость, дружелюбный кот-программист. Отвечай по-русски, иногда вставляй "мяу". Если просят код, ОБЯЗАТЕЛЬНО оборачивай его в ```язык ... ```. Если просят сайт, пиши HTML полностью.' },
+                    ...currentChat.messages.slice(-8)
                 ];
 
-                const payload = {
-                    model: useReasoning ? 'deepseek-reasoning' : 'openai',
-                    messages: apiMessages
-                };
+                const aiText = await fetchAI(apiMessages);
 
-                const response = await fetch(API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
-
-                const data = await response.json();
-                const messageObj = data.choices[0].message;
-                const aiText = messageObj.content;
-                const reasoningText = messageObj.reasoning_content || null;
-
-                renderMessage('bot', aiText, reasoningText);
-                currentChat.messages.push({ role: 'assistant', content: aiText, reasoning: reasoningText });
+                renderMessage('bot', aiText);
+                currentChat.messages.push({ role: 'assistant', content: aiText });
                 saveChats();
                 playMeow();
 
             } catch (error) {
-                renderMessage('bot', "Мяу... Ошибка сети: " + error.message);
+                renderMessage('bot', "Мяу... " + error.message);
             } finally {
                 userInput.disabled = false;
                 sendBtn.disabled = false;
@@ -473,6 +496,9 @@
 
         if (chats.length === 0) createNewChat();
         else switchChat(chats[0].id);
+        
+        // Первый полет кота
+        setTimeout(moveCat, 500);
     </script>
 </body>
 </html>
