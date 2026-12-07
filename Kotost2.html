@@ -26,7 +26,7 @@
             height: 100vh;
             height: 100dvh;
             overflow: hidden;
-            word-break: break-word; /* Защита от баганой строки */
+            word-break: break-word;
         }
 
         /* --- ЛЕТАЮЩИЙ КОТ --- */
@@ -49,7 +49,6 @@
         }
         #sidebar-header { padding: 15px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
         
-        /* Переключатель режимов */
         .mode-toggle { display: flex; gap: 5px; background: #0a0502; padding: 4px; border-radius: 8px; }
         .mode-btn {
             flex: 1; background: none; border: none; color: #aaa;
@@ -115,11 +114,10 @@
             border: 1px solid var(--border); width: 100%;
         }
 
-        /* Блок кода (исправлен) */
+        /* Блок кода */
         .code-container {
             background: #0a0502; border: 1px solid var(--border);
-            border-radius: 8px; margin: 10px 0; overflow: hidden;
-            max-width: 100%;
+            border-radius: 8px; margin: 10px 0; overflow: hidden; max-width: 100%;
         }
         .code-header {
             background: #1a1005; padding: 8px 12px; display: flex; flex-wrap: wrap;
@@ -136,9 +134,55 @@
         pre { margin: 0; padding: 12px; overflow-x: auto; max-width: 100%; }
         code { font-family: 'Consolas', monospace; font-size: 13px; color: #4ade80; }
         
+        /* --- КАРТИНКИ И ВОДЯНОЙ ЗНАК --- */
+        .image-wrapper {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-start;
+            position: relative; /* Для водяного знака */
+            width: fit-content;
+        }
         .generated-image {
-            max-width: 100%; border-radius: 8px; margin-top: 10px;
-            border: 2px solid var(--accent); display: block;
+            max-width: 100%; 
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+            display: block;
+        }
+        /* Наш кастомный водяной знак */
+        .watermark {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            pointer-events: none;
+            border: 1px solid var(--accent);
+            text-shadow: 1px 1px 2px black;
+            letter-spacing: 1px;
+        }
+        .download-img-btn {
+            background: var(--panel);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .download-img-btn:hover {
+            background: var(--gold);
+            color: #000;
         }
 
         /* Поле ввода */
@@ -157,7 +201,7 @@
             border: 1px solid var(--border); border-radius: 20px;
             padding: 12px 15px; font-family: 'Consolas', monospace;
             font-size: 16px; resize: none; height: 46px; max-height: 120px;
-            outline: none; min-width: 0; /* Защита от разрыва */
+            outline: none; min-width: 0;
         }
         textarea:focus { border-color: var(--accent); }
 
@@ -249,16 +293,15 @@
         const btnText = document.getElementById('mode-text-btn');
         const btnImg = document.getElementById('mode-img-btn');
 
-        // Глобальное хранилище кода для кнопок
         let codeStore = {};
         let codeCounter = 0;
 
-        let chats = JSON.parse(localStorage.getItem('kotost_chats_v2')) || [];
+        let chats = JSON.parse(localStorage.getItem('kotost_chats_v3')) || [];
         let currentChatId = null;
-        let currentMode = 'text'; // 'text' или 'image'
+        let currentMode = 'text';
 
         function saveChats() {
-            localStorage.setItem('kotost_chats_v2', JSON.stringify(chats));
+            localStorage.setItem('kotost_chats_v3', JSON.stringify(chats));
             renderChatList();
         }
 
@@ -277,7 +320,6 @@
                 btnImg.classList.add('active'); btnText.classList.remove('active');
             }
             
-            // Ищем последний чат этого режима, если нет — создаем
             const modeChats = chats.filter(c => c.type === mode);
             if (modeChats.length > 0) {
                 switchChat(modeChats[0].id);
@@ -310,7 +352,6 @@
             const chat = chats.find(c => c.id === id);
             if (!chat) return;
 
-            // Принудительно включаем режим чата
             currentMode = chat.type || 'text';
             if (currentMode === 'text') {
                 btnText.classList.add('active'); btnImg.classList.remove('active');
@@ -328,7 +369,6 @@
 
         function renderChatList() {
             chatList.innerHTML = '';
-            // Показываем только чаты текущего режима
             chats.filter(c => c.type === currentMode).forEach(chat => {
                 const div = document.createElement('div');
                 div.className = `chat-item ${chat.id === currentChatId ? 'active' : ''}`;
@@ -349,8 +389,7 @@
                 .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
                 .replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
                     const id = 'code_' + (codeCounter++);
-                    codeStore[id] = code; // Сохраняем код в память
-                    
+                    codeStore[id] = code;
                     const langName = lang || 'text';
                     let runBtn = lang === 'html' ? `<button onclick="runHtml('${id}')">▶ Запустить</button>` : '';
                     
@@ -367,7 +406,17 @@
                         <pre><code id="${id}">${code}</code></pre>
                     </div>`;
                 })
-                .replace(/!\[(.*?)\]\((.*?)\)/g, '<img src="$2" alt="$1" class="generated-image">');
+                // Парсим картинки и сразу оборачиваем в контейнер с водяным знаком и кнопкой
+                .replace(/!\[(.*?)\]\((.*?)\)/g, (match, alt, url) => {
+                    return `
+                    <div class="image-wrapper">
+                        <div style="position: relative; display: inline-block;">
+                            <img src="${url}" alt="${alt}" class="generated-image">
+                            <div class="watermark">Котость ИИ</div>
+                        </div>
+                        <a href="${url}" target="_blank" download="kotost_image.jpg" class="download-img-btn">⬇ Скачать картинку</a>
+                    </div>`;
+                });
             
             contentDiv.innerHTML = htmlText;
             msgDiv.appendChild(contentDiv);
@@ -375,7 +424,7 @@
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
-        // Функции для кнопок (безопасные)
+        // Безопасные функции для кнопок
         window.copyCode = function(id) {
             navigator.clipboard.writeText(codeStore[id]).then(() => alert("Код скопирован!"));
         };
@@ -448,11 +497,16 @@
             // --- РЕЖИМ КАРТИНОК ---
             if (currentChat.type === 'image') {
                 try {
-                    const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&nologo=true`;
+                    // УЛУЧШЕНИЕ ПРОМТА И ОТКЛЮЧЕНИЕ ЛОГОТИПА
+                    // Добавляем слова для исправления анатомии (глаза, лапы)
+                    const enhancedPrompt = `${prompt}, masterpiece, best quality, highly detailed, realistic anatomy, perfect symmetrical paws, beautiful detailed eyes`;
+                    
+                    // nologo=true убирает стандартную надпись pollinations.ai
+                    const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(enhancedPrompt)}?width=1024&height=1024&nologo=true`;
                     const markdownImg = `![${prompt}](${imgUrl})`;
                     
-                    // Небольшая задержка для имитации генерации
-                    await new Promise(r => setTimeout(r, 2000));
+                    // Имитация загрузки
+                    await new Promise(r => setTimeout(r, 1500));
                     
                     renderMessage('bot', `Мяу! Вот твоя картинка:\n${markdownImg}`);
                     currentChat.messages.push({ role: 'assistant', content: markdownImg });
@@ -490,7 +544,6 @@
             if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
         });
 
-        // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАХОДЕ: Всегда открываем новый текстовый чат
         window.onload = () => {
             setMode('text');
             createNewChat('text');
