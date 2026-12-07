@@ -6,227 +6,80 @@
     <meta name="theme-color" content="#1a1005">
     <title>Котость ИИ</title>
     <style>
-        :root {
-            --bg: #1a1005;
-            --panel: #2d1a0a;
-            --text: #ffeedd;
-            --accent: #ff7f00;
-            --red: #d32f2f;
-            --gold: #ffb300;
-            --border: #442a15;
-        }
-
+        :root { --bg: #1a1005; --panel: #2d1a0a; --text: #ffeedd; --accent: #ff7f00; --red: #d32f2f; --gold: #ffb300; --border: #442a15; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; height: 100vh; height: 100dvh; overflow: hidden; word-break: break-word; }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-            word-break: break-word;
-        }
+        /* --- ЭКРАН ВХОДА --- */
+        #auth-screen { position: fixed; inset: 0; background: rgba(0,0,0,0.95); display: flex; justify-content: center; align-items: center; z-index: 10000; backdrop-filter: blur(5px); }
+        .auth-box { background: var(--panel); padding: 30px; border-radius: 16px; border: 2px solid var(--accent); box-shadow: 0 0 20px rgba(255, 127, 0, 0.3); width: 100%; max-width: 360px; text-align: center; }
+        .auth-box h2 { color: var(--gold); margin-bottom: 20px; font-size: 24px; }
+        .auth-box input { width: 100%; padding: 12px; margin-bottom: 15px; background: #120b06; border: 1px solid var(--border); color: var(--text); border-radius: 8px; outline: none; font-size: 16px; }
+        .auth-box input:focus { border-color: var(--accent); }
+        .auth-box button { width: 100%; padding: 12px; background: var(--accent); border: none; font-weight: bold; cursor: pointer; border-radius: 8px; color: #000; font-size: 16px; transition: 0.2s; margin-bottom: 10px; }
+        .auth-box button:hover { background: var(--gold); }
+        .auth-box .guest-btn { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .auth-box .guest-btn:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+        .auth-box .sub-btn { background: var(--red); color: white; margin-top: 10px; text-decoration: none; display: block; padding: 12px; border-radius: 8px; font-weight: bold; }
 
         /* --- ЛЕТАЮЩИЙ КОТ --- */
-        #flying-cat {
-            position: fixed;
-            width: 60px; height: 60px;
-            border-radius: 50%; border: 2px solid var(--accent);
-            background: #000; box-shadow: 0 0 15px rgba(255, 127, 0, 0.5);
-            z-index: 9999; pointer-events: none;
-            transition: top 2.5s ease-in-out, left 2.5s ease-in-out, transform 0.3s;
-            object-fit: cover; top: 50px; left: 50px;
-        }
+        #flying-cat { position: fixed; width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--accent); background: #000; box-shadow: 0 0 15px rgba(255, 127, 0, 0.5); z-index: 9999; pointer-events: none; transition: top 2.5s ease-in-out, left 2.5s ease-in-out, transform 0.3s; object-fit: cover; top: 50px; left: 50px; }
 
         /* --- БОКОВАЯ ПАНЕЛЬ --- */
-        #sidebar {
-            width: 260px; background-color: var(--panel);
-            border-right: 2px solid var(--border);
-            display: flex; flex-direction: column;
-            transition: transform 0.3s ease; z-index: 1000;
-        }
+        #sidebar { width: 260px; background-color: var(--panel); border-right: 2px solid var(--border); display: flex; flex-direction: column; transition: transform 0.3s ease; z-index: 1000; }
         #sidebar-header { padding: 15px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
-        
+        .user-panel { background: #120b06; padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; font-size: 14px; color: var(--gold); }
         .mode-toggle { display: flex; gap: 5px; background: #0a0502; padding: 4px; border-radius: 8px; }
-        .mode-btn {
-            flex: 1; background: none; border: none; color: #aaa;
-            padding: 8px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;
-        }
+        .mode-btn { flex: 1; background: none; border: none; color: #aaa; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
         .mode-btn.active { background: var(--accent); color: #000; }
-
-        #new-chat-btn {
-            width: 100%; background-color: var(--accent); color: #000;
-            border: none; padding: 10px; border-radius: 8px;
-            font-weight: bold; font-size: 14px; cursor: pointer;
-        }
-        #chat-list {
-            flex: 1; overflow-y: auto; padding: 10px;
-            display: flex; flex-direction: column; gap: 5px;
-        }
-        .chat-item {
-            padding: 12px; border-radius: 8px; cursor: pointer;
-            color: #ccc; font-size: 14px; display: flex; justify-content: space-between; align-items: center;
-            transition: 0.2s;
-        }
+        #new-chat-btn { width: 100%; background-color: var(--accent); color: #000; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
+        #chat-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
+        .chat-item { padding: 12px; border-radius: 8px; cursor: pointer; color: #ccc; font-size: 14px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
         .chat-item:hover, .chat-item.active { background-color: var(--accent); color: #000; font-weight: bold; }
-        
-        .delete-chat-btn {
-            background: none; border: none; color: var(--red); font-size: 18px; 
-            cursor: pointer; padding: 0 5px; font-weight: bold; transition: 0.2s;
-        }
+        .delete-chat-btn { background: none; border: none; color: var(--red); font-size: 18px; cursor: pointer; padding: 0 5px; font-weight: bold; transition: 0.2s; }
         .delete-chat-btn:hover { color: #fff; }
         .chat-item.active .delete-chat-btn { color: #600; }
-
         .chat-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; margin-right: 5px; }
-        
-        #overlay {
-            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.6); z-index: 999;
-        }
+        #overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 999; }
 
         /* --- ОСНОВНАЯ ОБЛАСТЬ --- */
         #main { flex: 1; display: flex; flex-direction: column; height: 100%; width: 100%; position: relative; min-width: 0; }
-        header {
-            background-color: var(--panel); padding: 12px 15px;
-            display: flex; align-items: center;
-            border-bottom: 2px solid var(--accent); flex-shrink: 0;
-        }
-        #menu-btn {
-            display: none; background: none; border: none; color: var(--gold);
-            font-size: 26px; margin-right: 15px; cursor: pointer;
-        }
-        header img.logo {
-            width: 36px; height: 36px; margin-right: 10px;
-            border-radius: 50%; background: #000; object-fit: cover;
-        }
+        header { background-color: var(--panel); padding: 12px 15px; display: flex; align-items: center; border-bottom: 2px solid var(--accent); flex-shrink: 0; }
+        #menu-btn { display: none; background: none; border: none; color: var(--gold); font-size: 26px; margin-right: 15px; cursor: pointer; }
+        header img.logo { width: 36px; height: 36px; margin-right: 10px; border-radius: 50%; background: #000; object-fit: cover; }
         header h1 { font-size: 18px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .limit-badge { margin-left: auto; background: var(--red); color: white; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
 
-        #chat-box {
-            flex: 1; padding: 15px; overflow-y: auto; overflow-x: hidden;
-            display: flex; flex-direction: column; gap: 15px;
-        }
-
-        .message {
-            max-width: 90%; padding: 12px 15px; border-radius: 14px;
-            line-height: 1.5; font-size: 15px; word-wrap: break-word;
-            position: relative; width: fit-content;
-        }
-        .user-msg {
-            background-color: var(--accent); color: #000;
-            align-self: flex-end; border-bottom-right-radius: 4px; font-weight: bold;
-        }
-        .bot-msg {
-            background-color: var(--panel); color: var(--text);
-            align-self: flex-start; border-bottom-left-radius: 4px;
-            border: 1px solid var(--border); width: 100%;
-        }
+        #chat-box { flex: 1; padding: 15px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 15px; }
+        .message { max-width: 90%; padding: 12px 15px; border-radius: 14px; line-height: 1.5; font-size: 15px; word-wrap: break-word; position: relative; width: fit-content; }
+        .user-msg { background-color: var(--accent); color: #000; align-self: flex-end; border-bottom-right-radius: 4px; font-weight: bold; }
+        .bot-msg { background-color: var(--panel); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border); width: 100%; }
 
         /* Блок кода */
-        .code-container {
-            background: #0a0502; border: 1px solid var(--border);
-            border-radius: 8px; margin: 10px 0; overflow: hidden; max-width: 100%;
-        }
-        .code-header {
-            background: #1a1005; padding: 8px 12px; display: flex; flex-wrap: wrap;
-            justify-content: space-between; align-items: center; gap: 10px;
-            font-size: 12px; color: var(--gold); border-bottom: 1px solid var(--border);
-        }
+        .code-container { background: #0a0502; border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; max-width: 100%; }
+        .code-header { background: #1a1005; padding: 8px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--gold); border-bottom: 1px solid var(--border); }
         .code-actions { display: flex; flex-wrap: wrap; gap: 5px; }
-        .code-actions button {
-            background: var(--accent); color: #000; border: none;
-            padding: 4px 10px; border-radius: 4px; cursor: pointer;
-            font-size: 12px; font-weight: bold;
-        }
+        .code-actions button { background: var(--accent); color: #000; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
         .code-actions button:hover { background: var(--gold); }
         pre { margin: 0; padding: 12px; overflow-x: auto; max-width: 100%; }
         code { font-family: 'Consolas', monospace; font-size: 13px; color: #4ade80; }
         
-        /* --- КАРТИНКИ --- */
-        .image-wrapper {
-            margin-top: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            align-items: flex-start;
-            position: relative;
-            width: fit-content;
-        }
-        .generated-image {
-            max-width: 100%; 
-            border-radius: 12px;
-            border: 2px solid var(--border);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            transition: transform 0.3s;
-            display: block;
-        }
-        .watermark {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            background: rgba(0, 0, 0, 0.7);
-            color: var(--accent);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-            pointer-events: none;
-            border: 1px solid var(--accent);
-            text-shadow: 1px 1px 2px black;
-            letter-spacing: 1px;
-        }
-        .download-img-btn {
-            background: var(--panel);
-            color: var(--gold);
-            border: 1px solid var(--gold);
-            padding: 8px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            transition: 0.2s;
-            display: inline-block;
-        }
-        .download-img-btn:hover {
-            background: var(--gold);
-            color: #000;
-        }
+        /* Картинки */
+        .image-wrapper { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; position: relative; width: fit-content; }
+        .generated-image { max-width: 100%; border-radius: 12px; border: 2px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: transform 0.3s; display: block; }
+        .watermark { position: absolute; bottom: 12px; right: 12px; background: rgba(0, 0, 0, 0.7); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; pointer-events: none; border: 1px solid var(--accent); text-shadow: 1px 1px 2px black; letter-spacing: 1px; }
+        .download-img-btn { background: var(--panel); color: var(--gold); border: 1px solid var(--gold); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: bold; transition: 0.2s; display: inline-block; }
+        .download-img-btn:hover { background: var(--gold); color: #000; }
 
-        /* Поле ввода */
-        .input-area {
-            background-color: var(--panel);
-            padding: 10px 15px;
-            padding-bottom: calc(10px + env(safe-area-inset-bottom));
-            display: flex; flex-direction: column; gap: 10px;
-            border-top: 2px solid var(--border); flex-shrink: 0;
-        }
-
-        .model-selector {
-            background: #0a0502; color: var(--gold); border: 1px solid var(--border);
-            padding: 6px 10px; border-radius: 8px; font-size: 13px; outline: none;
-            width: fit-content; cursor: pointer; margin-bottom: 5px;
-        }
-
+        .input-area { background-color: var(--panel); padding: 10px 15px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--border); flex-shrink: 0; }
+        .model-selector { background: #0a0502; color: var(--gold); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 13px; outline: none; width: fit-content; cursor: pointer; margin-bottom: 5px; }
         .input-row { display: flex; gap: 10px; align-items: flex-end; width: 100%; }
-
-        textarea {
-            flex: 1; background-color: #0a0502; color: var(--text);
-            border: 1px solid var(--border); border-radius: 20px;
-            padding: 12px 15px; font-family: 'Consolas', monospace;
-            font-size: 16px; resize: none; height: 46px; max-height: 120px;
-            outline: none; min-width: 0;
-        }
+        textarea { flex: 1; background-color: #0a0502; color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 12px 15px; font-family: 'Consolas', monospace; font-size: 16px; resize: none; height: 46px; max-height: 120px; outline: none; min-width: 0; }
         textarea:focus { border-color: var(--accent); }
-
-        #send-btn {
-            background-color: var(--accent); color: #000;
-            border: none; border-radius: 50%; width: 46px; height: 46px;
-            font-size: 20px; font-weight: bold; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; transition: 0.2s;
-        }
+        #send-btn { background-color: var(--accent); color: #000; border: none; border-radius: 50%; width: 46px; height: 46px; font-size: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.2s; }
         #send-btn:disabled { background-color: #555; color: #888; }
+        .file-label { background: var(--panel); color: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 10px; cursor: pointer; font-size: 18px; height: 46px; display: flex; align-items: center; justify-content: center; }
+        #file-input { display: none; }
 
         @media (max-width: 768px) {
             #sidebar { position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; transform: translateX(-100%); }
@@ -241,12 +94,24 @@
 </head>
 <body>
 
-    <img id="flying-cat" src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Кот">
+    <!-- ЭКРАН ВХОДА -->
+    <div id="auth-screen">
+        <div class="auth-box">
+            <h2>Вход в Котость</h2>
+            <input type="text" id="auth-nick" placeholder="Ник (как в игре)">
+            <input type="password" id="auth-pass" placeholder="Пароль">
+            <button onclick="login()">Войти / Создать</button>
+            <button class="guest-btn" onclick="loginGuest()">Зайти гостем (Лимит 5/час)</button>
+            <a href="https://kotos-ai.trademc.org/" target="_blank" class="sub-btn">💎 Купить подписку</a>
+        </div>
+    </div>
 
+    <img id="flying-cat" src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Кот">
     <div id="overlay" onclick="toggleSidebar()"></div>
 
     <div id="sidebar">
         <div id="sidebar-header">
+            <div class="user-panel" id="user-panel">Загрузка...</div>
             <div class="mode-toggle">
                 <button id="mode-text-btn" class="mode-btn active" onclick="setMode('text')">💬 Текст</button>
                 <button id="mode-img-btn" class="mode-btn" onclick="setMode('image')">🎨 Картинки</button>
@@ -261,6 +126,7 @@
             <button id="menu-btn" onclick="toggleSidebar()">☰</button>
             <img class="logo" src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость">
             <h1>Котость ИИ</h1>
+            <div class="limit-badge" id="limit-badge">Лимит: ...</div>
         </header>
 
         <div id="chat-box"></div>
@@ -268,6 +134,7 @@
         <div class="input-area">
             <select id="model-select" class="model-selector"></select>
             <div class="input-row">
+                <label class="file-label" title="Прикрепить файл">📁<input type="file" id="file-input" accept=".txt,.py,.js,.json,.html"></label>
                 <textarea id="user-input" placeholder="Задай вопрос или опиши картинку..." rows="1" oninput="this.style.height = '';this.style.height = Math.min(this.scrollHeight, 120) + 'px'"></textarea>
                 <button id="send-btn" onclick="sendMessage()">▶</button>
             </div>
@@ -275,6 +142,133 @@
     </div>
 
     <script>
+        // --- КОНФИГУРАЦИЯ ---
+        const FIREBASE = "https://roblox-ab6e1-default-rtdb.firebaseio.com/users";
+        const ADMIN_NICK = "daiilbv";
+        const ADMIN_PASS = "daniil2016";
+        
+        let currentUser = null;
+        let isAdmin = false;
+        let chats = JSON.parse(localStorage.getItem('kotost_chats_v6')) || [];
+        let currentChatId = null;
+        let currentMode = 'text';
+        let codeStore = {};
+        let codeCounter = 0;
+
+        // --- ВРЕМЯ (Защита от перевода часов) ---
+        async function getRealTime() {
+            try {
+                const r = await fetch('https://worldtimeapi.org/api/ip');
+                const d = await r.json();
+                return d.unixtime * 1000;
+            } catch { return Date.now(); }
+        }
+
+        // --- АВТОРИЗАЦИЯ ---
+        async function login() {
+            const n = document.getElementById('auth-nick').value.trim();
+            const p = document.getElementById('auth-pass').value.trim();
+            if(!n || !p) return alert("Заполни поля!");
+
+            // Проверка на Админа
+            if (n === ADMIN_NICK && p === ADMIN_PASS) {
+                isAdmin = true;
+                currentUser = n;
+                startApp();
+                return;
+            }
+
+            const res = await fetch(`${FIREBASE}/${n}.json`);
+            let data = await res.json();
+
+            if (data && data.password !== p) return alert("Неверный пароль!");
+
+            if (!data) {
+                data = { password: p, limit: 5, limit_time: await getRealTime(), sub: 0, role: "user" };
+                await fetch(`${FIREBASE}/${n}.json`, { method: 'PUT', body: JSON.stringify(data) });
+            }
+
+            currentUser = n;
+            startApp();
+        }
+
+        function loginGuest() {
+            currentUser = "guest_" + Math.floor(Math.random() * 99999);
+            isAdmin = false;
+            startApp();
+        }
+
+        function startApp() {
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('user-panel').innerText = `Ник: ${currentUser}`;
+            setMode('text');
+            createNewChat('text');
+            updateLimitUI();
+        }
+
+        // --- ЛИМИТЫ ---
+        async function checkLimit() {
+            if (isAdmin) return true;
+
+            const now = await getRealTime();
+            let limitData = { limit: 5, limit_time: now, sub: 0 };
+
+            if (!currentUser.startsWith("guest_")) {
+                const res = await fetch(`${FIREBASE}/${currentUser}.json`);
+                limitData = await res.json();
+
+                // Проверка подписки
+                if (limitData.sub > now) return true;
+            } else {
+                let gData = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{}');
+                if (!gData.limit_time) gData = { limit: 5, limit_time: now };
+                limitData = gData;
+            }
+
+            // Сброс раз в час
+            if (now - limitData.limit_time > 3600000) {
+                limitData.limit = 5;
+                limitData.limit_time = now;
+                await updateLimitData(limitData);
+            }
+
+            if (limitData.limit <= 0) {
+                alert("Лимит 5 вопросов в час исчерпан! Купите подписку на сайте.");
+                window.open('https://kotos-ai.trademc.org/', '_blank');
+                return false;
+            }
+
+            limitData.limit--;
+            await updateLimitData(limitData);
+            return true;
+        }
+
+        async function updateLimitData(data) {
+            if (!currentUser.startsWith("guest_")) {
+                await fetch(`${FIREBASE}/${currentUser}.json`, { method: 'PATCH', body: JSON.stringify({limit: data.limit, limit_time: data.limit_time}) });
+            } else {
+                localStorage.setItem('kotost_guest_limit', JSON.stringify(data));
+            }
+            updateLimitUI(data);
+        }
+
+        async function updateLimitUI(data = null) {
+            const badge = document.getElementById('limit-badge');
+            if (isAdmin) { badge.innerText = "ADMIN ♾️"; return; }
+            
+            if (!data) {
+                const now = await getRealTime();
+                if (!currentUser.startsWith("guest_")) {
+                    const res = await fetch(`${FIREBASE}/${currentUser}.json`);
+                    data = await res.json();
+                    if (data.sub > now) { badge.innerText = "PREMIUM ✅"; return; }
+                } else {
+                    data = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{"limit":5}');
+                }
+            }
+            badge.innerText = `Лимит: ${data.limit !== undefined ? data.limit : 5}/5`;
+        }
+
         // --- ЛЕТАЮЩИЙ КОТ ---
         const flyingCat = document.getElementById('flying-cat');
         function moveCat() {
@@ -282,12 +276,7 @@
             const maxY = window.innerHeight - 80;
             const newX = Math.max(10, Math.floor(Math.random() * maxX));
             const newY = Math.max(10, Math.floor(Math.random() * maxY));
-
-            if (newX > (parseInt(flyingCat.style.left) || 0)) {
-                flyingCat.style.transform = 'scaleX(-1)';
-            } else {
-                flyingCat.style.transform = 'scaleX(1)';
-            }
+            flyingCat.style.transform = (newX > (parseInt(flyingCat.style.left) || 0)) ? 'scaleX(-1)' : 'scaleX(1)';
             flyingCat.style.left = newX + 'px';
             flyingCat.style.top = newY + 'px';
         }
@@ -305,19 +294,11 @@
         const sidebar = document.getElementById('sidebar');
         const overlay = document.getElementById('overlay');
         const modelSelect = document.getElementById('model-select');
-        
         const btnText = document.getElementById('mode-text-btn');
         const btnImg = document.getElementById('mode-img-btn');
 
-        let codeStore = {};
-        let codeCounter = 0;
-
-        let chats = JSON.parse(localStorage.getItem('kotost_chats_v7')) || [];
-        let currentChatId = null;
-        let currentMode = 'text';
-
         function saveChats() {
-            localStorage.setItem('kotost_chats_v7', JSON.stringify(chats));
+            localStorage.setItem('kotost_chats_v6', JSON.stringify(chats));
             renderChatList();
         }
 
@@ -329,55 +310,30 @@
         }
 
         function updateModelList(mode) {
-            modelSelect.innerHTML = '';
-            if (mode === 'text') {
-                modelSelect.innerHTML = `
-                    <option value="openai">🧠 OpenAI (Баланс)</option>
-                    <option value="openai-fast">⚡ OpenAI Fast (Скорость)</option>
-                    <option value="deepseek-reasoning">🤔 DeepSeek (Рассуждает)</option>
-                `;
-            } else {
-                modelSelect.innerHTML = `
-                    <option value="flux">🎨 Flux (Реалистичные фото)</option>
-                    <option value="turbo">⚡ Turbo (Быстрые картинки)</option>
-                `;
-            }
+            modelSelect.innerHTML = mode === 'text' 
+                ? `<option value="openai">🧠 OpenAI (Баланс)</option><option value="openai-fast">⚡ OpenAI Fast (Скорость)</option><option value="deepseek-reasoning">🤔 DeepSeek (Рассуждает)</option>`
+                : `<option value="flux">🎨 Flux (Реалистичные фото)</option><option value="turbo">⚡ Turbo (Быстрые картинки)</option>`;
         }
 
         function setMode(mode) {
             currentMode = mode;
-            if (mode === 'text') {
-                btnText.classList.add('active'); btnImg.classList.remove('active');
-            } else {
-                btnImg.classList.add('active'); btnText.classList.remove('active');
-            }
-            
+            btnText.classList.toggle('active', mode === 'text'); 
+            btnImg.classList.toggle('active', mode === 'image');
             updateModelList(mode);
-            
             const modeChats = chats.filter(c => c.type === mode);
-            if (modeChats.length > 0) {
-                switchChat(modeChats[0].id);
-            } else {
-                createNewChat(mode);
-            }
-            userInput.placeholder = mode === 'text' ? "Задай вопрос..." : "Опиши картинку (напр. 'кот в космосе')...";
+            if (modeChats.length > 0) switchChat(modeChats[0].id);
+            else createNewChat(mode);
+            userInput.placeholder = mode === 'text' ? "Задай вопрос..." : "Опиши картинку...";
         }
 
         function createNewChat(mode = 'text') {
             const newChat = {
-                id: Date.now().toString(),
-                type: mode,
+                id: Date.now().toString(), type: mode,
                 title: mode === 'text' ? "Новый чат" : "Новый рисунок",
-                messages: [{ 
-                    role: 'assistant', 
-                    content: mode === 'text' ? 'Мяу! Я Котость. Готова помочь! 🎄' : 'Мяу! Опиши, что нарисовать, и я сгенерирую картинку! 🎨' 
-                }]
+                messages: [{ role: 'assistant', content: mode === 'text' ? 'Мяу! Я Котость. Готова помочь! 🎄' : 'Мяу! Опиши, что нарисовать! 🎨' }]
             };
-            chats.unshift(newChat);
-            currentChatId = newChat.id;
-            saveChats();
-            switchChat(newChat.id);
-            
+            chats.unshift(newChat); currentChatId = newChat.id;
+            saveChats(); switchChat(newChat.id);
             if (window.innerWidth <= 768 && sidebar.classList.contains('open')) toggleSidebar();
         }
 
@@ -386,16 +342,10 @@
             if (confirm("Удалить этот чат?")) {
                 chats = chats.filter(c => c.id !== id);
                 if (currentChatId === id) {
-                    const remainingChats = chats.filter(c => c.type === currentMode);
-                    if (remainingChats.length > 0) {
-                        currentChatId = remainingChats[0].id;
-                        switchChat(currentChatId);
-                    } else {
-                        createNewChat(currentMode);
-                    }
-                } else {
-                    saveChats();
-                }
+                    const remaining = chats.filter(c => c.type === currentMode);
+                    if (remaining.length > 0) switchChat(remaining[0].id);
+                    else createNewChat(currentMode);
+                } else saveChats();
             }
         }
 
@@ -403,20 +353,12 @@
             currentChatId = id;
             const chat = chats.find(c => c.id === id);
             if (!chat) return;
-
             currentMode = chat.type || 'text';
-            if (currentMode === 'text') {
-                btnText.classList.add('active'); btnImg.classList.remove('active');
-            } else {
-                btnImg.classList.add('active'); btnText.classList.remove('active');
-            }
+            btnText.classList.toggle('active', currentMode === 'text'); 
+            btnImg.classList.toggle('active', currentMode === 'image');
             updateModelList(currentMode);
-
             chatBox.innerHTML = '';
-            chat.messages.forEach(msg => {
-                renderMessage(msg.role === 'user' ? 'user' : 'bot', msg.content);
-            });
-
+            chat.messages.forEach(msg => renderMessage(msg.role === 'user' ? 'user' : 'bot', msg.content));
             renderChatList();
         }
 
@@ -425,19 +367,7 @@
             chats.filter(c => c.type === currentMode).forEach(chat => {
                 const div = document.createElement('div');
                 div.className = `chat-item ${chat.id === currentChatId ? 'active' : ''}`;
-                
-                const titleSpan = document.createElement('span');
-                titleSpan.className = 'chat-title';
-                titleSpan.textContent = chat.title;
-                
-                const delBtn = document.createElement('button');
-                delBtn.className = 'delete-chat-btn';
-                delBtn.innerHTML = '✕';
-                delBtn.onclick = (e) => deleteChat(chat.id, e);
-                
-                div.appendChild(titleSpan);
-                div.appendChild(delBtn);
-                
+                div.innerHTML = `<span class="chat-title">${chat.title}</span><button class="delete-chat-btn" onclick="deleteChat('${chat.id}', event)">✕</button>`;
                 div.onclick = () => { switchChat(chat.id); if (window.innerWidth <= 768) toggleSidebar(); };
                 chatList.appendChild(div);
             });
@@ -446,41 +376,15 @@
         function renderMessage(sender, text) {
             const msgDiv = document.createElement('div');
             msgDiv.classList.add('message', sender === 'user' ? 'user-msg' : 'bot-msg');
-
             const contentDiv = document.createElement('div');
             contentDiv.style.whiteSpace = 'pre-wrap';
             
-            let htmlText = text
-                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            let htmlText = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
                 .replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
-                    const id = 'code_' + (codeCounter++);
-                    codeStore[id] = code;
-                    const langName = lang || 'text';
-                    let runBtn = lang === 'html' ? `<button onclick="runHtml('${id}')">▶ Запустить</button>` : '';
-                    
-                    return `
-                    <div class="code-container">
-                        <div class="code-header">
-                            <span>${langName.toUpperCase()}</span>
-                            <div class="code-actions">
-                                ${runBtn}
-                                <button onclick="copyCode('${id}')">Копировать</button>
-                                <button onclick="downloadCode('${id}', '${langName}')">Скачать</button>
-                            </div>
-                        </div>
-                        <pre><code id="${id}">${code}</code></pre>
-                    </div>`;
+                    const id = 'code_' + (codeCounter++); codeStore[id] = code;
+                    return `<div class="code-container"><div class="code-header"><span>${lang || 'text'}</span><div class="code-actions">${lang==='html'?`<button onclick="runHtml('${id}')">▶ Запустить</button>`:''}<button onclick="copyCode('${id}')">Копировать</button></div></div><pre><code id="${id}">${code}</code></pre></div>`;
                 })
-                .replace(/!\[(.*?)\]\((.*?)\)/g, (match, alt, url) => {
-                    return `
-                    <div class="image-wrapper">
-                        <div style="position: relative; display: inline-block;">
-                            <img src="${url}" alt="${alt}" class="generated-image">
-                            <div class="watermark">Котость ИИ</div>
-                        </div>
-                        <a href="${url}" target="_blank" download="kotost_image.jpg" class="download-img-btn">⬇ Скачать картинку</a>
-                    </div>`;
-                });
+                .replace(/!\[(.*?)\]\((.*?)\)/g, (match, alt, url) => `<div class="image-wrapper"><div style="position: relative; display: inline-block;"><img src="${url}" class="generated-image"><div class="watermark">Котость ИИ</div></div><a href="${url}" target="_blank" class="download-img-btn">⬇ Скачать</a></div>`);
             
             contentDiv.innerHTML = htmlText;
             msgDiv.appendChild(contentDiv);
@@ -488,149 +392,78 @@
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
-        window.copyCode = function(id) {
-            navigator.clipboard.writeText(codeStore[id]).then(() => alert("Код скопирован!"));
-        };
-        window.downloadCode = function(id, lang) {
-            const blob = new Blob([codeStore[id]], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `code.${lang === 'html' ? 'html' : 'py'}`;
-            a.click();
-            URL.revokeObjectURL(url);
-        };
-        window.runHtml = function(id) {
-            const win = window.open();
-            win.document.open();
-            win.document.write(codeStore[id]);
-            win.document.close();
-        };
+        window.copyCode = (id) => navigator.clipboard.writeText(codeStore[id]).then(() => alert("Скопировано!"));
+        window.runHtml = (id) => { const w = window.open(); w.document.write(codeStore[id]); w.document.close(); };
 
-        // --- УЛУЧШЕННЫЙ FETCH С 3 ПРОВАЙДЕРАМИ ---
         async function fetchAI(messages) {
             const model = modelSelect.value;
-            const lastPrompt = messages[messages.length - 1].content;
-
-            // 1. Пробуем Nexra (бесплатный прокси, отлично работает)
             try {
-                const resNexra = await fetch("https://api.nexra.aryahcr.cc/api/chat/completions", {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        messages: messages,
-                        model: "gpt-4o-mini", // надежная модель
-                        markdown: false
-                    })
-                });
-                if (resNexra.ok) {
-                    const data = await resNexra.json();
-                    if(data.choices && data.choices[0]) return data.choices[0].message.content;
-                }
-            } catch (e) { console.log("Nexra упал..."); }
-
-            // 2. Пробуем LLM7
-            try {
-                const resLlm7 = await fetch("https://api.llm7.io/v1/chat/completions", {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' },
+                const res1 = await fetch("https://api.llm7.io/v1/chat/completions", {
+                    method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' },
                     body: JSON.stringify({ model: 'gpt-4o-mini', messages })
                 });
-                if (resLlm7.ok) {
-                    const data = await resLlm7.json();
-                    return data.choices[0].message.content;
-                }
+                if (res1.ok) return (await res1.json()).choices[0].message.content;
             } catch (e) { console.log("LLM7 упал..."); }
 
-            // 3. Пробуем Pollinations через GET (обход блокировки)
-            try {
-                const encodedPrompt = encodeURIComponent(lastPrompt);
-                const resPoll = await fetch(`https://text.pollinations.ai/${encodedPrompt}?model=${model}`, {
-                    method: 'GET'
-                });
-                if (resPoll.ok) {
-                    return await resPoll.text();
-                }
-            } catch (e) { console.log("Pollinations упал..."); }
-
-            throw new Error("Все сервера ИИ перегружены. Попробуй через 10 секунд.");
+            await new Promise(r => setTimeout(r, 1000));
+            const res2 = await fetch("https://text.pollinations.ai/openai", {
+                method: 'POST', headers: { 'Content-Type': 'application/json', 'Referer': 'https://google.com' },
+                body: JSON.stringify({ model: model, messages })
+            });
+            if (res2.ok) return (await res2.json()).choices[0].message.content;
+            throw new Error("Сервера перегружены.");
         }
 
         async function sendMessage() {
             const prompt = userInput.value.trim();
-            if (!prompt) return;
+            const fileInput = document.getElementById('file-input');
+            
+            if (!prompt && !fileInput.files[0]) return;
+            if (!(await checkLimit())) return; // ПРОВЕРКА ЛИМИТА
 
             if (!currentChatId) createNewChat(currentMode);
             const currentChat = chats.find(c => c.id === currentChatId);
 
-            userInput.disabled = true;
-            sendBtn.disabled = true;
-            sendBtn.textContent = "...";
+            userInput.disabled = true; sendBtn.disabled = true; sendBtn.textContent = "...";
             userInput.style.height = '46px';
 
-            renderMessage('user', prompt);
-            currentChat.messages.push({ role: 'user', content: prompt });
-            
-            if (currentChat.messages.length === 2) {
-                currentChat.title = prompt.substring(0, 25) + (prompt.length > 25 ? '...' : '');
+            let finalPrompt = prompt;
+            if (fileInput.files[0]) {
+                const text = await fileInput.files[0].text();
+                finalPrompt += `\n\n[Прикрепленный файл: ${fileInput.files[0].name}]\n\`\`\`\n${text.substring(0, 1500)}\n\`\`\``;
             }
-            
-            saveChats();
-            userInput.value = '';
-            playMeow();
 
-            // --- РЕЖИМ КАРТИНОК ---
+            renderMessage('user', finalPrompt);
+            currentChat.messages.push({ role: 'user', content: finalPrompt });
+            if (currentChat.messages.length === 2) currentChat.title = (prompt || "Файл").substring(0, 25) + '...';
+            
+            saveChats(); userInput.value = ''; fileInput.value = ''; playMeow();
+
             if (currentChat.type === 'image') {
                 try {
-                    const imageModel = modelSelect.value;
-                    const enhancedPrompt = `${prompt}, masterpiece, best quality, highly detailed, realistic anatomy, perfect symmetrical paws, beautiful detailed eyes, safe for work, wholesome`;
-                    
-                    const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(enhancedPrompt)}?width=1024&height=1024&nologo=true&safe=true&model=${imageModel}`;
+                    const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt + ", masterpiece, best quality")}?width=1024&height=1024&nologo=true&safe=true&model=${modelSelect.value}`;
                     const markdownImg = `![${prompt}](${imgUrl})`;
-                    
                     await new Promise(r => setTimeout(r, 1500));
-                    
                     renderMessage('bot', `Мяу! Вот твоя картинка:\n${markdownImg}`);
                     currentChat.messages.push({ role: 'assistant', content: markdownImg });
-                    saveChats();
-                    playMeow();
-                } catch (error) {
-                    renderMessage('bot', "Мяу... Не удалось нарисовать. Попробуй другой запрос.");
-                } finally {
-                    userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus();
-                }
+                    saveChats(); playMeow();
+                } catch (e) { renderMessage('bot', "Мяу... Не удалось нарисовать."); }
+                finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
                 return;
             }
 
-            // --- РЕЖИМ ТЕКСТА ---
             try {
-                const apiMessages = [
-                    { role: 'system', content: 'Ты — Котость, дружелюбный кот-программист. Отвечай по-русски, иногда вставляй "мяу". Если просят код, оборачивай его в ```язык ... ```.' },
-                    ...currentChat.messages.slice(-8)
-                ];
-
+                const apiMessages = [{ role: 'system', content: 'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу".' }, ...currentChat.messages.slice(-8)];
                 const aiText = await fetchAI(apiMessages);
                 renderMessage('bot', aiText);
                 currentChat.messages.push({ role: 'assistant', content: aiText });
-                saveChats();
-                playMeow();
-
-            } catch (error) {
-                renderMessage('bot', "Мяу... " + error.message);
-            } finally {
-                userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus();
-            }
+                saveChats(); playMeow();
+            } catch (error) { renderMessage('bot', "Мяу... " + error.message); }
+            finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
         }
 
-        userInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
-        });
-
-        window.onload = () => {
-            setMode('text');
-            createNewChat('text');
-            setTimeout(moveCat, 500);
-        };
+        userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+        window.onload = () => setTimeout(moveCat, 500);
     </script>
 </body>
 </html>
