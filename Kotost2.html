@@ -202,7 +202,6 @@
             border-top: 2px solid var(--border); flex-shrink: 0;
         }
 
-        /* Выбор модели */
         .model-selector {
             background: #0a0502; color: var(--gold); border: 1px solid var(--border);
             padding: 6px 10px; border-radius: 8px; font-size: 13px; outline: none;
@@ -242,7 +241,6 @@
 </head>
 <body>
 
-    <!-- Летающий кот -->
     <img id="flying-cat" src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Кот">
 
     <div id="overlay" onclick="toggleSidebar()"></div>
@@ -314,12 +312,12 @@
         let codeStore = {};
         let codeCounter = 0;
 
-        let chats = JSON.parse(localStorage.getItem('kotost_chats_v6')) || [];
+        let chats = JSON.parse(localStorage.getItem('kotost_chats_v7')) || [];
         let currentChatId = null;
         let currentMode = 'text';
 
         function saveChats() {
-            localStorage.setItem('kotost_chats_v6', JSON.stringify(chats));
+            localStorage.setItem('kotost_chats_v7', JSON.stringify(chats));
             renderChatList();
         }
 
@@ -509,32 +507,53 @@
             win.document.close();
         };
 
+        // --- УЛУЧШЕННЫЙ FETCH С 3 ПРОВАЙДЕРАМИ ---
         async function fetchAI(messages) {
             const model = modelSelect.value;
+            const lastPrompt = messages[messages.length - 1].content;
+
+            // 1. Пробуем Nexra (бесплатный прокси, отлично работает)
             try {
-                const res1 = await fetch("https://api.llm7.io/v1/chat/completions", {
+                const resNexra = await fetch("https://api.nexra.aryahcr.cc/api/chat/completions", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: messages,
+                        model: "gpt-4o-mini", // надежная модель
+                        markdown: false
+                    })
+                });
+                if (resNexra.ok) {
+                    const data = await resNexra.json();
+                    if(data.choices && data.choices[0]) return data.choices[0].message.content;
+                }
+            } catch (e) { console.log("Nexra упал..."); }
+
+            // 2. Пробуем LLM7
+            try {
+                const resLlm7 = await fetch("https://api.llm7.io/v1/chat/completions", {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' },
                     body: JSON.stringify({ model: 'gpt-4o-mini', messages })
                 });
-                if (res1.ok) {
-                    const data = await res1.json();
+                if (resLlm7.ok) {
+                    const data = await resLlm7.json();
                     return data.choices[0].message.content;
                 }
             } catch (e) { console.log("LLM7 упал..."); }
 
-            await new Promise(r => setTimeout(r, 1000));
+            // 3. Пробуем Pollinations через GET (обход блокировки)
+            try {
+                const encodedPrompt = encodeURIComponent(lastPrompt);
+                const resPoll = await fetch(`https://text.pollinations.ai/${encodedPrompt}?model=${model}`, {
+                    method: 'GET'
+                });
+                if (resPoll.ok) {
+                    return await resPoll.text();
+                }
+            } catch (e) { console.log("Pollinations упал..."); }
 
-            const res2 = await fetch("https://text.pollinations.ai/openai", {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Referer': 'https://google.com' },
-                body: JSON.stringify({ model: model, messages })
-            });
-            if (res2.ok) {
-                const data = await res2.json();
-                return data.choices[0].message.content;
-            }
-            throw new Error("Сервера перегружены. Подожди 5 сек.");
+            throw new Error("Все сервера ИИ перегружены. Попробуй через 10 секунд.");
         }
 
         async function sendMessage() {
