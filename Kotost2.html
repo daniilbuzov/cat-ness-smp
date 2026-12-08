@@ -6,176 +6,255 @@
     <meta name="theme-color" content="#1a1005">
     <title>Котость ИИ</title>
     <style>
-        :root { --bg: #1a1005; --panel: #2d1a0a; --text: #ffeedd; --accent: #ff7f00; --red: #d32f2f; --gold: #ffb300; --border: #442a15; --ok: #4ade80; }
+        :root {
+            --bg: #1a1005; --panel: #2d1a0a; --panel-glass: rgba(45,26,10,0.85);
+            --text: #ffeedd; --text-muted: #c9b8a8; --text-dim: #7d6b5d;
+            --accent: #ff7f00; --accent-glow: rgba(255,127,0,0.4);
+            --red: #d32f2f; --gold: #ffb300; --ok: #4ade80;
+            --border: #442a15; --border-light: #5a3a1f;
+            --shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        [data-theme="light"] {
+            --bg: #f5efe8; --panel: #fffaf5; --panel-glass: rgba(255,250,245,0.9);
+            --text: #1a1005; --text-muted: #5a3a1f; --text-dim: #8a7a6d;
+            --border: #e0d0c0; --border-light: #c0a890;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         html, body { height: 100%; }
-        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; word-break: break-word; }
-
+        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; word-break: break-word; transition: background-color 0.3s, color 0.3s; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
         #app { width: 100%; height: 100vh; height: 100dvh; display: flex; }
 
-        /* ==================== ЭКРАН АВТОРИЗАЦИИ (полноэкранный, не модалка) ==================== */
-        #auth-screen {
-            flex: 1; display: flex; flex-direction: column;
-            align-items: center; justify-content: flex-start;
-            padding: 24px 16px; overflow-y: auto;
-            background:
-                radial-gradient(circle at 20% 20%, rgba(255,127,0,0.08), transparent 45%),
-                radial-gradient(circle at 80% 80%, rgba(255,179,0,0.05), transparent 50%),
-                var(--bg);
-        }
+        /* ==================== АВТОРИЗАЦИЯ ==================== */
+        #auth-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 24px 16px; overflow-y: auto; background: radial-gradient(circle at 20% 20%, rgba(255,127,0,0.08), transparent 45%), radial-gradient(circle at 80% 80%, rgba(255,179,0,0.05), transparent 50%), var(--bg); }
         #auth-screen.hidden { display: none; }
-
-        .auth-box {
-            background: var(--panel); padding: 24px 22px;
-            border-radius: 18px; border: 2px solid var(--accent);
-            box-shadow: 0 0 25px rgba(255,127,0,0.35);
-            width: 100%; max-width: 440px;
-            margin: auto 0;
-        }
-        .auth-header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
-        .auth-header img { width: 48px; height: 48px; border-radius: 50%; background: #000; object-fit: cover; border: 2px solid var(--accent); box-shadow: 0 0 12px rgba(255,127,0,0.5); }
-        .auth-header h2 { color: var(--gold); font-size: 24px; }
-
-        .auth-tabs { display: flex; gap: 6px; background: #120b06; padding: 5px; border-radius: 10px; margin-bottom: 14px; border: 1px solid var(--border); }
-        .auth-tab { flex: 1; padding: 10px; background: transparent; border: none; color: #aaa; font-weight: bold; cursor: pointer; border-radius: 8px; font-size: 15px; transition: 0.2s; }
+        .auth-box { background: var(--panel); padding: 24px 22px; border-radius: 18px; border: 2px solid var(--accent); box-shadow: 0 0 25px var(--accent-glow); width: 100%; max-width: 440px; margin: auto 0; }
+        .auth-header { display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+        .auth-header img { width: 100%; max-width: 260px; height: auto; border-radius: 10px; }
+        .auth-tabs { display: flex; gap: 6px; background: rgba(0,0,0,0.3); padding: 5px; border-radius: 10px; margin-bottom: 14px; border: 1px solid var(--border); }
+        [data-theme="light"] .auth-tabs { background: rgba(0,0,0,0.05); }
+        .auth-tab { flex: 1; padding: 10px; background: transparent; border: none; color: var(--text-dim); font-weight: bold; cursor: pointer; border-radius: 8px; font-size: 15px; transition: 0.2s; }
         .auth-tab.active { background: var(--accent); color: #000; }
-
         .auth-form { display: none; flex-direction: column; }
         .auth-form.active { display: flex; }
-
-        .auth-box input { width: 100%; padding: 11px 13px; margin-bottom: 9px; background: #120b06; border: 1px solid var(--border); color: var(--text); border-radius: 8px; outline: none; font-size: 15px; }
-        .auth-box input:focus { border-color: var(--accent); }
+        .auth-box input { width: 100%; padding: 11px 13px; margin-bottom: 9px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: var(--text); border-radius: 8px; outline: none; font-size: 15px; }
+        [data-theme="light"] .auth-box input { background: #fff; }
+        .auth-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
         .auth-box button { width: 100%; padding: 12px 14px; background: var(--accent); border: none; font-weight: bold; cursor: pointer; border-radius: 8px; color: #000; font-size: 15px; transition: 0.2s; margin-bottom: 8px; }
-        .auth-box button:hover:not(:disabled) { background: var(--gold); }
+        .auth-box button:hover:not(:disabled) { background: var(--gold); transform: translateY(-1px); }
         .auth-box button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        .btn-google { background: #fff !important; color: #333 !important; border: 1px solid #ccc !important; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px !important; }
-        .btn-google:hover:not(:disabled) { background: #f1f1f1 !important; }
+        .btn-google { background: #fff !important; color: #333 !important; border: 1px solid #ccc !important; display: flex; align-items: center; justify-content: center; gap: 10px; }
         .btn-google img { width: 20px; height: 20px; }
         .btn-guest { background: transparent !important; color: var(--text) !important; border: 1px solid var(--border) !important; }
-        .btn-guest:hover:not(:disabled) { border-color: var(--accent) !important; color: var(--accent) !important; }
-
-        .auth-hint { font-size: 12px; color: #aaa; margin-bottom: 10px; line-height: 1.5; text-align: center; }
-
+        .auth-hint { font-size: 12px; color: var(--text-dim); margin-bottom: 10px; line-height: 1.5; text-align: center; }
         .email-row { display: flex; gap: 8px; margin-bottom: 9px; }
         .email-row input { margin-bottom: 0; flex: 1; }
         .email-row button { width: auto; margin-bottom: 0; padding: 0 16px; font-size: 14px; }
-
         #code-group { display: none; margin-bottom: 9px; }
         #code-group input { text-align: center; letter-spacing: 6px; font-size: 20px; font-weight: bold; font-family: 'Consolas', monospace; }
         .code-status { font-size: 12px; text-align: center; min-height: 16px; margin-bottom: 6px; }
-        .code-status.ok { color: var(--ok); }
-        .code-status.err { color: var(--red); }
-        .code-status.info { color: #aaa; }
-
+        .code-status.ok { color: var(--ok); } .code-status.err { color: var(--red); } .code-status.info { color: var(--text-dim); }
         .recaptcha-wrap { display: flex; justify-content: center; margin: 8px 0 10px; min-height: 78px; }
-        .divider { display: flex; align-items: center; margin: 12px 0; color: #666; font-size: 12px; }
+        .divider { display: flex; align-items: center; margin: 12px 0; color: var(--text-dim); font-size: 12px; }
         .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
         .divider span { padding: 0 10px; }
-
         #auth-status { font-size: 13px; min-height: 18px; margin-top: 6px; line-height: 1.4; font-weight: 500; text-align: center; }
-        #auth-status.err { color: var(--red); }
-        #auth-status.ok { color: var(--ok); }
-        #auth-status.info { color: #aaa; }
+        #auth-status.err { color: var(--red); } #auth-status.ok { color: var(--ok); } #auth-status.info { color: var(--text-dim); }
 
-        /* ==================== ОСНОВНОЙ ИНТЕРФЕЙС ==================== */
+        /* ==================== ОСНОВНОЙ ==================== */
         #main-screen { flex: 1; display: none; flex-direction: row; }
         #main-screen.active { display: flex; }
-
-        #sidebar { width: 260px; background-color: var(--panel); border-right: 2px solid var(--border); display: flex; flex-direction: column; z-index: 1000; }
-        #sidebar-header { padding: 15px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+        #sidebar { width: 280px; background: var(--panel-glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; transition: transform 0.3s, width 0.3s; overflow: hidden; }
+        #sidebar.collapsed { width: 0; transform: translateX(-100%); border: none; }
+        #sidebar-header { padding: 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+        .brand-mini { display: flex; align-items: center; gap: 10px; padding: 4px; border-radius: 10px; cursor: pointer; }
+        .brand-mini:hover { background: rgba(255,127,0,0.1); }
+        .brand-mini img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid var(--accent); }
+        .brand-mini-text { font-size: 16px; font-weight: 800; color: var(--gold); }
         .user-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-        .user-panel { background: #120b06; padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; font-size: 14px; color: var(--gold); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .btn-logout { background: transparent !important; color: var(--red) !important; border: 1px solid var(--red) !important; padding: 6px 12px !important; font-size: 12px !important; width: auto !important; margin: 0 !important; cursor: pointer; border-radius: 6px; flex-shrink: 0; }
-        .btn-logout:hover { background: rgba(211,47,47,0.1) !important; }
-
-        .mode-toggle { display: flex; gap: 5px; background: #0a0502; padding: 4px; border-radius: 8px; }
-        .mode-btn { flex: 1; background: none; border: none; color: #aaa; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
+        .user-panel { background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; color: var(--gold); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        [data-theme="light"] .user-panel { background: rgba(0,0,0,0.05); }
+        .btn-icon { background: transparent; border: 1px solid var(--border); color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; flex-shrink: 0; }
+        .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-logout:hover { border-color: var(--red) !important; color: var(--red) !important; }
+        #admin-btn { display: none; background: linear-gradient(135deg, #ffd700, #ff8c00); border: none; color: #000; padding: 8px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; letter-spacing: 0.3px; }
+        #admin-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,200,0,0.4); }
+        .search-box { position: relative; }
+        .search-box input { width: 100%; padding: 8px 12px 8px 32px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-size: 13px; outline: none; }
+        [data-theme="light"] .search-box input { background: #fff; }
+        .search-box input:focus { border-color: var(--accent); }
+        .search-box::before { content: "🔍"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; opacity: 0.6; pointer-events: none; }
+        .mode-toggle { display: flex; gap: 5px; background: rgba(0,0,0,0.3); padding: 4px; border-radius: 8px; }
+        [data-theme="light"] .mode-toggle { background: rgba(0,0,0,0.05); }
+        .mode-btn { flex: 1; background: none; border: none; color: var(--text-dim); padding: 8px 4px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.2s; }
         .mode-btn.active { background: var(--accent); color: #000; }
-        #new-chat-btn { width: 100%; background-color: var(--accent); color: #000; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
-        #chat-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
-        .chat-item { padding: 12px; border-radius: 8px; cursor: pointer; color: #ccc; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
-        .chat-item:hover, .chat-item.active { background-color: var(--accent); color: #000; font-weight: bold; }
-        .delete-chat-btn { background: none; border: none; color: var(--red); font-size: 18px; cursor: pointer; padding: 0 5px; font-weight: bold; }
-        .delete-chat-btn:hover { color: #fff; }
+        #new-chat-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--gold)); color: #000; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px var(--accent-glow); }
+        #new-chat-btn:hover { transform: translateY(-1px); }
+        #chat-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+        .chat-item { padding: 10px 12px; border-radius: 8px; cursor: pointer; color: var(--text-muted); font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-item:hover { background: rgba(255,127,0,0.08); }
+        .chat-item.active { background: var(--accent); color: #000; font-weight: bold; }
+        .chat-item.active .delete-chat-btn { color: #600; }
+        .delete-chat-btn { background: none; border: none; color: var(--red); font-size: 16px; cursor: pointer; padding: 0 4px; opacity: 0; }
+        .chat-item:hover .delete-chat-btn { opacity: 1; }
         .chat-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; margin-right: 5px; }
-        #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999; }
+        .chat-empty-search { text-align: center; color: var(--text-dim); font-size: 12px; padding: 20px 10px; }
+        #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99; }
         #overlay.show { display: block; }
 
+        /* ==================== MAIN ==================== */
         #main { flex: 1; display: flex; flex-direction: column; height: 100%; min-width: 0; }
-        header { background-color: var(--panel); padding: 12px 15px; display: flex; align-items: center; border-bottom: 2px solid var(--accent); flex-shrink: 0; }
-        #menu-btn { display: none; background: none; border: none; color: var(--gold); font-size: 26px; margin-right: 15px; cursor: pointer; }
-        header img.logo { width: 36px; height: 36px; margin-right: 10px; border-radius: 50%; background: #000; object-fit: cover; }
-        header h1 { font-size: 18px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .limit-badge { margin-left: auto; background: var(--red); color: white; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        header { position: relative; flex-shrink: 0; overflow: hidden; border-bottom: 2px solid var(--accent); }
+        .header-banner { width: 100%; height: 68px; object-fit: cover; display: block; }
+        .header-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.6) 100%); display: flex; align-items: center; padding: 0 16px; gap: 12px; }
+        #menu-btn { display: none; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 22px; padding: 6px 10px; border-radius: 8px; cursor: pointer; backdrop-filter: blur(10px); }
+        .header-title { color: #fff; font-size: 18px; font-weight: bold; text-shadow: 0 2px 8px rgba(0,0,0,0.8); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-buttons { display: flex; gap: 6px; }
+        .header-btn { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; backdrop-filter: blur(10px); }
+        .header-btn:hover { background: var(--accent); border-color: var(--accent); color: #000; }
+        .limit-badge { background: rgba(211,47,47,0.9); color: #fff; padding: 6px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; backdrop-filter: blur(10px); white-space: nowrap; }
 
-        #chat-box { flex: 1; padding: 15px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 15px; }
-        .message { max-width: 90%; padding: 12px 15px; border-radius: 14px; line-height: 1.5; font-size: 15px; word-wrap: break-word; position: relative; width: fit-content; }
-        .user-msg { background-color: var(--accent); color: #000; align-self: flex-end; border-bottom-right-radius: 4px; font-weight: bold; }
-        .bot-msg { background-color: var(--panel); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border); width: 100%; }
+        /* ==================== CHAT ==================== */
+        #chat-box { flex: 1; padding: 20px 16px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 16px; position: relative; scroll-behavior: smooth; }
+        .message { max-width: 92%; padding: 12px 16px; border-radius: 16px; line-height: 1.55; font-size: 15px; word-wrap: break-word; position: relative; width: fit-content; animation: msgIn 0.25s ease-out; }
+        @keyframes msgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .user-msg { background: linear-gradient(135deg, var(--accent), #e66a00); color: #000; align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 600; box-shadow: 0 4px 12px rgba(255,127,0,0.2); }
+        .bot-msg { background: var(--panel); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border); width: 100%; box-shadow: var(--shadow); }
 
-        .code-container { background: #0a0502; border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; max-width: 100%; }
-        .code-header { background: #1a1005; padding: 8px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--gold); border-bottom: 1px solid var(--border); }
-        .code-actions { display: flex; flex-wrap: wrap; gap: 5px; }
-        .code-actions button { background: var(--accent); color: #000; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
-        .code-actions button:hover { background: var(--gold); }
-        pre { margin: 0; padding: 12px; overflow-x: auto; max-width: 100%; }
-        code { font-family: 'Consolas', monospace; font-size: 13px; color: #4ade80; }
+        .msg-actions { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; opacity: 0; transition: opacity 0.2s; background: rgba(0,0,0,0.5); padding: 2px; border-radius: 6px; }
+        .message:hover .msg-actions { opacity: 1; }
+        .msg-actions button { background: transparent; border: none; color: #fff; font-size: 12px; padding: 4px 6px; border-radius: 4px; cursor: pointer; }
+        .msg-actions button:hover { background: rgba(255,255,255,0.2); }
 
+        /* === КОД В ЧАТЕ — минималистично, без панели === */
+        .msg-code-pre {
+            background: rgba(0,0,0,0.35);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 8px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #b3e5b3;
+            white-space: pre;
+            word-break: normal;
+        }
+        [data-theme="light"] .msg-code-pre { background: #f0ebe5; color: #2a5a2a; }
+        .msg-code-pre code { color: inherit; font-family: inherit; }
+        .msg-code-actions { display: flex; gap: 6px; margin-top: 4px; margin-bottom: 4px; flex-wrap: wrap; }
+        .inline-btn { background: rgba(255,127,0,0.12); color: var(--gold); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; }
+        .inline-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+        /* Индикатор */
+        .typing-indicator { display: inline-flex; gap: 4px; align-items: center; padding: 6px 0; }
+        .typing-indicator span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: typing 1.2s infinite; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-8px); opacity: 1; } }
+
+        /* Картинки */
         .image-wrapper { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; position: relative; width: fit-content; }
-        .generated-image { max-width: 100%; border-radius: 12px; border: 2px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.5); display: block; }
-        .watermark { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.7); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; pointer-events: none; border: 1px solid var(--accent); }
-        .download-img-btn { background: var(--panel); color: var(--gold); border: 1px solid var(--gold); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: bold; display: inline-block; }
+        .generated-image { max-width: 100%; border-radius: 12px; border: 2px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.5); display: block; image-rendering: pixelated; }
+        .watermark { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.75); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; pointer-events: none; border: 1px solid var(--accent); }
+        .download-img-btn { background: var(--panel); color: var(--gold); border: 1px solid var(--gold); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold; display: inline-block; }
+        .download-img-btn:hover { background: var(--gold); color: #000; }
 
-        .input-area { background-color: var(--panel); padding: 10px 15px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--border); flex-shrink: 0; }
-        .model-selector { background: #0a0502; color: var(--gold); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 13px; outline: none; width: fit-content; cursor: pointer; margin-bottom: 5px; }
-        .input-row { display: flex; gap: 10px; align-items: flex-end; width: 100%; }
-        textarea { flex: 1; background-color: #0a0502; color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 12px 15px; font-family: 'Consolas', monospace; font-size: 16px; resize: none; height: 46px; max-height: 120px; outline: none; min-width: 0; }
-        textarea:focus { border-color: var(--accent); }
-        #send-btn { background-color: var(--accent); color: #000; border: none; border-radius: 50%; width: 46px; height: 46px; font-size: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        #send-btn:disabled { background-color: #555; color: #888; }
-        .file-label { background: var(--panel); color: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 10px; cursor: pointer; font-size: 18px; height: 46px; display: flex; align-items: center; justify-content: center; }
+        /* Пустой чат */
+        .empty-chat { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+        .empty-chat img { max-width: 280px; width: 80%; border-radius: 16px; box-shadow: 0 8px 30px rgba(255,127,0,0.3); margin-bottom: 16px; }
+        .empty-chat h2 { color: var(--gold); font-size: 22px; margin-bottom: 8px; }
+        .empty-chat p { color: var(--text-muted); font-size: 14px; max-width: 400px; line-height: 1.5; }
+
+        /* Поле ввода */
+        .input-area { background: var(--panel-glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 10px 16px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); flex-shrink: 0; }
+        .quick-prompts { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+        .quick-prompts::-webkit-scrollbar { height: 3px; }
+        .quick-prompt { background: rgba(255,127,0,0.1); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+        .quick-prompt:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+        .input-row { display: flex; gap: 8px; align-items: flex-end; width: 100%; }
+        textarea { flex: 1; background: rgba(0,0,0,0.3); color: var(--text); border: 1px solid var(--border); border-radius: 22px; padding: 12px 18px; font-family: inherit; font-size: 15px; resize: none; height: 46px; max-height: 140px; outline: none; min-width: 0; }
+        [data-theme="light"] textarea { background: #fff; }
+        textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        #send-btn { background: linear-gradient(135deg, var(--accent), var(--gold)); color: #000; border: none; border-radius: 50%; width: 46px; height: 46px; font-size: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px var(--accent-glow); }
+        #send-btn:hover:not(:disabled) { transform: scale(1.05); }
+        #send-btn:disabled { background: #555; color: #888; box-shadow: none; cursor: not-allowed; }
+        .file-label { background: rgba(0,0,0,0.3); color: var(--gold); border: 1px solid var(--gold); border-radius: 50%; cursor: pointer; font-size: 18px; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         #file-input { display: none; }
 
+        #scroll-top { position: absolute; bottom: 90px; right: 20px; background: var(--accent); color: #000; border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 20px; font-weight: bold; box-shadow: 0 4px 15px rgba(255,127,0,0.5); display: none; z-index: 10; }
+        #scroll-top.show { display: flex; align-items: center; justify-content: center; }
+
+        #toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: rgba(0,0,0,0.9); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 13px; z-index: 9999; transition: 0.3s; opacity: 0; pointer-events: none; border: 1px solid var(--accent); }
+        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* ==================== МОДАЛКА АДМИНА ==================== */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .modal-box { background: var(--panel); border: 2px solid var(--gold); border-radius: 16px; width: 100%; max-width: 520px; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(255,200,0,0.3); }
+        .modal-box h3 { padding: 18px 20px; margin: 0; color: var(--gold); font-size: 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+        .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
+        .modal-body input { width: 100%; padding: 11px 14px; margin-bottom: 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: var(--text); border-radius: 8px; outline: none; font-size: 14px; }
+        [data-theme="light"] .modal-body input { background: #fff; }
+        .modal-body input:focus { border-color: var(--accent); }
+        .modal-buttons { display: flex; gap: 8px; margin-bottom: 16px; }
+        .modal-buttons button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .btn-grant { background: linear-gradient(135deg, #4ade80, #22c55e); color: #000; }
+        .btn-revoke { background: linear-gradient(135deg, #f87171, #dc2626); color: #fff; }
+        .admin-user-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 8px; background: rgba(0,0,0,0.2); margin-bottom: 6px; font-size: 13px; gap: 8px; }
+        [data-theme="light"] .admin-user-item { background: rgba(0,0,0,0.05); }
+        .admin-user-name { font-weight: bold; color: var(--gold); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .admin-user-status { font-size: 11px; padding: 3px 8px; border-radius: 10px; white-space: nowrap; }
+        .status-unlimited { background: rgba(74,222,128,0.2); color: #22c55e; border: 1px solid #22c55e; }
+        .status-user { background: rgba(255,127,0,0.15); color: var(--accent); border: 1px solid var(--border); }
+        .admin-user-item button { background: var(--accent); color: #000; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 11px; cursor: pointer; }
+        .admin-user-item button.revoke { background: #dc2626; color: #fff; }
+        .modal-close-btn { padding: 14px 20px; background: var(--accent); color: #000; border: none; font-weight: bold; cursor: pointer; font-size: 14px; width: 100%; }
+
+        /* ==================== АДАПТИВ ==================== */
         @media (max-width: 768px) {
-            #sidebar { position: fixed; top: 0; left: 0; height: 100dvh; transform: translateX(-100%); transition: transform 0.3s; }
+            #sidebar { position: fixed; top: 0; left: 0; height: 100dvh; width: 280px; transform: translateX(-100%); }
             #sidebar.open { transform: translateX(0); }
-            #menu-btn { display: block; }
+            #sidebar.collapsed { width: 280px; transform: translateX(-100%); }
+            #menu-btn { display: flex; }
             .message { max-width: 95%; }
+            .header-banner { height: 56px; }
+            .header-title { font-size: 15px; }
+            .empty-chat img { max-width: 220px; }
+            .empty-chat h2 { font-size: 18px; }
+            #chat-box { padding: 14px 12px; }
+            .limit-badge { padding: 4px 8px; font-size: 11px; }
         }
         @media (max-width: 420px) {
-            #auth-screen { padding: 12px 10px; }
-            .auth-box { padding: 18px 14px; }
-            .auth-header img { width: 40px; height: 40px; }
-            .auth-header h2 { font-size: 20px; }
-            .auth-box input { padding: 10px 12px; font-size: 14px; margin-bottom: 8px; }
+            .auth-header img { max-width: 200px; }
+            .input-area { padding: 8px 10px; }
         }
     </style>
 </head>
-<body>
+<body data-theme="dark">
 
 <div id="app">
 
-    <!-- ============ ПОЛНОЭКРАННЫЙ ЭКРАН АВТОРИЗАЦИИ ============ -->
+    <!-- ============ АВТОРИЗАЦИЯ ============ -->
     <div id="auth-screen">
         <div class="auth-box">
             <div class="auth-header">
-                <img src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость">
-                <h2>Котость</h2>
+                <img src="https://github.com/daniilbuzov/cat-ness-smp/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png?raw=true" alt="Котость">
             </div>
-
             <div class="auth-tabs">
                 <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Войти</button>
                 <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Создать</button>
             </div>
-
             <div id="form-login" class="auth-form active">
                 <p class="auth-hint">Войди в свой аккаунт</p>
                 <input type="text" id="login-nick" placeholder="Ник" autocomplete="username">
                 <input type="password" id="login-pass" placeholder="Пароль" autocomplete="current-password">
                 <button onclick="handleLogin()" id="login-btn">Войти</button>
             </div>
-
             <div id="form-register" class="auth-form">
                 <p class="auth-hint">Создай новый аккаунт с подтверждением почты</p>
                 <input type="text" id="reg-nick" placeholder="Ник" autocomplete="username">
@@ -190,29 +269,34 @@
                 </div>
                 <button onclick="handleRegister()" id="register-btn">Создать аккаунт</button>
             </div>
-
             <div class="recaptcha-wrap"><div id="recaptcha-container"></div></div>
-
             <div class="divider"><span>или</span></div>
-
             <button class="btn-google" onclick="handleGoogleLogin()" id="google-btn">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G">
                 Войти через Google
             </button>
             <button class="btn-guest" onclick="loginGuest()">Зайти гостем (5/час)</button>
-
             <div id="auth-status"></div>
         </div>
     </div>
 
-    <!-- ============ ОСНОВНОЙ ИНТЕРФЕЙС ============ -->
+    <!-- ============ ОСНОВНОЙ ============ -->
     <div id="main-screen">
         <div id="overlay" onclick="toggleSidebar()"></div>
+
         <aside id="sidebar">
             <div id="sidebar-header">
+                <div class="brand-mini" onclick="closeSidebarMobile()">
+                    <img src="https://github.com/daniilbuzov/cat-ness-smp/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png?raw=true" alt="Котость">
+                    <span class="brand-mini-text">Котость</span>
+                </div>
                 <div class="user-row">
                     <div class="user-panel" id="user-panel">—</div>
-                    <button class="btn-logout" onclick="handleLogout()">Выйти</button>
+                    <button class="btn-icon btn-logout" onclick="handleLogout()" title="Выйти">⏻</button>
+                </div>
+                <button id="admin-btn" onclick="openAdmin()">👑 Админ-панель</button>
+                <div class="search-box">
+                    <input type="text" id="search-chats" placeholder="Поиск по чатам..." oninput="renderChatList()">
                 </div>
                 <div class="mode-toggle">
                     <button id="mode-text-btn" class="mode-btn active" onclick="setMode('text')">💬 Текст</button>
@@ -225,24 +309,62 @@
 
         <section id="main">
             <header>
-                <button id="menu-btn" onclick="toggleSidebar()">☰</button>
-                <img class="logo" src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость">
-                <h1>Котость ИИ</h1>
-                <div class="limit-badge" id="limit-badge">Лимит: ...</div>
+                <img class="header-banner" src="https://github.com/daniilbuzov/cat-ness-smp/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png?raw=true" alt="Котость">
+                <div class="header-overlay">
+                    <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+                    <div class="header-title" id="header-title">Котость ИИ</div>
+                    <div class="header-buttons">
+                        <button class="header-btn" onclick="toggleTheme()" title="Тема" id="theme-btn">🌙</button>
+                        <button class="header-btn" onclick="exportChat()" title="Экспорт">📥</button>
+                        <button class="header-btn" onclick="toggleSidebar()" title="Свернуть" id="collapse-btn">◀</button>
+                    </div>
+                    <div class="limit-badge" id="limit-badge">…</div>
+                </div>
             </header>
-            <div id="chat-box"></div>
+
+            <div id="chat-box">
+                <div class="empty-chat">
+                    <img src="https://github.com/daniilbuzov/cat-ness-smp/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png?raw=true" alt="Котость">
+                    <h2>Привет, я Котость 🐱</h2>
+                    <p>Задай вопрос, попроси код или нарисуй картинку — я помогу!</p>
+                </div>
+            </div>
+
+            <button id="scroll-top" onclick="scrollToTop()">↑</button>
+
             <div class="input-area">
-                <select id="model-select" class="model-selector"></select>
+                <select id="model-select" style="background:rgba(0,0,0,0.3);color:var(--gold);border:1px solid var(--border);padding:6px 10px;border-radius:8px;font-size:12px;outline:none;width:fit-content;cursor:pointer;"></select>
+                <div class="quick-prompts" id="quick-prompts"></div>
                 <div class="input-row">
                     <label class="file-label" title="Прикрепить файл">📁<input type="file" id="file-input" accept=".txt,.py,.js,.json,.html"></label>
-                    <textarea id="user-input" placeholder="Задай вопрос..." rows="1" oninput="this.style.height='';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+                    <textarea id="user-input" placeholder="Задай вопрос..." rows="1" oninput="this.style.height='';this.style.height=Math.min(this.scrollHeight,140)+'px'"></textarea>
                     <button id="send-btn" onclick="sendMessage()">▶</button>
                 </div>
             </div>
         </section>
     </div>
 
+    <!-- ============ МОДАЛКА АДМИНА ============ -->
+    <div id="admin-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <h3>👑 Админ-панель</h3>
+            <div class="modal-body">
+                <p style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">Выдать или забрать безлимит по нику:</p>
+                <input id="admin-nick" placeholder="Ник пользователя">
+                <div class="modal-buttons">
+                    <button class="btn-grant" onclick="grantUnlimited()">✅ Выдать</button>
+                    <button class="btn-revoke" onclick="revokeUnlimited()">❌ Забрать</button>
+                </div>
+                <p style="font-size:12px;color:var(--text-dim);margin-bottom:8px;">Все пользователи:</p>
+                <div id="admin-list">Загрузка...</div>
+            </div>
+            <button class="modal-close-btn" onclick="closeAdmin()">Закрыть</button>
+        </div>
+    </div>
+
 </div>
+
+<div id="toast"></div>
 
 <!-- ============ СКРИПТЫ ============ -->
 <script src="https://www.google.com/recaptcha/api.js?render=explicit&onload=onRecaptchaApiLoad" async defer></script>
@@ -251,7 +373,6 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
     const firebaseConfig = {
         apiKey: "AIzaSyDTUIYYPcKXySQcajVi0mB0lLL07nmOQwE",
         authDomain: "roblox-ab6e1.firebaseapp.com",
@@ -262,73 +383,74 @@
         appId: "1:500452713209:web:495be362ec407cb3f43828",
         measurementId: "G-NM4H5P4ZNK"
     };
-
     try {
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         setPersistence(auth, browserLocalPersistence).catch(console.error);
-
         window.firebaseAuth = auth;
         window.firebaseSignInWithPopup = signInWithPopup;
         window.firebaseGoogleProvider = GoogleAuthProvider;
         window.firebaseSignOut = signOut;
         window.firebaseReady = true;
-
-        onAuthStateChanged(auth, (user) => {
-            if (user && typeof window.handleGoogleUser === 'function') {
-                window.handleGoogleUser(user);
-            }
-        });
-    } catch (e) {
-        console.error('Firebase init error:', e);
-        window.firebaseReady = false;
-    }
+        onAuthStateChanged(auth, (user) => { if (user && typeof window.handleGoogleUser === 'function') window.handleGoogleUser(user); });
+    } catch (e) { console.error('Firebase:', e); window.firebaseReady = false; }
 </script>
 
 <script>
-/* ==================== КОНФИГУРАЦИЯ ==================== */
+/* ==================== КОНФИГ ==================== */
 const FIREBASE_DB = "https://roblox-ab6e1-default-rtdb.firebaseio.com/users";
-const ADMIN_NICK = "daiilbv";
-const ADMIN_PASS = "daniil2016";
+const ADMIN_NICK = "daiilbv", ADMIN_PASS = "daniil2016";
 const RECAPTCHA_SITE_KEY = "6Le3bEIuAAAAANIBloLtCye4bJ72UwscE_l2XGI9";
-const EMAILJS_PUBLIC_KEY  = "rJg3ofNZeQkZ6EbKK";
-const EMAILJS_SERVICE_ID  = "service_ahe53t7";
+const EMAILJS_PUBLIC_KEY = "rJg3ofNZeQkZ6EbKK";
+const EMAILJS_SERVICE_ID = "service_ahe53t7";
 const EMAILJS_TEMPLATE_ID = "template_klin6cc";
-const CODE_TTL = 5 * 60 * 1000;
-const RESEND_COOLDOWN = 60 * 1000;
-const STORAGE_USER = 'kotost_user';
-const STORAGE_ADMIN = 'kotost_admin';
-const STORAGE_CHATS = 'kotost_chats_v12';
+const CODE_TTL = 5 * 60 * 1000, RESEND_COOLDOWN = 60 * 1000;
+const UNLIMITED_TIMESTAMP = 9999999999999;
+const STORAGE_USER = 'kotost_user', STORAGE_ADMIN = 'kotost_admin';
+const STORAGE_CHATS = 'kotost_chats_v14', STORAGE_THEME = 'kotost_theme';
 
 /* ==================== СОСТОЯНИЕ ==================== */
-let recaptchaWidgetId = null;
-let captchaToken = null;
+let recaptchaWidgetId = null, captchaToken = null;
 let pendingCode = null, pendingEmail = null, pendingNick = null, pendingTime = 0, lastSendTime = 0;
-let currentUser = null;
-let isAdmin = false;
-let chats = [];
-let currentChatId = null;
-let currentMode = 'text';
-let codeStore = {};
-let codeCounter = 0;
+let currentUser = null, isAdmin = false;
+let chats = [], currentChatId = null, currentMode = 'text';
+let codeStore = {}, codeCounter = 0;
+let isTyping = false;
+
+const QUICK_PROMPTS = {
+    text: ['💡 Объясни простыми словами', '🔧 Помоги с кодом', '📝 Напиши текст', '🐱 Расскажи анекдот'],
+    image: ['🎨 Кот в космосе', '🌅 Закат на море', '🐉 Дракон в горах', '🏰 Замок в облаках'],
+    pixel: ['🧱 Кирпич', '🌿 Трава', '🪨 Камень', '💧 Вода', '🔥 Лава', '❄️ Снег', '🪵 Дерево', '🏖️ Песок']
+};
 
 /* ==================== УТИЛИТЫ ==================== */
 function setAuthStatus(t, cls = '') { const el = document.getElementById('auth-status'); el.textContent = t; el.className = cls; }
 function setCodeStatus(t, cls = '') { const el = document.getElementById('code-status'); el.textContent = t; el.className = 'code-status ' + cls; }
 function genCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
 function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+function toast(text) { const t = document.getElementById('toast'); t.textContent = text; t.classList.add('show'); clearTimeout(t._to); t._to = setTimeout(() => t.classList.remove('show'), 2200); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* ==================== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ==================== */
+/* ==================== ТЕМА ==================== */
+function initTheme() {
+    const saved = localStorage.getItem(STORAGE_THEME) || 'dark';
+    document.body.dataset.theme = saved;
+    document.getElementById('theme-btn').textContent = saved === 'dark' ? '🌙' : '☀️';
+}
+function toggleTheme() {
+    const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.body.dataset.theme = next;
+    localStorage.setItem(STORAGE_THEME, next);
+    document.getElementById('theme-btn').textContent = next === 'dark' ? '🌙' : '☀️';
+}
+initTheme();
+
+/* ==================== ВКЛАДКИ ==================== */
 function switchAuthTab(tab) {
     document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
-    if (tab === 'login') {
-        document.getElementById('tab-login').classList.add('active');
-        document.getElementById('form-login').classList.add('active');
-    } else {
-        document.getElementById('tab-register').classList.add('active');
-        document.getElementById('form-register').classList.add('active');
-    }
+    if (tab === 'login') { document.getElementById('tab-login').classList.add('active'); document.getElementById('form-login').classList.add('active'); }
+    else { document.getElementById('tab-register').classList.add('active'); document.getElementById('form-register').classList.add('active'); }
     setAuthStatus('', '');
 }
 
@@ -338,39 +460,26 @@ function onRecaptchaApiLoad() {
     try {
         recaptchaWidgetId = grecaptcha.render('recaptcha-container', {
             sitekey: RECAPTCHA_SITE_KEY, theme: 'dark',
-            callback: (token) => { captchaToken = token; setAuthStatus('✅ Капча пройдена', 'ok'); },
+            callback: (t) => { captchaToken = t; setAuthStatus('✅ Капча пройдена', 'ok'); },
             'expired-callback': () => { captchaToken = null; setAuthStatus('⏰ Капча истекла', 'err'); },
             'error-callback': () => { captchaToken = null; setAuthStatus('❌ Ошибка капчи', 'err'); }
         });
-    } catch (e) { console.error('reCAPTCHA:', e); }
+    } catch (e) { console.error(e); }
 }
-function resetCaptcha() {
-    if (recaptchaWidgetId !== null && typeof grecaptcha !== 'undefined') { try { grecaptcha.reset(recaptchaWidgetId); } catch {} }
-    captchaToken = null;
-}
+function resetCaptcha() { if (recaptchaWidgetId !== null && typeof grecaptcha !== 'undefined') { try { grecaptcha.reset(recaptchaWidgetId); } catch {} } captchaToken = null; }
 
 /* ==================== EMAILJS ==================== */
-function initEmailJS() {
-    if (typeof emailjs === 'undefined') return false;
-    try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); return true; }
-    catch (e) { console.error('EmailJS init:', e); return false; }
-}
+function initEmailJS() { if (typeof emailjs === 'undefined') return false; try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); return true; } catch (e) { return false; } }
 window.addEventListener('load', () => setTimeout(initEmailJS, 300));
 
 async function sendVerifyCode() {
     const nick = document.getElementById('reg-nick').value.trim();
     const email = document.getElementById('reg-email').value.trim();
     const btn = document.getElementById('send-code-btn');
-
     if (!nick) return setCodeStatus('Сначала введи ник', 'err');
     if (!validateEmail(email)) return setCodeStatus('Неверный формат email', 'err');
-
     const now = Date.now();
-    if (now - lastSendTime < RESEND_COOLDOWN) {
-        const left = Math.ceil((RESEND_COOLDOWN - (now - lastSendTime)) / 1000);
-        return setCodeStatus(`Подожди ${left} сек`, 'err');
-    }
-
+    if (now - lastSendTime < RESEND_COOLDOWN) { const left = Math.ceil((RESEND_COOLDOWN - (now - lastSendTime)) / 1000); return setCodeStatus(`Подожди ${left} сек`, 'err'); }
     try {
         const res = await fetch(`${FIREBASE_DB}.json?shallow=true`);
         if (res.ok) {
@@ -378,36 +487,24 @@ async function sendVerifyCode() {
             for (const otherNick of Object.keys(all)) {
                 if (otherNick === nick) continue;
                 const ur = await fetch(`${FIREBASE_DB}/${otherNick}/email.json`);
-                if (ur.ok) {
-                    const e = await ur.json();
-                    if (e && e.toLowerCase() === email.toLowerCase()) return setCodeStatus('Этот email занят', 'err');
-                }
+                if (ur.ok) { const e = await ur.json(); if (e && e.toLowerCase() === email.toLowerCase()) return setCodeStatus('Этот email занят', 'err'); }
             }
         }
     } catch {}
-
     btn.disabled = true; btn.textContent = '...'; setCodeStatus('Отправляем...', 'info');
     const code = genCode();
-
     try {
-        if (typeof emailjs === 'undefined' || typeof emailjs.send !== 'function') {
-            initEmailJS(); await new Promise(r => setTimeout(r, 500));
-        }
+        if (typeof emailjs === 'undefined' || typeof emailjs.send !== 'function') { initEmailJS(); await new Promise(r => setTimeout(r, 500)); }
         if (typeof emailjs === 'undefined') throw new Error('EmailJS не загрузился');
-
-        const resp = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-            to_email: email, nick: nick, code: code, from_name: 'Котость ИИ'
-        }, EMAILJS_PUBLIC_KEY);
-
+        const resp = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: email, nick: nick, code: code, from_name: 'Котость' }, EMAILJS_PUBLIC_KEY);
         if (resp && (resp.status === 200 || resp.text === 'OK')) {
             pendingCode = code; pendingEmail = email; pendingNick = nick; pendingTime = Date.now(); lastSendTime = Date.now();
             document.getElementById('code-group').style.display = 'block';
             document.getElementById('reg-code').focus();
             setCodeStatus('✅ Код отправлен. Проверь почту и спам.', 'ok');
-        } else { throw new Error(JSON.stringify(resp)); }
-    } catch (e) {
-        setCodeStatus('❌ ' + (e.text || e.message || 'проверь EmailJS'), 'err');
-    } finally { btn.disabled = false; btn.textContent = 'Код'; }
+        } else throw new Error(JSON.stringify(resp));
+    } catch (e) { setCodeStatus('❌ ' + (e.text || e.message || 'проверь EmailJS'), 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Код'; }
 }
 
 function verifyCode(inputCode) {
@@ -422,104 +519,69 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!ci) return;
     ci.addEventListener('input', () => {
         const v = ci.value.replace(/\D/g, '').slice(0, 6); ci.value = v;
-        if (v.length === 6) {
-            const r = verifyCode(v);
-            if (r.ok) setCodeStatus('✅ Код подтверждён', 'ok');
-            else setCodeStatus('❌ ' + r.reason, 'err');
-        }
+        if (v.length === 6) { const r = verifyCode(v); setCodeStatus(r.ok ? '✅ Код подтверждён' : '❌ ' + r.reason, r.ok ? 'ok' : 'err'); }
     });
 });
 
-/* ==================== ВХОД ==================== */
+/* ==================== ВХОД / РЕГИСТРАЦИЯ ==================== */
 async function handleLogin() {
     const nick = document.getElementById('login-nick').value.trim();
     const pass = document.getElementById('login-pass').value.trim();
     const btn = document.getElementById('login-btn');
-
     if (!nick || !pass) return setAuthStatus('Заполни ник и пароль', 'err');
     if (!captchaToken) return setAuthStatus('Пройди капчу', 'err');
-
     btn.disabled = true; setAuthStatus('Проверяем...', 'info');
-
     try {
-        if (nick === ADMIN_NICK && pass === ADMIN_PASS) {
-            isAdmin = true; currentUser = nick; startApp(); return;
-        }
+        if (nick === ADMIN_NICK && pass === ADMIN_PASS) { isAdmin = true; currentUser = nick; startApp(); return; }
         const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
         const data = await res.json();
         if (data) {
             if (data.password !== pass) { resetCaptcha(); return setAuthStatus('❌ Неверный пароль', 'err'); }
             currentUser = nick; isAdmin = false; startApp(); return;
-        } else { resetCaptcha(); setAuthStatus('❌ Аккаунт не найден. Создай новый.', 'err'); return; }
-    } catch (e) {
-        console.error(e); resetCaptcha(); setAuthStatus('Ошибка: ' + e.message, 'err');
-    } finally { btn.disabled = false; }
+        } else { resetCaptcha(); setAuthStatus('❌ Аккаунт не найден', 'err'); return; }
+    } catch (e) { resetCaptcha(); setAuthStatus('Ошибка: ' + e.message, 'err'); }
+    finally { btn.disabled = false; }
 }
 
-/* ==================== РЕГИСТРАЦИЯ ==================== */
 async function handleRegister() {
     const nick = document.getElementById('reg-nick').value.trim();
     const pass = document.getElementById('reg-pass').value.trim();
     const email = document.getElementById('reg-email').value.trim();
     const codeInput = document.getElementById('reg-code').value.trim();
     const btn = document.getElementById('register-btn');
-
     if (!nick || !pass) return setAuthStatus('Заполни ник и пароль', 'err');
     if (!validateEmail(email)) return setAuthStatus('Укажи корректный email', 'err');
     if (!captchaToken) return setAuthStatus('Пройди капчу', 'err');
-
     btn.disabled = true; setAuthStatus('Создаём...', 'info');
-
     try {
         if (pendingEmail !== email) { resetCaptcha(); return setAuthStatus('Сначала нажми «Код»', 'err'); }
         const vr = verifyCode(codeInput);
         if (!vr.ok) { resetCaptcha(); return setAuthStatus('❌ ' + vr.reason, 'err'); }
-
         const checkRes = await fetch(`${FIREBASE_DB}/${nick}.json`);
-        if (await checkRes.json()) { resetCaptcha(); return setAuthStatus('❌ Этот ник уже занят', 'err'); }
-
-        const newUser = {
-            password: pass, email: email, email_verified: true,
-            limit: 5, limit_time: Date.now(), sub: 0,
-            role: 'user', created: new Date().toISOString()
-        };
+        if (await checkRes.json()) { resetCaptcha(); return setAuthStatus('❌ Этот ник занят', 'err'); }
+        const newUser = { password: pass, email: email, email_verified: true, limit: 5, limit_time: Date.now(), sub: 0, role: 'user', created: new Date().toISOString() };
         const put = await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(newUser) });
         if (!put.ok) throw new Error('Firebase: ' + put.status);
-
         pendingCode = null; pendingEmail = null; pendingNick = null;
         currentUser = nick; isAdmin = false; startApp();
-    } catch (e) {
-        console.error(e); resetCaptcha(); setAuthStatus('Ошибка: ' + e.message, 'err');
-    } finally { btn.disabled = false; }
+    } catch (e) { resetCaptcha(); setAuthStatus('Ошибка: ' + e.message, 'err'); }
+    finally { btn.disabled = false; }
 }
 
-/* ==================== GOOGLE ВХОД ==================== */
 async function handleGoogleLogin() {
-    if (!window.firebaseReady) {
-        setAuthStatus('⚠️ Firebase не инициализирован', 'err');
-        return;
-    }
+    if (!window.firebaseReady) return setAuthStatus('⚠️ Firebase не инициализирован', 'err');
     try {
         const provider = new window.firebaseGoogleProvider();
         await window.firebaseSignInWithPopup(window.firebaseAuth, provider);
     } catch (e) {
-        console.error("Google login error:", e);
         let msg = e.message || String(e);
-        if (e.code === 'auth/unauthorized-domain') {
-            msg = 'Домен "' + location.hostname + '" не авторизован. Firebase → Authentication → Settings → Authorized domains → добавь его.';
-        } else if (e.code === 'auth/popup-blocked') {
-            msg = 'Браузер заблокировал окно Google. Разреши popup для сайта.';
-        } else if (e.code === 'auth/popup-closed-by-user') {
-            msg = 'Окно Google закрыто.';
-        } else if (e.code === 'auth/operation-not-allowed') {
-            msg = 'Google-вход не включён. Firebase → Authentication → Sign-in method → Google → Enable.';
-        } else if (e.code === 'auth/invalid-api-key') {
-            msg = 'Неверный apiKey в firebaseConfig.';
-        }
+        if (e.code === 'auth/unauthorized-domain') msg = 'Домен "' + location.hostname + '" не авторизован';
+        else if (e.code === 'auth/popup-blocked') msg = 'Разреши popup';
+        else if (e.code === 'auth/popup-closed-by-user') msg = 'Окно закрыто';
+        else if (e.code === 'auth/operation-not-allowed') msg = 'Google-вход выключен в Firebase';
         setAuthStatus('❌ ' + msg, 'err');
     }
 }
-
 window.handleGoogleUser = async (user) => {
     try {
         const nick = user.displayName || user.email.split('@')[0];
@@ -527,59 +589,43 @@ window.handleGoogleUser = async (user) => {
         const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
         let data = await res.json();
         if (!data) {
-            data = { password: 'google_oauth_' + user.uid, email: email, email_verified: true, limit: 5, limit_time: Date.now(), sub: 0, role: 'user', created: new Date().toISOString() };
+            data = { password: 'google_oauth_' + user.uid, email, email_verified: true, limit: 5, limit_time: Date.now(), sub: 0, role: 'user', created: new Date().toISOString() };
             await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(data) });
         }
-        currentUser = nick;
-        isAdmin = false;
-        startApp();
-    } catch (e) {
-        console.error("Ошибка Google-пользователя:", e);
-        setAuthStatus('Ошибка: ' + e.message, 'err');
-    }
+        currentUser = nick; isAdmin = false; startApp();
+    } catch (e) { setAuthStatus('Ошибка: ' + e.message, 'err'); }
 };
 
-/* ==================== ГОСТЬ ==================== */
 function loginGuest() {
-    if (!captchaToken) return setAuthStatus('Пройди капчу для входа гостем', 'err');
-    currentUser = "guest_" + Math.floor(Math.random() * 99999);
-    isAdmin = false; startApp();
+    if (!captchaToken) return setAuthStatus('Пройди капчу для гостя', 'err');
+    currentUser = "guest_" + Math.floor(Math.random() * 99999); isAdmin = false; startApp();
 }
 
-/* ==================== СТАРТ/ВЫХОД ==================== */
+/* ==================== СТАРТ / ВЫХОД ==================== */
 function startApp() {
-    // Сохраняем в localStorage — теперь после F5 не разлогинит
     localStorage.setItem(STORAGE_USER, currentUser);
     localStorage.setItem(STORAGE_ADMIN, isAdmin ? '1' : '0');
-
     document.getElementById('auth-screen').classList.add('hidden');
     document.getElementById('main-screen').classList.add('active');
-    document.getElementById('user-panel').innerText = `Ник: ${currentUser}`;
+    document.getElementById('user-panel').innerText = currentUser;
     document.getElementById('user-panel').title = currentUser;
-
+    document.getElementById('admin-btn').style.display = isAdmin ? 'block' : 'none';
     chats = JSON.parse(localStorage.getItem(STORAGE_CHATS)) || [];
-    updateModelList('text');
-    setMode('text');
-    updateLimitUI();
+    updateModelList('text'); updateQuickPrompts('text');
+    setMode('text'); updateLimitUI(); renderChatList();
 }
 
 async function handleLogout() {
-    try {
-        if (window.firebaseReady && window.firebaseSignOut) await window.firebaseSignOut(window.firebaseAuth);
-    } catch (e) { console.warn("Firebase signOut:", e); }
-    localStorage.removeItem(STORAGE_USER);
-    localStorage.removeItem(STORAGE_ADMIN);
-    localStorage.removeItem(STORAGE_CHATS);
+    try { if (window.firebaseReady && window.firebaseSignOut) await window.firebaseSignOut(window.firebaseAuth); } catch (e) {}
+    localStorage.removeItem(STORAGE_USER); localStorage.removeItem(STORAGE_ADMIN); localStorage.removeItem(STORAGE_CHATS);
     location.reload();
 }
 
 function restoreSession() {
     const saved = localStorage.getItem(STORAGE_USER);
     if (!saved) return false;
-    currentUser = saved;
-    isAdmin = localStorage.getItem(STORAGE_ADMIN) === '1';
-    startApp();
-    return true;
+    currentUser = saved; isAdmin = localStorage.getItem(STORAGE_ADMIN) === '1';
+    startApp(); return true;
 }
 
 /* ==================== ЛИМИТЫ ==================== */
@@ -588,49 +634,114 @@ async function checkLimit() {
     const now = Date.now();
     let limitData = { limit: 5, limit_time: now, sub: 0 };
     if (!currentUser.startsWith("guest_")) {
-        try {
-            const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`);
-            limitData = await res.json();
-            if (limitData && limitData.sub > now) return true;
-        } catch (e) { console.warn("Не удалось проверить лимит:", e); }
+        try { const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`); limitData = await res.json(); if (limitData && limitData.sub > now) return true; } catch {}
     } else {
-        let gData = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{}');
-        if (!gData.limit_time) gData = { limit: 5, limit_time: now };
-        limitData = gData;
+        let g = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{}'); if (!g.limit_time) g = { limit: 5, limit_time: now }; limitData = g;
     }
-    if (limitData && now - limitData.limit_time > 3600000) {
-        limitData.limit = 5; limitData.limit_time = now;
-        await updateLimitData(limitData);
-    }
+    if (limitData && now - limitData.limit_time > 3600000) { limitData.limit = 5; limitData.limit_time = now; await updateLimitData(limitData); }
     if (limitData && limitData.limit <= 0) {
-        alert("Лимит 5 вопросов в час исчерпан! Купите подписку.");
-        window.open('https://kotos-ai.trademc.org/', '_blank');
-        return false;
+        toast('Лимит 5 вопросов в час исчерпан');
+        window.open('https://kotos-ai.trademc.org/', '_blank'); return false;
     }
     if (limitData) { limitData.limit--; await updateLimitData(limitData); }
     return true;
 }
-
 async function updateLimitData(data) {
-    if (!currentUser.startsWith("guest_")) {
-        try { await fetch(`${FIREBASE_DB}/${currentUser}.json`, { method: 'PATCH', body: JSON.stringify({ limit: data.limit, limit_time: data.limit_time }) }); } catch(e) {}
-    } else { localStorage.setItem('kotost_guest_limit', JSON.stringify(data)); }
+    if (!currentUser.startsWith("guest_")) { try { await fetch(`${FIREBASE_DB}/${currentUser}.json`, { method: 'PATCH', body: JSON.stringify({ limit: data.limit, limit_time: data.limit_time }) }); } catch {} }
+    else localStorage.setItem('kotost_guest_limit', JSON.stringify(data));
     updateLimitUI(data);
 }
-
 async function updateLimitUI(data = null) {
     const badge = document.getElementById('limit-badge');
-    if (isAdmin) { badge.innerText = "ADMIN ♾️"; return; }
+    if (isAdmin) { badge.innerText = "ADMIN ∞"; return; }
     if (!data) {
         const now = Date.now();
         if (!currentUser.startsWith("guest_")) {
-            try { const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`); data = await res.json(); if (data && data.sub > now) { badge.innerText = "PREMIUM ✅"; return; } } catch(e) {}
-        } else { data = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{"limit":5}'); }
+            try { const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`); data = await res.json();
+                if (data && data.sub > now) { badge.innerText = "∞ БЕЗЛИМИТ"; return; } } catch {}
+        } else data = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{"limit":5}');
     }
-    badge.innerText = `Лимит: ${data && data.limit !== undefined ? data.limit : 5}/5`;
+    if (data && data.sub > Date.now()) { badge.innerText = "∞ БЕЗЛИМИТ"; return; }
+    badge.innerText = `${data && data.limit !== undefined ? data.limit : 5}/5`;
 }
 
-/* ==================== ЧАТ ==================== */
+/* ==================== АДМИН-ПАНЕЛЬ ==================== */
+async function openAdmin() {
+    if (!isAdmin) return toast('Только для админа');
+    document.getElementById('admin-modal').style.display = 'flex';
+    await loadAdminList();
+}
+function closeAdmin() { document.getElementById('admin-modal').style.display = 'none'; }
+
+async function loadAdminList() {
+    const box = document.getElementById('admin-list');
+    box.innerHTML = 'Загрузка...';
+    try {
+        const res = await fetch(`${FIREBASE_DB}.json`);
+        const all = await res.json() || {};
+        box.innerHTML = '';
+        const entries = Object.entries(all).sort((a, b) => {
+            const aU = a[1].sub > Date.now() ? 1 : 0;
+            const bU = b[1].sub > Date.now() ? 1 : 0;
+            if (aU !== bU) return bU - aU;
+            return a[0].localeCompare(b[0]);
+        });
+        if (entries.length === 0) { box.innerHTML = '<p style="color:var(--text-dim);text-align:center;">Нет пользователей</p>'; return; }
+        for (const [nick, data] of entries) {
+            const isUnlimited = data.sub > Date.now();
+            const div = document.createElement('div');
+            div.className = 'admin-user-item';
+            div.innerHTML = `
+                <span class="admin-user-name">${escapeHtml(nick)}</span>
+                <span class="admin-user-status ${isUnlimited ? 'status-unlimited' : 'status-user'}">${isUnlimited ? '∞ безлимит' : 'обычный'}</span>
+                <button class="${isUnlimited ? 'revoke' : ''}" onclick="${isUnlimited ? 'revokeUnlimitedByName' : 'grantUnlimitedByName'}('${escapeHtml(nick)}')">
+                    ${isUnlimited ? '❌ Забрать' : '✅ Выдать'}
+                </button>`;
+            box.appendChild(div);
+        }
+    } catch (e) { box.innerHTML = '<p style="color:var(--red);">Ошибка загрузки: ' + e.message + '</p>'; }
+}
+
+async function grantUnlimitedByName(nick) {
+    try {
+        const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
+        const data = await res.json();
+        if (!data) return toast('Пользователь не найден');
+        data.sub = UNLIMITED_TIMESTAMP;
+        await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(data) });
+        toast(`✅ ${nick} получил безлимит`);
+        await loadAdminList();
+        if (nick === currentUser) updateLimitUI();
+    } catch (e) { toast('Ошибка: ' + e.message); }
+}
+
+async function revokeUnlimitedByName(nick) {
+    try {
+        const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
+        const data = await res.json();
+        if (!data) return toast('Пользователь не найден');
+        data.sub = 0;
+        await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(data) });
+        toast(`❌ ${nick} лишён безлимита`);
+        await loadAdminList();
+        if (nick === currentUser) updateLimitUI();
+    } catch (e) { toast('Ошибка: ' + e.message); }
+}
+
+async function grantUnlimited() {
+    const nick = document.getElementById('admin-nick').value.trim();
+    if (!nick) return toast('Введи ник');
+    await grantUnlimitedByName(nick);
+    document.getElementById('admin-nick').value = '';
+}
+async function revokeUnlimited() {
+    const nick = document.getElementById('admin-nick').value.trim();
+    if (!nick) return toast('Введи ник');
+    await revokeUnlimitedByName(nick);
+    document.getElementById('admin-nick').value = '';
+}
+
+/* ==================== ЧАТЫ ==================== */
 const CAT_SOUND_URL = "https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/meow.wav";
 const meowSound = new Audio(CAT_SOUND_URL);
 const playMeow = () => { meowSound.currentTime = 0; meowSound.play().catch(() => {}); };
@@ -644,34 +755,54 @@ const overlay = document.getElementById('overlay');
 const modelSelect = document.getElementById('model-select');
 const btnText = document.getElementById('mode-text-btn');
 const btnImg = document.getElementById('mode-img-btn');
+const headerTitle = document.getElementById('header-title');
 
-function saveChats() {
-    localStorage.setItem(STORAGE_CHATS, JSON.stringify(chats));
-    renderChatList();
-}
+function saveChats() { localStorage.setItem(STORAGE_CHATS, JSON.stringify(chats)); renderChatList(); }
 
 function toggleSidebar() {
     if (window.innerWidth <= 768) { sidebar.classList.toggle('open'); overlay.classList.toggle('show'); }
+    else { sidebar.classList.toggle('collapsed'); document.getElementById('collapse-btn').textContent = sidebar.classList.contains('collapsed') ? '▶' : '◀'; }
 }
+function closeSidebarMobile() { if (window.innerWidth <= 768) { sidebar.classList.remove('open'); overlay.classList.remove('show'); } }
 
 function updateModelList(mode) {
-    modelSelect.innerHTML = mode === 'text'
-        ? `<option value="openai">🧠 OpenAI (Баланс)</option><option value="openai-fast">⚡ OpenAI Fast (Скорость)</option><option value="deepseek-reasoning">🤔 DeepSeek (Рассуждает)</option>`
-        : `<option value="flux">🎨 Flux (Реалистичные фото)</option><option value="turbo">⚡ Turbo (Быстрые картинки)</option>`;
+    if (mode === 'text') {
+        modelSelect.innerHTML = `<option value="openai">🧠 OpenAI</option><option value="openai-fast">⚡ Fast</option><option value="deepseek-reasoning">🤔 DeepSeek</option>`;
+    } else {
+        modelSelect.innerHTML = `<option value="flux">🎨 Flux</option><option value="turbo">⚡ Turbo</option><option value="pixel">🎮 Пиксельная текстура 16×16</option>`;
+    }
 }
+
+function updateQuickPrompts(mode) {
+    const isPixel = mode === 'image' && modelSelect.value === 'pixel';
+    const key = isPixel ? 'pixel' : mode;
+    const prompts = QUICK_PROMPTS[key] || QUICK_PROMPTS.text;
+    document.getElementById('quick-prompts').innerHTML = prompts.map(p => `<button class="quick-prompt" onclick="useQuickPrompt(this)">${p}</button>`).join('');
+}
+function useQuickPrompt(btn) { userInput.value = btn.textContent; userInput.focus(); }
 
 function setMode(mode) {
     currentMode = mode; btnText.classList.toggle('active', mode === 'text'); btnImg.classList.toggle('active', mode === 'image');
-    updateModelList(mode);
+    updateModelList(mode); updateQuickPrompts(mode);
     const modeChats = chats.filter(c => c.type === mode);
-    if (modeChats.length > 0) switchChat(modeChats[0].id); else createNewChat(mode);
+    if (modeChats.length > 0) switchChat(modeChats[0].id);
+    else { currentChatId = null; renderEmptyChat(); }
     userInput.placeholder = mode === 'text' ? "Задай вопрос..." : "Опиши картинку...";
 }
 
+function renderEmptyChat() {
+    chatBox.innerHTML = `
+        <div class="empty-chat">
+            <img src="https://github.com/daniilbuzov/cat-ness-smp/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png?raw=true" alt="Котость">
+            <h2>${currentMode === 'text' ? 'Привет, я Котость 🐱' : 'Что нарисуем? 🎨'}</h2>
+            <p>${currentMode === 'text' ? 'Задай вопрос, попроси код или просто пообщайся.' : 'Опиши картинку или выбери «Пиксельную текстуру» в меню.'}</p>
+        </div>`;
+    headerTitle.textContent = currentMode === 'text' ? 'Котость ИИ' : 'Котость · Картинки';
+}
+
 function createNewChat(mode = 'text') {
-    const newChat = { id: Date.now().toString(), type: mode, title: mode === 'text' ? "Новый чат" : "Новый рисунок", messages: [{ role: 'assistant', content: mode === 'text' ? 'Мяу! Я Котость. Готова помочь! 🎄' : 'Мяу! Опиши, что нарисовать! 🎨' }] };
-    chats.unshift(newChat); currentChatId = newChat.id; saveChats(); switchChat(newChat.id);
-    if (window.innerWidth <= 768 && sidebar.classList.contains('open')) toggleSidebar();
+    const newChat = { id: Date.now().toString(), type: mode, title: mode === 'text' ? "Новый чат" : "Новый рисунок", messages: [] };
+    chats.unshift(newChat); currentChatId = newChat.id; saveChats(); switchChat(newChat.id); closeSidebarMobile();
 }
 
 function deleteChat(id, event) {
@@ -680,131 +811,264 @@ function deleteChat(id, event) {
         chats = chats.filter(c => c.id !== id);
         if (currentChatId === id) {
             const remaining = chats.filter(c => c.type === currentMode);
-            if (remaining.length > 0) switchChat(remaining[0].id); else createNewChat(currentMode);
+            if (remaining.length > 0) switchChat(remaining[0].id);
+            else { currentChatId = null; renderEmptyChat(); saveChats(); }
         } else saveChats();
     }
 }
 
 function switchChat(id) {
-    currentChatId = id; const chat = chats.find(c => c.id === id); if (!chat) return;
-    currentMode = chat.type || 'text'; btnText.classList.toggle('active', currentMode === 'text'); btnImg.classList.toggle('active', currentMode === 'image');
-    updateModelList(currentMode); chatBox.innerHTML = '';
-    chat.messages.forEach(msg => renderMessage(msg.role === 'user' ? 'user' : 'bot', msg.content)); renderChatList();
+    currentChatId = id;
+    const chat = chats.find(c => c.id === id);
+    if (!chat) return;
+    currentMode = chat.type || 'text';
+    btnText.classList.toggle('active', currentMode === 'text');
+    btnImg.classList.toggle('active', currentMode === 'image');
+    updateModelList(currentMode); updateQuickPrompts(currentMode);
+    headerTitle.textContent = chat.title || 'Котость ИИ';
+    chatBox.innerHTML = '';
+    if (chat.messages.length === 0) { renderEmptyChat(); renderChatList(); return; }
+    chat.messages.forEach((msg, idx) => renderMessage(msg.role === 'user' ? 'user' : 'bot', msg.content, idx));
+    renderChatList();
+    closeSidebarMobile();
+    setTimeout(() => chatBox.scrollTop = chatBox.scrollHeight, 50);
 }
 
 function renderChatList() {
+    const query = (document.getElementById('search-chats').value || '').toLowerCase().trim();
     chatList.innerHTML = '';
-    chats.filter(c => c.type === currentMode).forEach(chat => {
+    const filtered = chats.filter(c => c.type === currentMode && (!query || c.title.toLowerCase().includes(query)));
+    if (filtered.length === 0) { chatList.innerHTML = `<div class="chat-empty-search">${query ? 'Ничего не найдено' : 'Нет чатов'}</div>`; return; }
+    filtered.forEach(chat => {
         const div = document.createElement('div');
         div.className = `chat-item ${chat.id === currentChatId ? 'active' : ''}`;
-        div.innerHTML = `<span class="chat-title">${chat.title}</span><button class="delete-chat-btn" onclick="deleteChat('${chat.id}', event)">✕</button>`;
-        div.onclick = () => { switchChat(chat.id); if (window.innerWidth <= 768) toggleSidebar(); };
+        div.innerHTML = `<span class="chat-title">${escapeHtml(chat.title)}</span><button class="delete-chat-btn" onclick="deleteChat('${chat.id}', event)">✕</button>`;
+        div.onclick = () => switchChat(chat.id);
         chatList.appendChild(div);
     });
 }
 
-/* ==================== РЕНДЕР СООБЩЕНИЙ (ИСПРАВЛЕН) ==================== */
-function renderMessage(sender, text) {
+/* ==================== РЕНДЕР СООБЩЕНИЙ (код в чате) ==================== */
+function renderMessage(sender, text, idx = -1) {
     const msgDiv = document.createElement('div');
     msgDiv.classList.add('message', sender === 'user' ? 'user-msg' : 'bot-msg');
+    msgDiv.dataset.idx = idx;
     const contentDiv = document.createElement('div');
     contentDiv.style.whiteSpace = 'pre-wrap';
+    contentDiv.style.wordBreak = 'break-word';
 
-    // 1. Сначала извлекаем блоки кода и СОХРАНЯЕМ ОРИГИНАЛ в codeStore
+    // Извлекаем блоки кода
     const codeBlocks = [];
-    let processed = String(text).replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
+    let processed = String(text).replace(/```(\w*)\n([\s\S]*?)```/g, (m, lang, code) => {
         const id = 'code_' + (codeCounter++);
-        codeStore[id] = code;              // ← ОРИГИНАЛЬНЫЙ код, без escaping
-        const placeholder = `\x00CODEBLOCK${codeBlocks.length}\x00`;
-        codeBlocks.push({ id, lang, code, placeholder });
-        return placeholder;
+        codeStore[id] = code;
+        const ph = `\x00CB${codeBlocks.length}\x00`;
+        codeBlocks.push({ id, lang, code, ph });
+        return ph;
     });
 
-    // 2. Escaping остального текста
-    processed = processed
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+    // Escaping остального текста
+    processed = processed.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-    // 3. Картинки
-    processed = processed.replace(/!\[(.*?)\]\((.*?)\)/g, (match, alt, url) =>
-        `<div class="image-wrapper"><div style="position: relative; display: inline-block;"><img src="${url}" class="generated-image"><div class="watermark">Котость ИИ</div></div><a href="${url}" target="_blank" class="download-img-btn">⬇ Скачать</a></div>`
-    );
+    // Картинки markdown
+    processed = processed.replace(/!\[(.*?)\]\((.*?)\)/g, (m, alt, url) =>
+        `<div class="image-wrapper"><div style="position:relative;display:inline-block;"><img src="${url}" class="generated-image"><div class="watermark">Котость</div></div><a href="${url}" target="_blank" download="kotost.png" class="download-img-btn">⬇ Скачать</a></div>`);
 
-    // 4. Восстанавливаем блоки кода с правильным escaping ТОЛЬКО для отображения
-    codeBlocks.forEach(({ id, lang, code, placeholder }) => {
+    // Встраиваем код прямо в чат (без панели-обёртки)
+    codeBlocks.forEach(({ id, lang, code, ph }) => {
         const escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        const html = `<div class="code-container"><div class="code-header"><span>${lang || 'text'}</span><div class="code-actions">${lang==='html'?`<button onclick="runHtml('${id}')">▶ Запустить</button>`:''}<button onclick="copyCode('${id}')">Копировать</button></div></div><pre><code id="${id}">${escaped}</code></pre></div>`;
-        processed = processed.replace(placeholder, html);
+        const html = `<pre class="msg-code-pre"><code>${escaped}</code></pre>` +
+            `<div class="msg-code-actions">` +
+                (lang === 'html' ? `<button class="inline-btn" onclick="runHtml('${id}')">▶ Запустить</button>` : '') +
+                `<button class="inline-btn" onclick="copyCode('${id}')">📋 Копировать</button>` +
+                `<span style="font-size:11px;color:var(--text-dim);align-self:center;padding:0 4px;">${lang || 'code'}</span>` +
+            `</div>`;
+        processed = processed.replace(ph, html);
     });
 
     contentDiv.innerHTML = processed;
     msgDiv.appendChild(contentDiv);
+
+    if (sender === 'bot' && idx >= 0) {
+        const actions = document.createElement('div');
+        actions.className = 'msg-actions';
+        actions.innerHTML = `
+            <button onclick="copyMessage(${idx})" title="Копировать">📋</button>
+            <button onclick="regenerate(${idx})" title="Перегенерировать">🔄</button>
+            <button onclick="deleteMessage(${idx})" title="Удалить">🗑️</button>`;
+        msgDiv.appendChild(actions);
+    }
+
     chatBox.appendChild(msgDiv);
     chatBox.scrollTop = chatBox.scrollHeight;
 }
 
-window.copyCode = (id) => {
-    navigator.clipboard.writeText(codeStore[id]).then(() => alert("Скопировано!")).catch(() => alert("Не удалось скопировать"));
-};
+function showTyping() {
+    if (isTyping) return;
+    isTyping = true;
+    const div = document.createElement('div');
+    div.className = 'message bot-msg';
+    div.id = 'typing-indicator';
+    div.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+function hideTyping() { const el = document.getElementById('typing-indicator'); if (el) el.remove(); isTyping = false; }
 
-/* ==================== ЗАПУСК HTML-ИГР (Blob URL) ==================== */
+window.copyCode = (id) => navigator.clipboard.writeText(codeStore[id]).then(() => toast('Скопировано!')).catch(() => toast('Не удалось'));
 window.runHtml = (id) => {
-    const html = codeStore[id];
-    if (!html) return alert('Код не найден');
-
+    const html = codeStore[id]; if (!html) return toast('Код не найден');
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const w = window.open(url, '_blank');
-
-    if (!w) {
-        alert('Браузер заблокировал окно. Разреши всплывающие окна для этого сайта и попробуй снова.');
-        URL.revokeObjectURL(url);
-        return;
-    }
-
-    // Освобождаем память через минуту
+    if (!w) { toast('Разреши всплывающие окна'); URL.revokeObjectURL(url); return; }
     setTimeout(() => URL.revokeObjectURL(url), 60000);
 };
+window.copyMessage = (idx) => {
+    const chat = chats.find(c => c.id === currentChatId); if (!chat) return;
+    navigator.clipboard.writeText(chat.messages[idx].content).then(() => toast('Скопировано'));
+};
+window.deleteMessage = (idx) => {
+    const chat = chats.find(c => c.id === currentChatId); if (!chat) return;
+    if (!confirm('Удалить сообщение?')) return;
+    chat.messages.splice(idx, 1);
+    saveChats(); switchChat(currentChatId);
+};
+window.regenerate = async (idx) => {
+    const chat = chats.find(c => c.id === currentChatId); if (!chat) return;
+    if (chat.messages[idx].role !== 'assistant') return;
+    if (!(await checkLimit())) return;
+    chat.messages.splice(idx, 1);
+    saveChats(); switchChat(currentChatId);
+    showTyping();
+    sendBtn.disabled = true; userInput.disabled = true;
+    try {
+        const apiMessages = [{ role: 'system', content: 'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу".' }, ...chat.messages.slice(-8)];
+        const aiText = await fetchAI(apiMessages);
+        hideTyping();
+        chat.messages.push({ role: 'assistant', content: aiText });
+        saveChats(); switchChat(currentChatId); playMeow();
+    } catch (e) { hideTyping(); toast(e.message); }
+    finally { sendBtn.disabled = false; userInput.disabled = false; userInput.focus(); }
+};
 
-/* ==================== ИИ (каскад) ==================== */
+/* ==================== ЭКСПОРТ ==================== */
+function exportChat() {
+    const chat = chats.find(c => c.id === currentChatId);
+    if (!chat) return toast('Нет активного чата');
+    const text = chat.messages.map(m => `[${m.role === 'user' ? 'Ты' : 'Котость'}]\n${m.content}`).join('\n\n---\n\n');
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `kotost_${chat.title.replace(/[^a-zа-я0-9]/gi, '_')}.txt`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('📥 Чат экспортирован');
+}
+
+/* ==================== AI ==================== */
 async function fetchAI(messages) {
     try {
         const r = await fetch("https://api.llm7.io/v1/chat/completions", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' }, body: JSON.stringify({ model: 'gpt-4o-mini', messages }) });
-        if (r.ok) { const data = await r.json(); if (data.choices?.[0]?.message?.content) return data.choices[0].message.content; }
-    } catch (e) { console.warn('LLM7:', e.message); }
-
+        if (r.ok) { const d = await r.json(); if (d.choices?.[0]?.message?.content) return d.choices[0].message.content; }
+    } catch (e) {}
     try {
         await new Promise(r => setTimeout(r, 500));
         const r = await fetch("https://text.pollinations.ai/openai", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Referer': 'https://google.com' }, body: JSON.stringify({ model: 'openai', messages }) });
-        if (r.ok) { const data = await r.json(); if (data.choices?.[0]?.message?.content) return data.choices[0].message.content; }
-    } catch (e) { console.warn('Pollinations POST:', e.message); }
-
+        if (r.ok) { const d = await r.json(); if (d.choices?.[0]?.message?.content) return d.choices[0].message.content; }
+    } catch (e) {}
     try {
         await new Promise(r => setTimeout(r, 500));
-        const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')?.content || 'Привет';
-        const r = await fetch(`https://text.pollinations.ai/${encodeURIComponent(lastUserMsg)}`);
-        if (r.ok) { const text = await r.text(); if (text && text.length > 3) return text; }
-    } catch (e) { console.warn('Pollinations GET:', e.message); }
-
+        const last = [...messages].reverse().find(m => m.role === 'user')?.content || 'Привет';
+        const r = await fetch(`https://text.pollinations.ai/${encodeURIComponent(last)}`);
+        if (r.ok) { const t = await r.text(); if (t && t.length > 3) return t; }
+    } catch (e) {}
     try {
         await new Promise(r => setTimeout(r, 500));
         const r = await fetch("https://api.llm7.io/v1/chat/completions", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' }, body: JSON.stringify({ model: 'deepseek-chat', messages }) });
-        if (r.ok) { const data = await r.json(); if (data.choices?.[0]?.message?.content) return data.choices[0].message.content; }
-    } catch (e) { console.warn('LLM7 DeepSeek:', e.message); }
-
-    throw new Error("Все бесплатные AI-сервисы недоступны. Попробуй через 1-2 минуты, мяу.");
+        if (r.ok) { const d = await r.json(); if (d.choices?.[0]?.message?.content) return d.choices[0].message.content; }
+    } catch (e) {}
+    throw new Error("Все AI недоступны. Попробуй через минуту.");
 }
 
+/* ==================== ПИКСЕЛЬНЫЕ ТЕКСТУРЫ ==================== */
+async function generatePixelTexture(description) {
+    const prompt = `Сгенерируй пиксельную текстуру 16x16 пикселей для игры по описанию: "${description}".
+
+ТРЕБОВАНИЯ:
+- Ответ ТОЛЬКО в формате JSON-массива (без markdown, без комментариев, без \`\`\`json)
+- 16 строк, каждая строка — массив ровно из 16 цветов в hex формате "#RRGGBB"
+- Цвета должны создавать цельный красивый паттерн (например: кирпичная стена, трава, камень, дерево, вода, лава, снег)
+- Используй от 3 до 6 разных цветов, но можно больше
+- Пиксели должны быть распределены логично (не случайный шум)
+
+ПРИМЕР структуры (не копируй, это только формат):
+[["#a0522d","#8b4513",...],["#a0522d",...],...]`;
+
+    const apiMessages = [
+        { role: 'system', content: 'Ты — генератор пиксельных текстур. Отвечай ТОЛЬКО валидным JSON-массивом без markdown.' },
+        { role: 'user', content: prompt }
+    ];
+
+    let response = await fetchAI(apiMessages);
+    response = response.trim();
+
+    // Убираем markdown-обёртки
+    response = response.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
+
+    // Пытаемся найти JSON в ответе
+    let pixels;
+    try {
+        pixels = JSON.parse(response);
+    } catch (e) {
+        const match = response.match(/\[\s*\[[\s\S]*\]\s*\]/);
+        if (match) {
+            try { pixels = JSON.parse(match[0]); }
+            catch (e2) { throw new Error('Не удалось распарсить JSON текстуры'); }
+        } else {
+            throw new Error('ИИ вернул не JSON. Попробуй ещё раз или другое описание.');
+        }
+    }
+
+    // Валидация
+    if (!Array.isArray(pixels) || pixels.length !== 16) throw new Error('Неверная высота текстуры (нужно 16 строк)');
+    for (let y = 0; y < 16; y++) {
+        if (!Array.isArray(pixels[y]) || pixels[y].length !== 16) throw new Error(`Строка ${y} не 16 цветов`);
+        for (let x = 0; x < 16; x++) {
+            const c = String(pixels[y][x]);
+            if (!/^#[0-9a-fA-F]{6}$/.test(c)) throw new Error(`Невалидный цвет "${c}" в [${y}][${x}]`);
+        }
+    }
+    return pixels;
+}
+
+async function renderPixelTexture(pixels, size = 256) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size; canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const px = size / 16;
+    for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+            ctx.fillStyle = pixels[y][x];
+            ctx.fillRect(x * px, y * px, px, px);
+        }
+    }
+    return canvas.toDataURL('image/png');
+}
+
+/* ==================== ОТПРАВКА ==================== */
 async function sendMessage() {
     const prompt = userInput.value.trim();
     const fileInput = document.getElementById('file-input');
     if (!prompt && !fileInput.files[0]) return;
     if (!(await checkLimit())) return;
-    if (!currentChatId) createNewChat(currentMode);
-    const currentChat = chats.find(c => c.id === currentChatId);
 
-    userInput.disabled = true; sendBtn.disabled = true; sendBtn.textContent = "..."; userInput.style.height = '46px';
+    if (!currentChatId) createNewChat(currentMode);
+    const chat = chats.find(c => c.id === currentChatId);
+
+    userInput.disabled = true; sendBtn.disabled = true; sendBtn.textContent = "...";
+    userInput.style.height = '46px';
 
     let finalPrompt = prompt;
     if (fileInput.files[0]) {
@@ -812,39 +1076,76 @@ async function sendMessage() {
         finalPrompt += `\n\n[Файл: ${fileInput.files[0].name}]\n\`\`\`\n${text.substring(0, 1500)}\n\`\`\``;
     }
 
-    renderMessage('user', finalPrompt); currentChat.messages.push({ role: 'user', content: finalPrompt });
-    if (currentChat.messages.length === 2) currentChat.title = (prompt || "Файл").substring(0, 25) + '...';
-    saveChats(); userInput.value = ''; fileInput.value = ''; playMeow();
+    if (chat.messages.length === 0) chatBox.innerHTML = '';
+    chat.messages.push({ role: 'user', content: finalPrompt });
+    if (chat.messages.length === 1) { chat.title = (prompt || "Файл").substring(0, 30); headerTitle.textContent = chat.title; }
+    saveChats();
+    renderMessage('user', finalPrompt, chat.messages.length - 1);
+    userInput.value = ''; fileInput.value = ''; playMeow();
 
-    if (currentChat.type === 'image') {
+    // === ПИКСЕЛЬНАЯ ТЕКСТУРА ===
+    if (chat.type === 'image' && modelSelect.value === 'pixel') {
+        showTyping();
+        try {
+            const pixels = await generatePixelTexture(prompt);
+            const dataUrl = await renderPixelTexture(pixels, 256);
+            hideTyping();
+            const md = `![Пиксельная текстура: ${prompt}](${dataUrl})`;
+            const msg = `Мяу! Вот пиксельная текстура 16×16 по запросу «${prompt}»:\n\n${md}\n\nМожешь скачать PNG — она уже увеличена до 256×256 без размытия.`;
+            chat.messages.push({ role: 'assistant', content: msg });
+            saveChats(); renderMessage('bot', msg, chat.messages.length - 1); playMeow();
+        } catch (e) {
+            hideTyping();
+            const msg = `Мяу… Не получилось: ${e.message}\n\nПопробуй описать по-другому (например: «кирпичная стена», «трава с цветами», «каменная плитка»).`;
+            chat.messages.push({ role: 'assistant', content: msg });
+            saveChats(); renderMessage('bot', msg, chat.messages.length - 1);
+        } finally {
+            userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus();
+        }
+        return;
+    }
+
+    // === ОБЫЧНАЯ ГЕНЕРАЦИЯ КАРТИНКИ ===
+    if (chat.type === 'image') {
+        showTyping();
         try {
             const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt + ", masterpiece, best quality")}?width=1024&height=1024&nologo=true&safe=true`;
-            const markdownImg = `![${prompt}](${imgUrl})`;
+            const md = `![${prompt}](${imgUrl})`;
             await new Promise(r => setTimeout(r, 1500));
-            renderMessage('bot', `Мяу! Вот твоя картинка:\n${markdownImg}`);
-            currentChat.messages.push({ role: 'assistant', content: markdownImg }); saveChats(); playMeow();
-        } catch (e) { renderMessage('bot', "Мяу... Не удалось нарисовать."); }
+            hideTyping();
+            const msg = `Мяу! Вот твоя картинка:\n${md}`;
+            chat.messages.push({ role: 'assistant', content: msg });
+            saveChats(); renderMessage('bot', msg, chat.messages.length - 1); playMeow();
+        } catch (e) { hideTyping(); toast('Не удалось нарисовать'); }
         finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
         return;
     }
 
+    // === ТЕКСТ ===
+    showTyping();
     try {
-        const apiMessages = [{ role: 'system', content: 'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу".' }, ...currentChat.messages.slice(-8)];
+        const apiMessages = [{ role: 'system', content: 'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу".' }, ...chat.messages.slice(-8)];
         const aiText = await fetchAI(apiMessages);
-        renderMessage('bot', aiText); currentChat.messages.push({ role: 'assistant', content: aiText }); saveChats(); playMeow();
-    } catch (error) { renderMessage('bot', "Мяу... " + error.message); }
+        hideTyping();
+        chat.messages.push({ role: 'assistant', content: aiText });
+        saveChats(); renderMessage('bot', aiText, chat.messages.length - 1); playMeow();
+    } catch (e) { hideTyping(); toast(e.message); }
     finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
 }
 
-userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
-
-/* ==================== ВОССТАНОВЛЕНИЕ СЕССИИ ПРИ СТАРТЕ ==================== */
-window.addEventListener('DOMContentLoaded', () => {
-    // Пытаемся восстановить сессию из localStorage
-    if (!restoreSession()) {
-        // Иначе показываем экран входа (он уже виден по умолчанию)
-    }
+/* ==================== СКРОЛЛ ==================== */
+chatBox.addEventListener('scroll', () => {
+    const btn = document.getElementById('scroll-top');
+    if (chatBox.scrollTop > 300) btn.classList.add('show'); else btn.classList.remove('show');
 });
+function scrollToTop() { chatBox.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* ==================== СМЕНА МОДЕЛИ ==================== */
+modelSelect.addEventListener('change', () => updateQuickPrompts(currentMode));
+
+/* ==================== СТАРТ ==================== */
+userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+window.addEventListener('DOMContentLoaded', () => { restoreSession(); });
 </script>
 </body>
 </html>
