@@ -60,23 +60,36 @@
         #sidebar { width: 280px; background: var(--panel-glass); backdrop-filter: blur(20px); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; transition: transform 0.3s, width 0.3s; overflow: hidden; }
         #sidebar.collapsed { width: 0; transform: translateX(-100%); border: none; }
         #sidebar-header { padding: 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
-        .brand-mini { display: flex; align-items: center; gap: 10px; padding: 4px; border-radius: 10px; cursor: pointer; }
-        .brand-mini img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid var(--accent); }
-        .brand-mini-text { font-size: 16px; font-weight: 800; color: var(--gold); }
+
+        /* ==== Логотип-кот в сайдбаре ==== */
+        .brand-mini { display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 12px; cursor: pointer; transition: 0.2s; }
+        .brand-mini:hover { background: rgba(255,127,0,0.1); }
+        .brand-mini img {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #000;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 12px rgba(255,127,0,0.4);
+            flex-shrink: 0;
+        }
+        .brand-mini-text { font-size: 16px; font-weight: 800; color: var(--gold); line-height: 1.2; }
+        .brand-mini-sub { font-size: 10px; color: var(--text-dim); font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+
         .user-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
         .user-panel { background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; color: var(--gold); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .btn-icon { background: transparent; border: 1px solid var(--border); color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; flex-shrink: 0; }
         .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
         .btn-logout:hover { border-color: var(--red) !important; color: var(--red) !important; }
-        #admin-btn { display: none; background: linear-gradient(135deg, #ffd700, #ff8c00); border: none; color: #000; padding: 8px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
+        #admin-btn { display: none; background: linear-gradient(135deg, #ffd700, #ff8c00); border: none; color: #000; padding: 8px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; font-family: inherit; }
         .search-box { position: relative; }
         .search-box input { width: 100%; padding: 8px 12px 8px 32px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-size: 13px; outline: none; }
         .search-box input:focus { border-color: var(--accent); }
         .search-box::before { content: "🔍"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; opacity: 0.6; pointer-events: none; }
         .mode-toggle { display: flex; gap: 5px; background: rgba(0,0,0,0.3); padding: 4px; border-radius: 8px; }
-        .mode-btn { flex: 1; background: none; border: none; color: var(--text-dim); padding: 8px 4px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.2s; }
+        .mode-btn { flex: 1; background: none; border: none; color: var(--text-dim); padding: 8px 4px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.2s; font-family: inherit; }
         .mode-btn.active { background: var(--accent); color: #000; }
-        #new-chat-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--gold)); color: #000; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px var(--accent-glow); }
+        #new-chat-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--gold)); color: #000; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px var(--accent-glow); font-family: inherit; }
         #chat-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
         .chat-item { padding: 10px 12px; border-radius: 8px; cursor: pointer; color: var(--text-muted); font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
         .chat-item:hover { background: rgba(255,127,0,0.08); }
@@ -90,13 +103,15 @@
         #overlay.show { display: block; }
 
         #main { flex: 1; display: flex; flex-direction: column; height: 100%; min-width: 0; }
+
+        /* ==== Header с баннером (десктоп) ==== */
         header { position: relative; flex-shrink: 0; overflow: hidden; border-bottom: 2px solid var(--accent); height: 110px; }
         .header-banner { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
         .header-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.5) 100%); display: flex; align-items: center; padding: 0 16px; gap: 12px; z-index: 2; }
-        #menu-btn { display: none; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 22px; padding: 6px 10px; border-radius: 8px; cursor: pointer; backdrop-filter: blur(10px); }
+        #menu-btn { display: none; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 22px; padding: 6px 10px; border-radius: 8px; cursor: pointer; backdrop-filter: blur(10px); font-family: inherit; }
         .header-title { color: #fff; font-size: 18px; font-weight: bold; text-shadow: 0 2px 8px rgba(0,0,0,0.9); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .header-buttons { display: flex; gap: 6px; }
-        .header-btn { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; backdrop-filter: blur(10px); }
+        .header-btn { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; backdrop-filter: blur(10px); font-family: inherit; }
         .header-btn:hover { background: var(--accent); border-color: var(--accent); color: #000; }
         .limit-badge { background: rgba(211,47,47,0.9); color: #fff; padding: 6px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; backdrop-filter: blur(10px); white-space: nowrap; }
 
@@ -107,7 +122,7 @@
         .bot-msg { background: var(--panel); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border); width: 100%; box-shadow: var(--shadow); }
         .msg-actions { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; opacity: 0; transition: opacity 0.2s; background: rgba(0,0,0,0.5); padding: 2px; border-radius: 6px; }
         .message:hover .msg-actions { opacity: 1; }
-        .msg-actions button { background: transparent; border: none; color: #fff; font-size: 12px; padding: 4px 6px; border-radius: 4px; cursor: pointer; }
+        .msg-actions button { background: transparent; border: none; color: #fff; font-size: 12px; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-family: inherit; }
         .msg-actions button:hover { background: rgba(255,255,255,0.2); }
 
         .msg-code-pre { background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 8px 0 0; overflow-x: auto; font-family: 'Consolas', 'Courier New', monospace; font-size: 13px; line-height: 1.5; color: #b3e5b3; white-space: pre; word-break: normal; }
@@ -139,12 +154,12 @@
         .chip:hover { border-color: var(--accent); color: var(--accent); }
         .chip.active { background: var(--accent); border-color: var(--accent); color: #000; }
         .chip-small { padding: 4px 10px; font-size: 11px; border-radius: 12px; }
-        .quick-prompt { background: rgba(255,127,0,0.1); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+        .quick-prompt { background: rgba(255,127,0,0.1); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; font-family: inherit; }
         .quick-prompt:hover { background: var(--accent); color: #000; border-color: var(--accent); }
         .input-row { display: flex; gap: 8px; align-items: flex-end; width: 100%; }
         textarea { flex: 1; background: rgba(0,0,0,0.3); color: var(--text); border: 1px solid var(--border); border-radius: 22px; padding: 12px 18px; font-family: inherit; font-size: 15px; resize: none; height: 46px; max-height: 140px; outline: none; min-width: 0; }
         textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-        #send-btn { background: linear-gradient(135deg, var(--accent), var(--gold)); color: #000; border: none; border-radius: 50%; width: 46px; height: 46px; font-size: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px var(--accent-glow); }
+        #send-btn { background: linear-gradient(135deg, var(--accent), var(--gold)); color: #000; border: none; border-radius: 50%; width: 46px; height: 46px; font-size: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px var(--accent-glow); font-family: inherit; }
         #send-btn:hover:not(:disabled) { transform: scale(1.05); }
         #send-btn:disabled { background: #555; color: #888; box-shadow: none; cursor: not-allowed; }
         .file-label { background: rgba(0,0,0,0.3); color: var(--gold); border: 1px solid var(--gold); border-radius: 50%; cursor: pointer; font-size: 18px; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -185,21 +200,45 @@
         .key-meta { font-size: 10px; color: var(--text-dim); }
         .key-item button { padding: 5px 8px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px; background: var(--accent); color: #000; font-family: inherit; }
         .key-item button.revoke { background: #dc2626; color: #fff; }
-        .modal-close-btn { padding: 14px 20px; background: var(--accent); color: #000; border: none; font-weight: bold; cursor: pointer; font-size: 14px; width: 100%; }
+        .modal-close-btn { padding: 14px 20px; background: var(--accent); color: #000; border: none; font-weight: bold; cursor: pointer; font-size: 14px; width: 100%; font-family: inherit; }
 
+        /* ==================== МОБИЛЬНЫЙ ==================== */
         @media (max-width: 768px) {
-            #sidebar { position: fixed; top: 0; left: 0; height: 100dvh; width: 280px; transform: translateX(-100%); }
+            #sidebar { position: fixed; top: 0; left: 0; height: 100dvh; width: 260px; transform: translateX(-100%); }
             #sidebar.open { transform: translateX(0); }
-            #sidebar.collapsed { width: 280px; transform: translateX(-100%); }
-            #menu-btn { display: flex; }
-            .message { max-width: 95%; }
-            header { height: 80px; }
-            .header-title { font-size: 15px; }
-            .empty-chat img { width: 110px; height: 110px; }
-            .empty-chat h2 { font-size: 26px; }
-            #chat-box { padding: 14px 12px; }
-            .limit-badge { padding: 4px 8px; font-size: 11px; }
+            #sidebar.collapsed { width: 260px; transform: translateX(-100%); }
+            #menu-btn { display: flex; width: 36px; height: 36px; padding: 0; align-items: center; justify-content: center; font-size: 20px; }
+            header { height: 56px; }
+            .header-banner { display: none; }
+            .header-overlay { position: static; height: 100%; padding: 0 10px; background: var(--panel); gap: 8px; }
+            .header-title { font-size: 15px; color: var(--gold); }
             .header-btn { width: 32px; height: 32px; font-size: 14px; }
+            .limit-badge { padding: 4px 8px; font-size: 10px; }
+            .message { max-width: 95%; padding: 10px 12px; font-size: 14px; }
+            .empty-chat img { width: 100px; height: 100px; margin-bottom: 14px; }
+            .empty-chat h2 { font-size: 24px; }
+            .empty-chat p { font-size: 13px; }
+            #chat-box { padding: 12px 10px; gap: 12px; }
+            .input-area { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
+            .chip { padding: 5px 10px; font-size: 11px; }
+            .quick-prompt { padding: 5px 10px; font-size: 11px; }
+            textarea { height: 44px; font-size: 15px; padding: 11px 16px; }
+            #send-btn { width: 44px; height: 44px; font-size: 18px; }
+            .file-label { width: 44px; height: 44px; font-size: 16px; }
+            .brand-mini img { width: 36px; height: 36px; }
+            .brand-mini-text { font-size: 14px; }
+            .msg-code-pre { font-size: 12px; padding: 10px; }
+            .msg-actions { opacity: 1; background: rgba(0,0,0,0.7); }
+            .msg-actions button { padding: 5px 7px; }
+            .modal-box { max-height: 95vh; }
+            .modal-body { padding: 12px 14px; }
+        }
+        @media (max-width: 420px) {
+            .header-btn { width: 30px; height: 30px; font-size: 13px; }
+            .auth-header img { max-width: 200px; }
+            .empty-chat img { width: 90px; height: 90px; }
+            .empty-chat h2 { font-size: 22px; }
+            .auth-box { padding: 18px 16px; }
         }
     </style>
 </head>
@@ -253,8 +292,11 @@
         <aside id="sidebar">
             <div id="sidebar-header">
                 <div class="brand-mini" onclick="closeSidebarMobile()">
-                    <img src="https://github.com/daniilbuzov/cat-ness-smp/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png?raw=true" alt="Котость">
-                    <span class="brand-mini-text">Котость</span>
+                    <img src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость">
+                    <div>
+                        <div class="brand-mini-text">Котость ИИ</div>
+                        <div class="brand-mini-sub">нейро-кот</div>
+                    </div>
                 </div>
                 <div class="user-row">
                     <div class="user-panel" id="user-panel">—</div>
@@ -312,17 +354,15 @@
         </section>
     </div>
 
-    <!-- ============ АДМИН-МОДАЛКА ============ -->
     <div id="admin-modal" class="modal-overlay" style="display:none;">
         <div class="modal-box">
             <h3>👑 Админ-панель</h3>
             <div class="admin-tabs">
-                <button class="admin-tab active" data-tab="limits" onclick="switchAdminTab('limits')">♾️ Безлимиты</button>
-                <button class="admin-tab" data-tab="keys" onclick="switchAdminTab('keys')">🔑 API-ключи</button>
-                <button class="admin-tab" data-tab="code" onclick="switchAdminTab('code')">📝 Генератор</button>
+                <button class="admin-tab active" data-tab="limits" onclick="switchAdminTab('limits')">♾️</button>
+                <button class="admin-tab" data-tab="keys" onclick="switchAdminTab('keys')">🔑</button>
+                <button class="admin-tab" data-tab="code" onclick="switchAdminTab('code')">📝</button>
             </div>
             <div class="modal-body">
-                <!-- ВКЛАДКА: БЕЗЛИМИТЫ -->
                 <div id="admin-tab-limits" class="admin-tab-content active">
                     <p style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">Выдать или забрать безлимит по нику:</p>
                     <input id="admin-nick" placeholder="Ник пользователя">
@@ -333,24 +373,18 @@
                     <p style="font-size:12px;color:var(--text-dim);margin-bottom:8px;">Все пользователи:</p>
                     <div id="admin-list">Загрузка...</div>
                 </div>
-
-                <!-- ВКЛАДКА: API-КЛЮЧИ -->
                 <div id="admin-tab-keys" class="admin-tab-content">
-                    <p style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">Ключи дают доступ к API Котости и логируют использование (для статистики):</p>
+                    <p style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">API-ключи для внешних клиентов:</p>
                     <button class="btn-accent" style="width:100%;margin-bottom:12px;" onclick="createApiKey()">+ Создать новый ключ</button>
                     <div id="keys-list">Загрузка...</div>
                 </div>
-
-                <!-- ВКЛАДКА: ГЕНЕРАТОР КОДА -->
                 <div id="admin-tab-code" class="admin-tab-content">
-                    <p style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">
-                        Готовый код, который задаёт вопрос Котости и сохраняет ответ в переменную <code style="background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:4px;">answer</code>. Работает без библиотек.
-                    </p>
+                    <p style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">Готовый код без библиотек. Сохраняет ответ в переменную <code style="background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:4px;">answer</code>.</p>
                     <input id="code-key" placeholder="API-ключ (KT-XXXX-XXXX-XXXX)">
-                    <input id="code-prompt" placeholder="Промпт по умолчанию (например: «Объясни квантовую физику»)»">
+                    <input id="code-prompt" placeholder="Промпт по умолчанию">
                     <select id="code-lang" onchange="generateCodeExample()">
-                        <option value="html">HTML / JavaScript</option>
-                        <option value="python">Python (stdlib, без библиотек)</option>
+                        <option value="html">HTML / JavaScript (CORS-safe)</option>
+                        <option value="python">Python (stdlib)</option>
                     </select>
                     <button class="btn-accent" style="width:100%;margin-bottom:10px;" onclick="generateCodeExample()">⚡ Сгенерировать</button>
                     <textarea id="code-output" readonly placeholder="Здесь появится код..."></textarea>
@@ -381,24 +415,20 @@
         projectId: "roblox-ab6e1",
         storageBucket: "roblox-ab6e1.firebasestorage.app",
         messagingSenderId: "500452713209",
-        appId: "1:500452713209:web:495be362ec407cb3f43828",
-        measurementId: "G-NM4H5P4ZNK"
+        appId: "1:500452713209:web:495be362ec407cb3f43828"
     };
     try {
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         setPersistence(auth, browserLocalPersistence).catch(console.error);
-        window.firebaseAuth = auth;
-        window.firebaseSignInWithPopup = signInWithPopup;
-        window.firebaseGoogleProvider = GoogleAuthProvider;
-        window.firebaseSignOut = signOut;
+        window.firebaseAuth = auth; window.firebaseSignInWithPopup = signInWithPopup;
+        window.firebaseGoogleProvider = GoogleAuthProvider; window.firebaseSignOut = signOut;
         window.firebaseReady = true;
         onAuthStateChanged(auth, (user) => { if (user && typeof window.handleGoogleUser === 'function') window.handleGoogleUser(user); });
-    } catch (e) { console.error('Firebase:', e); window.firebaseReady = false; }
+    } catch (e) { window.firebaseReady = false; }
 </script>
 
 <script>
-/* ==================== КОНФИГ ==================== */
 const FIREBASE_ROOT = "https://roblox-ab6e1-default-rtdb.firebaseio.com";
 const FIREBASE_DB = FIREBASE_ROOT + "/users";
 const FIREBASE_KEYS = FIREBASE_ROOT + "/kotost_keys";
@@ -411,9 +441,8 @@ const EMAILJS_TEMPLATE_ID = "template_klin6cc";
 const CODE_TTL = 5 * 60 * 1000, RESEND_COOLDOWN = 60 * 1000;
 const UNLIMITED_TIMESTAMP = 9999999999999;
 const STORAGE_USER = 'kotost_user', STORAGE_ADMIN = 'kotost_admin';
-const STORAGE_CHATS = 'kotost_chats_v16';
+const STORAGE_CHATS = 'kotost_chats_v17';
 
-/* ==================== СОСТОЯНИЕ ==================== */
 let recaptchaWidgetId = null, captchaToken = null;
 let pendingCode = null, pendingEmail = null, pendingNick = null, pendingTime = 0, lastSendTime = 0;
 let currentUser = null, isAdmin = false;
@@ -424,14 +453,12 @@ let codeStore = {}, codeCounter = 0;
 let isTyping = false;
 
 const PIXEL_SIZES = [8, 16, 24, 32, 48, 64, 96, 128];
-
 const QUICK_PROMPTS = {
     text: ['💡 Объясни простыми словами', '🔧 Помоги с кодом', '📝 Напиши текст', '🐱 Расскажи анекдот'],
     image: ['🎨 Кот в космосе', '🌅 Закат на море', '🐉 Дракон в горах', '🏰 Замок в облаках'],
     pixel: ['🧱 Кирпичная стена', '🌿 Трава', '🪨 Камень', '💧 Вода', '🔥 Лава', '❄️ Снег', '🪵 Дерево', '🏖️ Песок']
 };
 
-/* ==================== УТИЛИТЫ ==================== */
 function setAuthStatus(t, cls = '') { const el = document.getElementById('auth-status'); el.textContent = t; el.className = cls; }
 function setCodeStatus(t, cls = '') { const el = document.getElementById('code-status'); el.textContent = t; el.className = 'code-status ' + cls; }
 function genCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
@@ -439,7 +466,6 @@ function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
 function toast(text) { const t = document.getElementById('toast'); t.textContent = text; t.classList.add('show'); clearTimeout(t._to); t._to = setTimeout(() => t.classList.remove('show'), 2400); }
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* ==================== ВКЛАДКИ АВТОРИЗАЦИИ ==================== */
 function switchAuthTab(tab) {
     document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
@@ -448,7 +474,6 @@ function switchAuthTab(tab) {
     setAuthStatus('', '');
 }
 
-/* ==================== reCAPTCHA ==================== */
 function onRecaptchaApiLoad() {
     if (typeof grecaptcha === 'undefined') return;
     try {
@@ -462,7 +487,6 @@ function onRecaptchaApiLoad() {
 }
 function resetCaptcha() { if (recaptchaWidgetId !== null && typeof grecaptcha !== 'undefined') { try { grecaptcha.reset(recaptchaWidgetId); } catch {} } captchaToken = null; }
 
-/* ==================== EMAILJS ==================== */
 function initEmailJS() { if (typeof emailjs === 'undefined') return false; try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); return true; } catch (e) { return false; } }
 window.addEventListener('load', () => setTimeout(initEmailJS, 300));
 
@@ -517,7 +541,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-/* ==================== ВХОД / РЕГИСТРАЦИЯ ==================== */
 async function handleLogin() {
     const nick = document.getElementById('login-nick').value.trim();
     const pass = document.getElementById('login-pass').value.trim();
@@ -569,10 +592,9 @@ async function handleGoogleLogin() {
         await window.firebaseSignInWithPopup(window.firebaseAuth, provider);
     } catch (e) {
         let msg = e.message || String(e);
-        if (e.code === 'auth/unauthorized-domain') msg = 'Домен "' + location.hostname + '" не авторизован';
+        if (e.code === 'auth/unauthorized-domain') msg = 'Домен не авторизован в Firebase';
         else if (e.code === 'auth/popup-blocked') msg = 'Разреши popup';
         else if (e.code === 'auth/popup-closed-by-user') msg = 'Окно закрыто';
-        else if (e.code === 'auth/operation-not-allowed') msg = 'Google-вход выключен в Firebase';
         setAuthStatus('❌ ' + msg, 'err');
     }
 }
@@ -595,7 +617,6 @@ function loginGuest() {
     currentUser = "guest_" + Math.floor(Math.random() * 99999); isAdmin = false; startApp();
 }
 
-/* ==================== СТАРТ / ВЫХОД ==================== */
 function startApp() {
     localStorage.setItem(STORAGE_USER, currentUser);
     localStorage.setItem(STORAGE_ADMIN, isAdmin ? '1' : '0');
@@ -622,7 +643,6 @@ function restoreSession() {
     startApp(); return true;
 }
 
-/* ==================== ЛИМИТЫ ==================== */
 async function checkLimit() {
     if (isAdmin) return true;
     const now = Date.now();
@@ -633,10 +653,7 @@ async function checkLimit() {
         let g = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{}'); if (!g.limit_time) g = { limit: 5, limit_time: now }; limitData = g;
     }
     if (limitData && now - limitData.limit_time > 3600000) { limitData.limit = 5; limitData.limit_time = now; await updateLimitData(limitData); }
-    if (limitData && limitData.limit <= 0) {
-        toast('Лимит 5 вопросов в час исчерпан');
-        window.open('https://kotos-ai.trademc.org/', '_blank'); return false;
-    }
+    if (limitData && limitData.limit <= 0) { toast('Лимит 5 вопросов в час'); window.open('https://kotos-ai.trademc.org/', '_blank'); return false; }
     if (limitData) { limitData.limit--; await updateLimitData(limitData); }
     return true;
 }
@@ -651,15 +668,14 @@ async function updateLimitUI(data = null) {
     if (!data) {
         const now = Date.now();
         if (!currentUser.startsWith("guest_")) {
-            try { const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`); data = await res.json();
-                if (data && data.sub > now) { badge.innerText = "∞ БЕЗЛИМИТ"; return; } } catch {}
+            try { const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`); data = await res.json(); if (data && data.sub > now) { badge.innerText = "∞ БЕЗЛИМИТ"; return; } } catch {}
         } else data = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{"limit":5}');
     }
     if (data && data.sub > Date.now()) { badge.innerText = "∞ БЕЗЛИМИТ"; return; }
     badge.innerText = `${data && data.limit !== undefined ? data.limit : 5}/5`;
 }
 
-/* ==================== АДМИН-ПАНЕЛЬ ==================== */
+/* ============= АДМИН ============= */
 async function openAdmin() {
     if (!isAdmin) return toast('Только для админа');
     document.getElementById('admin-modal').style.display = 'flex';
@@ -667,7 +683,6 @@ async function openAdmin() {
     await loadAdminList();
 }
 function closeAdmin() { document.getElementById('admin-modal').style.display = 'none'; }
-
 function switchAdminTab(tab) {
     document.querySelectorAll('.admin-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
     document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.remove('active'));
@@ -676,8 +691,6 @@ function switchAdminTab(tab) {
     if (tab === 'keys') loadApiKeys();
     if (tab === 'code') initCodeGenerator();
 }
-
-/* ---- Пользователи / безлимиты ---- */
 async function loadAdminList() {
     const box = document.getElementById('admin-list');
     box.innerHTML = 'Загрузка...';
@@ -686,64 +699,43 @@ async function loadAdminList() {
         const all = await res.json() || {};
         box.innerHTML = '';
         const entries = Object.entries(all).sort((a, b) => {
-            const aU = a[1].sub > Date.now() ? 1 : 0;
-            const bU = b[1].sub > Date.now() ? 1 : 0;
-            if (aU !== bU) return bU - aU;
-            return a[0].localeCompare(b[0]);
+            const aU = a[1].sub > Date.now() ? 1 : 0, bU = b[1].sub > Date.now() ? 1 : 0;
+            return aU !== bU ? bU - aU : a[0].localeCompare(b[0]);
         });
         if (entries.length === 0) { box.innerHTML = '<p style="color:var(--text-dim);text-align:center;">Нет пользователей</p>'; return; }
         for (const [nick, data] of entries) {
             const isUnlimited = data.sub > Date.now();
             const div = document.createElement('div');
             div.className = 'admin-user-item';
-            div.innerHTML = `
-                <span class="admin-user-name">${escapeHtml(nick)}</span>
-                <span class="admin-user-status ${isUnlimited ? 'status-unlimited' : 'status-user'}">${isUnlimited ? '∞ безлимит' : 'обычный'}</span>
-                <button class="${isUnlimited ? 'revoke' : ''}" onclick="${isUnlimited ? 'revokeUnlimitedByName' : 'grantUnlimitedByName'}('${escapeHtml(nick)}')">
-                    ${isUnlimited ? '❌ Забрать' : '✅ Выдать'}
-                </button>`;
+            div.innerHTML = `<span class="admin-user-name">${escapeHtml(nick)}</span><span class="admin-user-status ${isUnlimited ? 'status-unlimited' : 'status-user'}">${isUnlimited ? '∞' : 'обычный'}</span><button class="${isUnlimited ? 'revoke' : ''}" onclick="${isUnlimited ? 'revokeUnlimitedByName' : 'grantUnlimitedByName'}('${escapeHtml(nick)}')">${isUnlimited ? '❌' : '✅'}</button>`;
             box.appendChild(div);
         }
     } catch (e) { box.innerHTML = '<p style="color:var(--red);">Ошибка: ' + e.message + '</p>'; }
 }
 async function grantUnlimitedByName(nick) {
     try {
-        const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
-        const data = await res.json();
-        if (!data) return toast('Пользователь не найден');
+        const res = await fetch(`${FIREBASE_DB}/${nick}.json`); const data = await res.json();
+        if (!data) return toast('Не найден');
         data.sub = UNLIMITED_TIMESTAMP;
         await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(data) });
-        toast(`✅ ${nick} получил безлимит`);
-        await loadAdminList();
+        toast(`✅ ${nick} получил безлимит`); await loadAdminList();
         if (nick === currentUser) updateLimitUI();
-    } catch (e) { toast('Ошибка: ' + e.message); }
+    } catch (e) { toast('Ошибка'); }
 }
 async function revokeUnlimitedByName(nick) {
     try {
-        const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
-        const data = await res.json();
-        if (!data) return toast('Пользователь не найден');
+        const res = await fetch(`${FIREBASE_DB}/${nick}.json`); const data = await res.json();
+        if (!data) return toast('Не найден');
         data.sub = 0;
         await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(data) });
-        toast(`❌ ${nick} лишён безлимита`);
-        await loadAdminList();
+        toast(`❌ ${nick} лишён безлимита`); await loadAdminList();
         if (nick === currentUser) updateLimitUI();
-    } catch (e) { toast('Ошибка: ' + e.message); }
+    } catch (e) { toast('Ошибка'); }
 }
-async function grantUnlimited() {
-    const nick = document.getElementById('admin-nick').value.trim();
-    if (!nick) return toast('Введи ник');
-    await grantUnlimitedByName(nick);
-    document.getElementById('admin-nick').value = '';
-}
-async function revokeUnlimited() {
-    const nick = document.getElementById('admin-nick').value.trim();
-    if (!nick) return toast('Введи ник');
-    await revokeUnlimitedByName(nick);
-    document.getElementById('admin-nick').value = '';
-}
+async function grantUnlimited() { const n = document.getElementById('admin-nick').value.trim(); if (!n) return toast('Введи ник'); await grantUnlimitedByName(n); document.getElementById('admin-nick').value = ''; }
+async function revokeUnlimited() { const n = document.getElementById('admin-nick').value.trim(); if (!n) return toast('Введи ник'); await revokeUnlimitedByName(n); document.getElementById('admin-nick').value = ''; }
 
-/* ---- API-ключи ---- */
+/* ---- API ключи ---- */
 async function loadApiKeys() {
     const box = document.getElementById('keys-list');
     box.innerHTML = 'Загрузка...';
@@ -751,25 +743,17 @@ async function loadApiKeys() {
         const res = await fetch(`${FIREBASE_KEYS}.json`);
         const all = await res.json() || {};
         const keys = Object.values(all).sort((a, b) => (b.created || 0) - (a.created || 0));
-        if (keys.length === 0) { box.innerHTML = '<p style="color:var(--text-dim);text-align:center;">Ключей пока нет. Создай первый!</p>'; return; }
+        if (keys.length === 0) { box.innerHTML = '<p style="color:var(--text-dim);text-align:center;">Ключей нет</p>'; return; }
         box.innerHTML = '';
         for (const k of keys) {
             const div = document.createElement('div');
             div.className = 'key-item';
             const lastUsed = k.lastUsed ? new Date(k.lastUsed).toLocaleString('ru-RU') : 'никогда';
-            div.innerHTML = `
-                <div style="flex:1;overflow:hidden;">
-                    <div class="key-code">${escapeHtml(k.key)}</div>
-                    <div class="key-meta">Использован: ${k.uses || 0} раз · Последний: ${lastUsed}</div>
-                </div>
-                <button onclick="copyApiKey('${escapeHtml(k.key)}')" title="Копировать">📋</button>
-                <button class="revoke" onclick="revokeApiKey('${escapeHtml(k.key)}')" title="Удалить">✕</button>
-            `;
+            div.innerHTML = `<div style="flex:1;overflow:hidden;"><div class="key-code">${escapeHtml(k.key)}</div><div class="key-meta">Исп: ${k.uses || 0} · Посл: ${lastUsed}</div></div><button onclick="copyApiKey('${escapeHtml(k.key)}')">📋</button><button class="revoke" onclick="revokeApiKey('${escapeHtml(k.key)}')">✕</button>`;
             box.appendChild(div);
         }
     } catch (e) { box.innerHTML = '<p style="color:var(--red);">Ошибка: ' + e.message + '</p>'; }
 }
-
 async function createApiKey() {
     const parts = [];
     for (let i = 0; i < 3; i++) parts.push(Math.random().toString(36).substring(2, 6).toUpperCase());
@@ -778,37 +762,24 @@ async function createApiKey() {
     try {
         await fetch(`${FIREBASE_KEYS}/${key}.json`, { method: 'PUT', body: JSON.stringify(data) });
         await navigator.clipboard.writeText(key).catch(() => {});
-        toast(`🔑 Ключ создан и скопирован: ${key}`);
-        await loadApiKeys();
-    } catch (e) { toast('Ошибка: ' + e.message); }
+        toast(`🔑 ${key} (скопирован)`); await loadApiKeys();
+    } catch (e) { toast('Ошибка'); }
 }
-
-async function copyApiKey(key) {
-    try { await navigator.clipboard.writeText(key); toast('🔑 Ключ скопирован'); }
-    catch { toast('Не удалось скопировать'); }
-}
-
+async function copyApiKey(key) { try { await navigator.clipboard.writeText(key); toast('🔑 Скопирован'); } catch { toast('Не удалось'); } }
 async function revokeApiKey(key) {
-    if (!confirm(`Удалить ключ ${key}?`)) return;
-    try {
-        await fetch(`${FIREBASE_KEYS}/${key}.json`, { method: 'DELETE' });
-        toast('🗑️ Ключ удалён');
-        await loadApiKeys();
-    } catch (e) { toast('Ошибка: ' + e.message); }
+    if (!confirm(`Удалить ${key}?`)) return;
+    try { await fetch(`${FIREBASE_KEYS}/${key}.json`, { method: 'DELETE' }); toast('🗑️ Удалён'); await loadApiKeys(); } catch (e) { toast('Ошибка'); }
 }
 
 /* ---- Генератор кода ---- */
 function initCodeGenerator() {
-    // Автоподставляем первый ключ, если есть
     (async () => {
         try {
             const res = await fetch(`${FIREBASE_KEYS}.json?shallow=true`);
             if (res.ok) {
                 const all = await res.json() || {};
                 const firstKey = Object.keys(all)[0];
-                if (firstKey && !document.getElementById('code-key').value) {
-                    document.getElementById('code-key').value = firstKey;
-                }
+                if (firstKey && !document.getElementById('code-key').value) document.getElementById('code-key').value = firstKey;
             }
         } catch {}
         generateCodeExample();
@@ -822,15 +793,23 @@ function generateCodeExample() {
     let code = '';
 
     if (lang === 'html') {
+        // Используем Pollinations — они отдают CORS-заголовки
         code = `<!DOCTYPE html>
 <html lang="ru">
-<head><meta charset="UTF-8"><title>Котость API клиент</title></head>
+<head><meta charset="UTF-8"><title>Котость API</title>
+<style>body{font-family:system-ui;padding:20px;background:#1a1005;color:#ffeedd;}
+textarea,pre{background:#2d1a0a;border:1px solid #442a15;color:#ffeedd;padding:10px;border-radius:8px;width:100%;box-sizing:border-box;}
+button{background:#ff7f00;color:#000;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px;}
+</style></head>
 <body>
-<pre id="result">Загрузка...</pre>
-<textarea id="question" style="width:100%;min-height:60px;">${prompt}</textarea>
+<h2>🐱 Котость API</h2>
+<textarea id="question" rows="3">${prompt}</textarea>
 <button onclick="ask()">Спросить Котость</button>
+<pre id="result" style="min-height:100px;margin-top:12px;white-space:pre-wrap;">Нажми кнопку...</pre>
+
 <script>
 const KOTOST_KEY = "${key}";
+const KOTOST_ENDPOINT = "https://text.pollinations.ai/openai";
 let answer = "";
 
 async function ask() {
@@ -839,90 +818,121 @@ async function ask() {
     result.textContent = "Думаю...";
 
     try {
-        const r = await fetch("https://api.llm7.io/v1/chat/completions", {
+        // Pollinations поддерживает CORS — работает из браузера
+        const r = await fetch(KOTOST_ENDPOINT, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Authorization": "Bearer free" },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                model: "gpt-4o-mini",
+                model: "openai",
                 messages: [{ role: "user", content: prompt }]
             })
         });
+        if (!r.ok) throw new Error("HTTP " + r.status + " — пробую fallback");
         const data = await r.json();
         answer = data.choices[0].message.content;
         result.textContent = answer;
         console.log("Ответ в переменной answer:", answer);
-
-        // Логируем использование ключа
-        fetch("https://roblox-ab6e1-default-rtdb.firebaseio.com/kotost_usage/" + KOTOST_KEY + ".json", {
-            method: "POST",
-            body: JSON.stringify({ ts: Date.now(), prompt: prompt, answer: answer.substring(0, 300) })
-        }).catch(() => {});
     } catch (e) {
-        result.textContent = "Ошибка: " + e.message;
+        // Fallback через GET (тоже CORS-safe)
+        try {
+            const r2 = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt));
+            answer = await r2.text();
+            result.textContent = answer;
+            console.log("Ответ в переменной answer:", answer);
+        } catch (e2) {
+            result.textContent = "Ошибка: " + e.message + " / " + e2.message;
+            return;
+        }
     }
+
+    // Логируем использование ключа
+    fetch("https://roblox-ab6e1-default-rtdb.firebaseio.com/kotost_usage/" + KOTOST_KEY + ".json", {
+        method: "POST",
+        body: JSON.stringify({ ts: Date.now(), prompt: prompt, answer: answer.substring(0, 300) })
+    }).catch(() => {});
 }
+
+// Автозапуск при открытии
 ask();
 <\/script>
 </body>
 </html>`;
     } else {
+        // Python — CORS не мешает, можно llm7
         code = `#!/usr/bin/env python3
-"""Котость ИИ — клиент без сторонних библиотек (только stdlib)"""
+"""Котость ИИ — клиент без библиотек (stdlib)"""
 import urllib.request
 import json
 import time
 
-# ==== НАСТРОЙКИ ====
 KOTOST_KEY = "${key}"
 PROMPT = ${JSON.stringify(prompt)}
 
-# ==== ЗАПРОС К AI ====
-req = urllib.request.Request(
-    "https://api.llm7.io/v1/chat/completions",
-    data=json.dumps({
-        "model": "gpt-4o-mini",
-        "messages": [{"role": "user", "content": PROMPT}]
-    }).encode("utf-8"),
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": "Bearer free",
-        "User-Agent": "KotostClient/1.0"
-    }
-)
 
-answer = ""
-
-try:
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    answer = data["choices"][0]["message"]["content"]
-
-    print("=" * 60)
-    print("Вопрос:", PROMPT)
-    print("-" * 60)
-    print("Ответ Котости:")
-    print(answer)
-    print("=" * 60)
-    print(f"\\nОтвет сохранён в переменную answer ({len(answer)} симв.)")
-
-    # Логируем использование ключа
+def ask_kotost(prompt: str) -> str:
+    """Спрашивает Котость через бесплатные API. Возвращает ответ."""
+    # Попытка 1: Pollinations (работает стабильно)
     try:
-        log_req = urllib.request.Request(
-            f"https://roblox-ab6e1-default-rtdb.firebaseio.com/kotost_usage/{KOTOST_KEY}.json",
+        req = urllib.request.Request(
+            "https://text.pollinations.ai/openai",
             data=json.dumps({
-                "ts": int(time.time()),
-                "prompt": PROMPT,
-                "answer": answer[:300]
+                "model": "openai",
+                "messages": [{"role": "user", "content": prompt}]
             }).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST"
         )
-        urllib.request.urlopen(log_req, timeout=10)
-    except Exception:
-        pass  # логирование необязательно
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return data["choices"][0]["message"]["content"]
+    except Exception as e:
+        print(f"[!] Pollinations: {e}")
 
-except Exception as e:
-    print(f"Ошибка: {e}")`;
+    # Попытка 2: llm7 (может блокироваться только для браузеров)
+    try:
+        req = urllib.request.Request(
+            "https://api.llm7.io/v1/chat/completions",
+            data=json.dumps({
+                "model": "gpt-4o-mini",
+                "messages": [{"role": "user", "content": prompt}]
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json", "Authorization": "Bearer free"},
+            method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return data["choices"][0]["message"]["content"]
+    except Exception as e:
+        print(f"[!] LLM7: {e}")
+
+    raise RuntimeError("Все API недоступны")
+
+
+def log_usage(key: str, prompt: str, answer: str) -> None:
+    """Логирует использование ключа в Firebase."""
+    try:
+        req = urllib.request.Request(
+            f"https://roblox-ab6e1-default-rtdb.firebaseio.com/kotost_usage/{key}.json",
+            data=json.dumps({"ts": int(time.time()), "prompt": prompt, "answer": answer[:300]}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        )
+        urllib.request.urlopen(req, timeout=10)
+    except Exception:
+        pass
+
+
+# === ГЛАВНЫЙ КОД ===
+answer = ask_kotost(PROMPT)
+print("=" * 60)
+print("Вопрос:", PROMPT)
+print("-" * 60)
+print("Ответ Котости:")
+print(answer)
+print("=" * 60)
+print(f"\\nОтвет сохранён в переменную answer ({len(answer)} символов)")
+
+log_usage(KOTOST_KEY, PROMPT, answer)`;
     }
 
     document.getElementById('code-output').value = code;
@@ -930,27 +940,20 @@ except Exception as e:
 
 function copyGeneratedCode() {
     const code = document.getElementById('code-output').value;
-    if (!code) return toast('Сначала сгенерируй код');
-    navigator.clipboard.writeText(code).then(() => toast('📋 Код скопирован')).catch(() => toast('Не удалось'));
+    if (!code) return toast('Сначала сгенерируй');
+    navigator.clipboard.writeText(code).then(() => toast('📋 Скопировано')).catch(() => toast('Не удалось'));
 }
-
 function downloadGeneratedCode() {
     const code = document.getElementById('code-output').value;
-    if (!code) return toast('Сначала сгенерируй код');
+    if (!code) return toast('Сначала сгенерируй');
     const lang = document.getElementById('code-lang').value;
     const ext = lang === 'html' ? 'html' : 'py';
-    const mime = lang === 'html' ? 'text/html' : 'text/x-python';
-    const blob = new Blob([code], { type: mime + ';charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `kotost_client_${Date.now()}.${ext}`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('⬇️ Файл скачан');
+    const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+    downloadBlob(blob, `kotost_client_${Date.now()}.${ext}`);
+    toast(`⬇️ .${ext} скачан`);
 }
 
-/* ==================== ЧАТЫ ==================== */
+/* ============= ЧАТЫ ============= */
 const CAT_SOUND_URL = "https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/meow.wav";
 const meowSound = new Audio(CAT_SOUND_URL);
 const playMeow = () => { meowSound.currentTime = 0; meowSound.play().catch(() => {}); };
@@ -966,23 +969,19 @@ const btnImg = document.getElementById('mode-img-btn');
 const headerTitle = document.getElementById('header-title');
 
 function saveChats() { localStorage.setItem(STORAGE_CHATS, JSON.stringify(chats)); renderChatList(); }
-
 function toggleSidebar() {
     if (window.innerWidth <= 768) { sidebar.classList.toggle('open'); overlay.classList.toggle('show'); }
     else { sidebar.classList.toggle('collapsed'); document.getElementById('collapse-btn').textContent = sidebar.classList.contains('collapsed') ? '▶' : '◀'; }
 }
 function closeSidebarMobile() { if (window.innerWidth <= 768) { sidebar.classList.remove('open'); overlay.classList.remove('show'); } }
 
-/* ==================== ЧИПЫ ==================== */
 function updateModelChips(mode) {
     const box = document.getElementById('chips-models');
     const models = mode === 'text'
         ? [{id:'openai', label:'🧠 OpenAI'}, {id:'openai-fast', label:'⚡ Fast'}, {id:'deepseek-reasoning', label:'🤔 DeepSeek'}]
         : [{id:'flux', label:'🎨 Flux'}, {id:'turbo', label:'⚡ Turbo'}, {id:'pixel', label:'🎮 Пиксельная'}];
     if (!models.find(m => m.id === currentModel)) currentModel = models[0].id;
-    box.innerHTML = models.map(m =>
-        `<button class="chip ${currentModel === m.id ? 'active' : ''}" onclick="selectModel('${m.id}')">${m.label}</button>`
-    ).join('');
+    box.innerHTML = models.map(m => `<button class="chip ${currentModel === m.id ? 'active' : ''}" onclick="selectModel('${m.id}')">${m.label}</button>`).join('');
     document.getElementById('chips-size').style.display = (mode === 'image' && currentModel === 'pixel') ? 'flex' : 'none';
     if (mode === 'image' && currentModel === 'pixel') updateSizeChips();
 }
@@ -993,7 +992,6 @@ function updateSizeChips() {
 }
 function selectModel(id) { currentModel = id; updateModelChips(currentMode); updateQuickPrompts(currentMode); }
 function selectPixelSize(size) { currentPixelSize = size; updateSizeChips(); }
-
 function updateQuickPrompts(mode) {
     const isPixel = mode === 'image' && currentModel === 'pixel';
     const key = isPixel ? 'pixel' : mode;
@@ -1002,7 +1000,6 @@ function updateQuickPrompts(mode) {
 }
 function useQuickPrompt(btn) { userInput.value = btn.textContent; userInput.focus(); }
 
-/* ==================== РЕЖИМЫ ==================== */
 function setMode(mode) {
     currentMode = mode; btnText.classList.toggle('active', mode === 'text'); btnImg.classList.toggle('active', mode === 'image');
     if (mode === 'text' && !['openai','openai-fast','deepseek-reasoning'].includes(currentModel)) currentModel = 'openai';
@@ -1041,8 +1038,7 @@ function deleteChat(id, event) {
 }
 function switchChat(id) {
     currentChatId = id;
-    const chat = chats.find(c => c.id === id);
-    if (!chat) return;
+    const chat = chats.find(c => c.id === id); if (!chat) return;
     currentMode = chat.type || 'text';
     btnText.classList.toggle('active', currentMode === 'text');
     btnImg.classList.toggle('active', currentMode === 'image');
@@ -1068,7 +1064,7 @@ function renderChatList() {
     });
 }
 
-/* ==================== РЕНДЕР СООБЩЕНИЙ ==================== */
+/* ============= РЕНДЕР ============= */
 function renderMessage(sender, text, idx = -1) {
     const msgDiv = document.createElement('div');
     msgDiv.classList.add('message', sender === 'user' ? 'user-msg' : 'bot-msg');
@@ -1096,7 +1092,7 @@ function renderMessage(sender, text, idx = -1) {
             `<div class="msg-code-actions">` +
                 (lang === 'html' ? `<button class="inline-btn" onclick="runHtml('${id}')">▶ Запустить</button>` : '') +
                 `<button class="inline-btn" onclick="copyCode('${id}')">📋 Копировать</button>` +
-                `<button class="inline-btn" onclick="downloadCode('${id}', '${ext}')">⬇ Скачать .${ext}</button>` +
+                `<button class="inline-btn" onclick="downloadCode('${id}', '${ext}')">⬇ .${ext}</button>` +
             `</div>`;
         processed = processed.replace(ph, html);
     });
@@ -1108,13 +1104,9 @@ function renderMessage(sender, text, idx = -1) {
         const actions = document.createElement('div');
         actions.className = 'msg-actions';
         const isUser = sender === 'user';
-        actions.innerHTML = `
-            <button onclick="copyMessage(${idx})" title="Копировать">📋</button>
-            ${isUser ? `<button onclick="editMessage(${idx})" title="Редактировать">✏️</button>` : `<button onclick="regenerate(${idx})" title="Перегенерировать">🔄</button>`}
-            <button onclick="deleteMessage(${idx})" title="Удалить">🗑️</button>`;
+        actions.innerHTML = `<button onclick="copyMessage(${idx})">📋</button>${isUser ? `<button onclick="editMessage(${idx})">✏️</button>` : `<button onclick="regenerate(${idx})">🔄</button>`}<button onclick="deleteMessage(${idx})">🗑️</button>`;
         msgDiv.appendChild(actions);
     }
-
     chatBox.appendChild(msgDiv);
     chatBox.scrollTop = chatBox.scrollHeight;
 }
@@ -1123,11 +1115,9 @@ function showTyping() {
     if (isTyping) return;
     isTyping = true;
     const div = document.createElement('div');
-    div.className = 'message bot-msg';
-    div.id = 'typing-indicator';
+    div.className = 'message bot-msg'; div.id = 'typing-indicator';
     div.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
-    chatBox.appendChild(div);
-    chatBox.scrollTop = chatBox.scrollHeight;
+    chatBox.appendChild(div); chatBox.scrollTop = chatBox.scrollHeight;
 }
 function hideTyping() { const el = document.getElementById('typing-indicator'); if (el) el.remove(); isTyping = false; }
 
@@ -1141,14 +1131,8 @@ window.runHtml = (id) => {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
 };
 window.downloadCode = (id, ext) => {
-    const code = codeStore[id];
-    if (!code) return toast('Код не найден');
-    const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = `kotost_code_${Date.now()}.${ext}`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const code = codeStore[id]; if (!code) return toast('Код не найден');
+    downloadBlob(new Blob([code], { type: 'text/plain;charset=utf-8' }), `kotost_code_${Date.now()}.${ext}`);
     toast(`⬇️ .${ext} скачан`);
 };
 window.copyMessage = (idx) => {
@@ -1158,27 +1142,21 @@ window.copyMessage = (idx) => {
 window.deleteMessage = (idx) => {
     const chat = chats.find(c => c.id === currentChatId); if (!chat) return;
     if (!confirm('Удалить сообщение?')) return;
-    chat.messages.splice(idx, 1);
-    saveChats(); switchChat(currentChatId);
+    chat.messages.splice(idx, 1); saveChats(); switchChat(currentChatId);
 };
 window.editMessage = (idx) => {
     const chat = chats.find(c => c.id === currentChatId); if (!chat) return;
-    const msg = chat.messages[idx];
-    if (msg.role !== 'user') return;
-    userInput.value = msg.content;
-    userInput.focus();
-    userInput.style.height = '46px';
+    const msg = chat.messages[idx]; if (msg.role !== 'user') return;
+    userInput.value = msg.content; userInput.focus();
     userInput.style.height = Math.min(userInput.scrollHeight, 140) + 'px';
-    toast('✏️ Можно отредактировать и отправить заново');
+    toast('✏️ Отредактируй и отправь');
 };
 window.regenerate = async (idx) => {
     const chat = chats.find(c => c.id === currentChatId); if (!chat) return;
     if (chat.messages[idx].role !== 'assistant') return;
     if (!(await checkLimit())) return;
-    chat.messages.splice(idx, 1);
-    saveChats(); switchChat(currentChatId);
-    showTyping();
-    sendBtn.disabled = true; userInput.disabled = true;
+    chat.messages.splice(idx, 1); saveChats(); switchChat(currentChatId);
+    showTyping(); sendBtn.disabled = true; userInput.disabled = true;
     try {
         const apiMessages = [{ role: 'system', content: 'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу".' }, ...chat.messages.slice(-8)];
         const aiText = await fetchAI(apiMessages);
@@ -1189,90 +1167,84 @@ window.regenerate = async (idx) => {
     finally { sendBtn.disabled = false; userInput.disabled = false; userInput.focus(); }
 };
 
-/* ==================== ЭКСПОРТ / ОЧИСТКА ==================== */
 function exportChatTxt() {
-    const chat = chats.find(c => c.id === currentChatId);
-    if (!chat) return toast('Нет активного чата');
+    const chat = chats.find(c => c.id === currentChatId); if (!chat) return toast('Нет чата');
     const text = chat.messages.map(m => `[${m.role === 'user' ? 'Ты' : 'Котость'}]\n${m.content}`).join('\n\n---\n\n');
     downloadBlob(new Blob([text], { type: 'text/plain;charset=utf-8' }), `kotost_${chat.title.replace(/[^a-zа-я0-9]/gi, '_')}.txt`);
     toast('📥 .txt скачан');
 }
 function exportChatJson() {
-    const chat = chats.find(c => c.id === currentChatId);
-    if (!chat) return toast('Нет активного чата');
+    const chat = chats.find(c => c.id === currentChatId); if (!chat) return toast('Нет чата');
     downloadBlob(new Blob([JSON.stringify(chat, null, 2)], { type: 'application/json' }), `kotost_${chat.title.replace(/[^a-zа-я0-9]/gi, '_')}.json`);
     toast('💾 .json скачан');
 }
 function clearCurrentChat() {
-    const chat = chats.find(c => c.id === currentChatId);
-    if (!chat) return toast('Нет активного чата');
-    if (!confirm('Очистить все сообщения в этом чате?')) return;
-    chat.messages = [];
-    saveChats(); switchChat(currentChatId);
-    toast('🗑️ Чат очищен');
+    const chat = chats.find(c => c.id === currentChatId); if (!chat) return toast('Нет чата');
+    if (!confirm('Очистить этот чат?')) return;
+    chat.messages = []; saveChats(); switchChat(currentChatId); toast('🗑️ Чат очищен');
 }
 function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = filename;
-    a.click();
+    const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/* ==================== AI ==================== */
+/* ============= AI (CORS-safe) ============= */
 async function fetchAI(messages) {
+    // 1. Pollinations GET — самый надёжный, CORS-safe
     try {
-        const r = await fetch("https://api.llm7.io/v1/chat/completions", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' }, body: JSON.stringify({ model: 'gpt-4o-mini', messages }) });
-        if (r.ok) { const d = await r.json(); if (d.choices?.[0]?.message?.content) return d.choices[0].message.content; }
-    } catch (e) {}
-    try {
-        await new Promise(r => setTimeout(r, 500));
-        const r = await fetch("https://text.pollinations.ai/openai", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Referer': 'https://google.com' }, body: JSON.stringify({ model: 'openai', messages }) });
-        if (r.ok) { const d = await r.json(); if (d.choices?.[0]?.message?.content) return d.choices[0].message.content; }
-    } catch (e) {}
-    try {
-        await new Promise(r => setTimeout(r, 500));
         const last = [...messages].reverse().find(m => m.role === 'user')?.content || 'Привет';
         const r = await fetch(`https://text.pollinations.ai/${encodeURIComponent(last)}`);
         if (r.ok) { const t = await r.text(); if (t && t.length > 3) return t; }
     } catch (e) {}
+
+    // 2. Pollinations POST
     try {
-        await new Promise(r => setTimeout(r, 500));
-        const r = await fetch("https://api.llm7.io/v1/chat/completions", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' }, body: JSON.stringify({ model: 'deepseek-chat', messages }) });
+        const r = await fetch("https://text.pollinations.ai/openai", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: 'openai', messages })
+        });
         if (r.ok) { const d = await r.json(); if (d.choices?.[0]?.message?.content) return d.choices[0].message.content; }
     } catch (e) {}
+
+    // 3. LLM7 (может упасть с CORS, но try/catch)
+    try {
+        const r = await fetch("https://api.llm7.io/v1/chat/completions", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' },
+            body: JSON.stringify({ model: 'gpt-4o-mini', messages })
+        });
+        if (r.ok) { const d = await r.json(); if (d.choices?.[0]?.message?.content) return d.choices[0].message.content; }
+    } catch (e) {}
+
     throw new Error("Все AI недоступны. Попробуй через минуту.");
 }
 
-/* ==================== ПИКСЕЛИ ==================== */
+/* ============= ПИКСЕЛИ ============= */
 function extractAndValidateJSON(text, expectedSize) {
     let cleaned = String(text).replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
     const match = cleaned.match(/\[\s*\[[\s\S]*\]\s*\]/);
-    if (!match) throw new Error('ИИ вернул не JSON массив');
+    if (!match) throw new Error('Не JSON');
     let jsonStr = match[0].replace(/,\s*([\]}])/g, '$1');
     let pixels;
-    try { pixels = JSON.parse(jsonStr); } catch (e) { throw new Error('Невалидный JSON: ' + e.message); }
-    if (!Array.isArray(pixels)) throw new Error('Не массив');
-    if (pixels.length !== expectedSize) throw new Error(`Высота ${pixels.length}, нужно ${expectedSize}`);
+    try { pixels = JSON.parse(jsonStr); } catch (e) { throw new Error('Невалидный JSON'); }
+    if (!Array.isArray(pixels) || pixels.length !== expectedSize) throw new Error(`Размер ${pixels.length}, нужно ${expectedSize}`);
     for (let y = 0; y < expectedSize; y++) {
-        if (!Array.isArray(pixels[y])) throw new Error(`Строка ${y} не массив`);
-        if (pixels[y].length !== expectedSize) throw new Error(`Строка ${y}: ${pixels[y].length} цветов, нужно ${expectedSize}`);
+        if (!Array.isArray(pixels[y]) || pixels[y].length !== expectedSize) throw new Error(`Строка ${y}: нужно ${expectedSize}`);
         for (let x = 0; x < expectedSize; x++) {
             const c = String(pixels[y][x]).toLowerCase();
-            if (!/^#[0-9a-f]{6}$/.test(c)) throw new Error(`Невалидный цвет "${c}" в [${y}][${x}]`);
+            if (!/^#[0-9a-f]{6}$/.test(c)) throw new Error(`Цвет "${c}" [${y}][${x}]`);
             pixels[y][x] = c;
         }
     }
     return pixels;
 }
 async function tryGeneratePixels(description, size) {
-    const systemPrompt = `Ты — генератор пиксельных текстур ${size}×${size}. Отвечай ТОЛЬКО валидным JSON-массивом БЕЗ markdown, БЕЗ объяснений.
-ФОРМАТ: массив из ${size} строк, каждая строка — массив ровно из ${size} цветов в hex формате "#rrggbb".
-ПРИМЕР (для 3×3): [["#a0522d","#8b4513","#a0522d"],["#8b4513","#a0522d","#8b4513"],["#a0522d","#8b4513","#a0522d"]]
-ПРАВИЛА: ${size * size} цветов, используй 3-6 разных цветов, создавай логичный паттерн.`;
+    const systemPrompt = `Генератор пиксельных текстур ${size}×${size}. Отвечай ТОЛЬКО JSON-массивом без markdown. ${size} строк, каждая — ${size} цветов "#rrggbb". Пример формата: [["#a0522d","#8b4513"],["#8b4513","#a0522d"]].`;
     const messages = [
         { role: 'system', content: systemPrompt },
-        { role: 'user', content: `Сгенерируй пиксельную текстуру по описанию: "${description}"` }
+        { role: 'user', content: `Текстура: "${description}"` }
     ];
     return extractAndValidateJSON(await fetchAI(messages), size);
 }
@@ -1282,7 +1254,7 @@ async function generatePixelTextureWithRetry(description, size) {
         try { return await tryGeneratePixels(description, size); }
         catch (e) { lastError = e; if (attempt < 3) await new Promise(r => setTimeout(r, 800)); }
     }
-    throw new Error(`Не удалось (${lastError.message}). Попробуй ещё раз или другое описание.`);
+    throw new Error(`Не удалось (${lastError.message}). Нажми 🔄 для повтора.`);
 }
 function renderTextureToDataURL(pixels, genSize, outputSize) {
     const finalSize = 512;
@@ -1297,26 +1269,23 @@ function renderTextureToDataURL(pixels, genSize, outputSize) {
             ctx.fillRect(Math.floor(x * scale), Math.floor(y * scale), Math.ceil(scale), Math.ceil(scale));
         }
     } else {
-        const tiles = outputSize / genSize;
-        const pixelSize = finalSize / outputSize;
+        const tiles = outputSize / genSize, pixelSize = finalSize / outputSize;
         for (let ty = 0; ty < genSize; ty++) for (let tx = 0; tx < genSize; tx++) {
             ctx.fillStyle = pixels[ty][tx];
             for (let row = 0; row < tiles; row++) for (let col = 0; col < tiles; col++) {
-                const fx = (col * genSize + tx) * pixelSize;
-                const fy = (row * genSize + ty) * pixelSize;
-                ctx.fillRect(fx, fy, pixelSize, pixelSize);
+                ctx.fillRect((col * genSize + tx) * pixelSize, (row * genSize + ty) * pixelSize, pixelSize, pixelSize);
             }
         }
     }
     return canvas.toDataURL('image/png');
 }
 async function generatePixelTexture(description, outputSize) {
-    let genSize = outputSize <= 32 ? outputSize : 16;
+    const genSize = outputSize <= 32 ? outputSize : 16;
     const pixels = await generatePixelTextureWithRetry(description, genSize);
     return renderTextureToDataURL(pixels, genSize, outputSize);
 }
 
-/* ==================== ОТПРАВКА ==================== */
+/* ============= ОТПРАВКА ============= */
 async function sendMessage() {
     const prompt = userInput.value.trim();
     const fileInput = document.getElementById('file-input');
@@ -1345,13 +1314,13 @@ async function sendMessage() {
         try {
             const dataUrl = await generatePixelTexture(prompt, currentPixelSize);
             hideTyping();
-            const md = `![Пиксельная текстура ${currentPixelSize}×${currentPixelSize}: ${prompt}](${dataUrl})`;
-            const msg = `Мяу! Пиксельная текстура ${currentPixelSize}×${currentPixelSize} по запросу «${prompt}»:\n\n${md}\n\n_${currentPixelSize > 32 ? 'Тайлинг 16×16' : 'Прямая генерация'}_`;
+            const md = `![${prompt}](${dataUrl})`;
+            const msg = `Мяу! Пиксельная текстура ${currentPixelSize}×${currentPixelSize}:\n\n${md}`;
             chat.messages.push({ role: 'assistant', content: msg });
             saveChats(); renderMessage('bot', msg, chat.messages.length - 1); playMeow();
         } catch (e) {
             hideTyping();
-            const msg = `Мяу… Не получилось: ${e.message}\n\nПопробуй описать по-другому или нажми 🔄 для повтора.`;
+            const msg = `Мяу… ${e.message}`;
             chat.messages.push({ role: 'assistant', content: msg });
             saveChats(); renderMessage('bot', msg, chat.messages.length - 1);
         } finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
@@ -1368,7 +1337,7 @@ async function sendMessage() {
             const msg = `Мяу! Вот твоя картинка:\n${md}`;
             chat.messages.push({ role: 'assistant', content: msg });
             saveChats(); renderMessage('bot', msg, chat.messages.length - 1); playMeow();
-        } catch (e) { hideTyping(); toast('Не удалось нарисовать'); }
+        } catch (e) { hideTyping(); toast('Не удалось'); }
         finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
         return;
     }
@@ -1384,14 +1353,12 @@ async function sendMessage() {
     finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
 }
 
-/* ==================== СКРОЛЛ ==================== */
 chatBox.addEventListener('scroll', () => {
     const btn = document.getElementById('scroll-top');
     if (chatBox.scrollTop > 300) btn.classList.add('show'); else btn.classList.remove('show');
 });
 function scrollToTop() { chatBox.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-/* ==================== СТАРТ ==================== */
 userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
 window.addEventListener('DOMContentLoaded', () => { restoreSession(); });
 </script>
