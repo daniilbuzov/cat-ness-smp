@@ -8,71 +8,67 @@
     <style>
         :root { --bg: #1a1005; --panel: #2d1a0a; --text: #ffeedd; --accent: #ff7f00; --red: #d32f2f; --gold: #ffb300; --border: #442a15; --ok: #4ade80; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; height: 100vh; height: 100dvh; overflow: hidden; word-break: break-word; }
+        html, body { height: 100%; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; word-break: break-word; }
 
-        /* --- БОЛЬШОЙ ЭКРАН ВХОДА С ПРОКРУТКОЙ --- */
+        #app { width: 100%; height: 100vh; height: 100dvh; display: flex; }
+
+        /* ==================== ЭКРАН АВТОРИЗАЦИИ (полноэкранный, не модалка) ==================== */
         #auth-screen {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.95);
-            display: flex; justify-content: center; align-items: flex-start;
-            z-index: 10000; backdrop-filter: blur(5px);
-            overflow-y: auto; padding: 20px;
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: flex-start;
+            padding: 24px 16px; overflow-y: auto;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,127,0,0.08), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(255,179,0,0.05), transparent 50%),
+                var(--bg);
         }
+        #auth-screen.hidden { display: none; }
+
         .auth-box {
-            background: var(--panel); padding: 26px 24px;
+            background: var(--panel); padding: 24px 22px;
             border-radius: 18px; border: 2px solid var(--accent);
-            box-shadow: 0 0 25px rgba(255, 127, 0, 0.4);
+            box-shadow: 0 0 25px rgba(255,127,0,0.35);
             width: 100%; max-width: 440px;
-            margin: auto; /* центрирует по вертикали, но не мешает прокрутке */
+            margin: auto 0;
         }
-        .auth-header {
-            display: flex; align-items: center; justify-content: center;
-            gap: 12px; margin-bottom: 18px;
-        }
-        .auth-header img {
-            width: 48px; height: 48px; border-radius: 50%;
-            background: #000; object-fit: cover;
-            border: 2px solid var(--accent);
-            box-shadow: 0 0 12px rgba(255, 127, 0, 0.5);
-        }
+        .auth-header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
+        .auth-header img { width: 48px; height: 48px; border-radius: 50%; background: #000; object-fit: cover; border: 2px solid var(--accent); box-shadow: 0 0 12px rgba(255,127,0,0.5); }
         .auth-header h2 { color: var(--gold); font-size: 24px; }
 
-        /* ВКЛАДКИ ВХОД/СОЗДАТЬ */
-        .auth-tabs { display: flex; gap: 6px; background: #120b06; padding: 5px; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--border); }
-        .auth-tab { flex: 1; padding: 11px; background: transparent; border: none; color: #aaa; font-weight: bold; cursor: pointer; border-radius: 8px; font-size: 15px; transition: 0.2s; }
+        .auth-tabs { display: flex; gap: 6px; background: #120b06; padding: 5px; border-radius: 10px; margin-bottom: 14px; border: 1px solid var(--border); }
+        .auth-tab { flex: 1; padding: 10px; background: transparent; border: none; color: #aaa; font-weight: bold; cursor: pointer; border-radius: 8px; font-size: 15px; transition: 0.2s; }
         .auth-tab.active { background: var(--accent); color: #000; }
 
         .auth-form { display: none; flex-direction: column; }
         .auth-form.active { display: flex; }
 
-        .auth-box input { width: 100%; padding: 12px 14px; margin-bottom: 10px; background: #120b06; border: 1px solid var(--border); color: var(--text); border-radius: 8px; outline: none; font-size: 15px; }
+        .auth-box input { width: 100%; padding: 11px 13px; margin-bottom: 9px; background: #120b06; border: 1px solid var(--border); color: var(--text); border-radius: 8px; outline: none; font-size: 15px; }
         .auth-box input:focus { border-color: var(--accent); }
         .auth-box button { width: 100%; padding: 12px 14px; background: var(--accent); border: none; font-weight: bold; cursor: pointer; border-radius: 8px; color: #000; font-size: 15px; transition: 0.2s; margin-bottom: 8px; }
         .auth-box button:hover:not(:disabled) { background: var(--gold); }
         .auth-box button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        .btn-google { background: #fff !important; color: #333 !important; border: 1px solid #ccc !important; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px !important; }
+        .btn-google { background: #fff !important; color: #333 !important; border: 1px solid #ccc !important; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px !important; }
         .btn-google:hover:not(:disabled) { background: #f1f1f1 !important; }
         .btn-google img { width: 20px; height: 20px; }
-
         .btn-guest { background: transparent !important; color: var(--text) !important; border: 1px solid var(--border) !important; }
         .btn-guest:hover:not(:disabled) { border-color: var(--accent) !important; color: var(--accent) !important; }
 
-        .auth-hint { font-size: 12px; color: #aaa; margin-bottom: 12px; line-height: 1.5; text-align: center; }
+        .auth-hint { font-size: 12px; color: #aaa; margin-bottom: 10px; line-height: 1.5; text-align: center; }
 
-        .email-row { display: flex; gap: 8px; margin-bottom: 10px; }
+        .email-row { display: flex; gap: 8px; margin-bottom: 9px; }
         .email-row input { margin-bottom: 0; flex: 1; }
         .email-row button { width: auto; margin-bottom: 0; padding: 0 16px; font-size: 14px; }
 
-        #code-group { display: none; margin-bottom: 10px; }
+        #code-group { display: none; margin-bottom: 9px; }
         #code-group input { text-align: center; letter-spacing: 6px; font-size: 20px; font-weight: bold; font-family: 'Consolas', monospace; }
-
-        .code-status { font-size: 12px; text-align: center; min-height: 16px; margin-bottom: 8px; }
+        .code-status { font-size: 12px; text-align: center; min-height: 16px; margin-bottom: 6px; }
         .code-status.ok { color: var(--ok); }
         .code-status.err { color: var(--red); }
         .code-status.info { color: #aaa; }
 
-        .recaptcha-wrap { display: flex; justify-content: center; margin: 6px 0 10px; min-height: 78px; }
-
+        .recaptcha-wrap { display: flex; justify-content: center; margin: 8px 0 10px; min-height: 78px; }
         .divider { display: flex; align-items: center; margin: 12px 0; color: #666; font-size: 12px; }
         .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
         .divider span { padding: 0 10px; }
@@ -82,45 +78,55 @@
         #auth-status.ok { color: var(--ok); }
         #auth-status.info { color: #aaa; }
 
-        /* --- КНОПКА ВЫХОДА --- */
-        .btn-logout { background: transparent !important; color: var(--red) !important; border: 1px solid var(--red) !important; padding: 6px 12px !important; font-size: 12px !important; width: auto !important; margin: 0 !important; cursor: pointer; border-radius: 6px; }
-        .btn-logout:hover { background: rgba(211, 47, 47, 0.1) !important; }
+        /* ==================== ОСНОВНОЙ ИНТЕРФЕЙС ==================== */
+        #main-screen { flex: 1; display: none; flex-direction: row; }
+        #main-screen.active { display: flex; }
 
-        /* --- ОСТАЛЬНОЙ ИНТЕРФЕЙС --- */
-        #sidebar { width: 260px; background-color: var(--panel); border-right: 2px solid var(--border); display: flex; flex-direction: column; transition: transform 0.3s ease; z-index: 1000; }
+        #sidebar { width: 260px; background-color: var(--panel); border-right: 2px solid var(--border); display: flex; flex-direction: column; z-index: 1000; }
         #sidebar-header { padding: 15px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
-        .user-panel { background: #120b06; padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; font-size: 14px; color: var(--gold); }
+        .user-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .user-panel { background: #120b06; padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; font-size: 14px; color: var(--gold); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .btn-logout { background: transparent !important; color: var(--red) !important; border: 1px solid var(--red) !important; padding: 6px 12px !important; font-size: 12px !important; width: auto !important; margin: 0 !important; cursor: pointer; border-radius: 6px; flex-shrink: 0; }
+        .btn-logout:hover { background: rgba(211,47,47,0.1) !important; }
+
         .mode-toggle { display: flex; gap: 5px; background: #0a0502; padding: 4px; border-radius: 8px; }
         .mode-btn { flex: 1; background: none; border: none; color: #aaa; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
         .mode-btn.active { background: var(--accent); color: #000; }
         #new-chat-btn { width: 100%; background-color: var(--accent); color: #000; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
         #chat-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
-        .chat-item { padding: 12px; border-radius: 8px; cursor: pointer; color: #ccc; font-size: 14px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
+        .chat-item { padding: 12px; border-radius: 8px; cursor: pointer; color: #ccc; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
         .chat-item:hover, .chat-item.active { background-color: var(--accent); color: #000; font-weight: bold; }
         .delete-chat-btn { background: none; border: none; color: var(--red); font-size: 18px; cursor: pointer; padding: 0 5px; font-weight: bold; }
         .delete-chat-btn:hover { color: #fff; }
         .chat-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; margin-right: 5px; }
         #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999; }
-        #main { flex: 1; display: flex; flex-direction: column; height: 100%; width: 100%; position: relative; min-width: 0; }
+        #overlay.show { display: block; }
+
+        #main { flex: 1; display: flex; flex-direction: column; height: 100%; min-width: 0; }
         header { background-color: var(--panel); padding: 12px 15px; display: flex; align-items: center; border-bottom: 2px solid var(--accent); flex-shrink: 0; }
         #menu-btn { display: none; background: none; border: none; color: var(--gold); font-size: 26px; margin-right: 15px; cursor: pointer; }
         header img.logo { width: 36px; height: 36px; margin-right: 10px; border-radius: 50%; background: #000; object-fit: cover; }
         header h1 { font-size: 18px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .limit-badge { margin-left: auto; background: var(--red); color: white; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+
         #chat-box { flex: 1; padding: 15px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 15px; }
         .message { max-width: 90%; padding: 12px 15px; border-radius: 14px; line-height: 1.5; font-size: 15px; word-wrap: break-word; position: relative; width: fit-content; }
         .user-msg { background-color: var(--accent); color: #000; align-self: flex-end; border-bottom-right-radius: 4px; font-weight: bold; }
         .bot-msg { background-color: var(--panel); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border); width: 100%; }
+
         .code-container { background: #0a0502; border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; max-width: 100%; }
         .code-header { background: #1a1005; padding: 8px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--gold); border-bottom: 1px solid var(--border); }
         .code-actions { display: flex; flex-wrap: wrap; gap: 5px; }
         .code-actions button { background: var(--accent); color: #000; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .code-actions button:hover { background: var(--gold); }
         pre { margin: 0; padding: 12px; overflow-x: auto; max-width: 100%; }
         code { font-family: 'Consolas', monospace; font-size: 13px; color: #4ade80; }
+
         .image-wrapper { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; position: relative; width: fit-content; }
         .generated-image { max-width: 100%; border-radius: 12px; border: 2px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.5); display: block; }
         .watermark { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.7); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; pointer-events: none; border: 1px solid var(--accent); }
         .download-img-btn { background: var(--panel); color: var(--gold); border: 1px solid var(--gold); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: bold; display: inline-block; }
+
         .input-area { background-color: var(--panel); padding: 10px 15px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--border); flex-shrink: 0; }
         .model-selector { background: #0a0502; color: var(--gold); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 13px; outline: none; width: fit-content; cursor: pointer; margin-bottom: 5px; }
         .input-row { display: flex; gap: 10px; align-items: flex-end; width: 100%; }
@@ -132,25 +138,25 @@
         #file-input { display: none; }
 
         @media (max-width: 768px) {
-            #sidebar { position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; transform: translateX(-100%); }
+            #sidebar { position: fixed; top: 0; left: 0; height: 100dvh; transform: translateX(-100%); transition: transform 0.3s; }
             #sidebar.open { transform: translateX(0); }
-            #overlay.show { display: block; }
             #menu-btn { display: block; }
             .message { max-width: 95%; }
         }
         @media (max-width: 420px) {
-            #auth-screen { padding: 10px; }
-            .auth-box { padding: 20px 16px; }
+            #auth-screen { padding: 12px 10px; }
+            .auth-box { padding: 18px 14px; }
             .auth-header img { width: 40px; height: 40px; }
             .auth-header h2 { font-size: 20px; }
-            .auth-box input { padding: 11px 12px; font-size: 14px; margin-bottom: 9px; }
-            .auth-tab { padding: 10px; font-size: 14px; }
+            .auth-box input { padding: 10px 12px; font-size: 14px; margin-bottom: 8px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ============ БОЛЬШОЙ ЭКРАН ВХОДА С КОТОМ ============ -->
+<div id="app">
+
+    <!-- ============ ПОЛНОЭКРАННЫЙ ЭКРАН АВТОРИЗАЦИИ ============ -->
     <div id="auth-screen">
         <div class="auth-box">
             <div class="auth-header">
@@ -159,20 +165,17 @@
             </div>
 
             <div class="auth-tabs">
-                <button class="auth-tab active" onclick="switchAuthTab('login')">Войти</button>
-                <button class="auth-tab" onclick="switchAuthTab('register')">Создать</button>
+                <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Войти</button>
+                <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Создать</button>
             </div>
 
-            <!-- ФОРМА ВХОДА -->
             <div id="form-login" class="auth-form active">
-                <p class="auth-hint">Войди в свой аккаунт, чтобы продолжить</p>
+                <p class="auth-hint">Войди в свой аккаунт</p>
                 <input type="text" id="login-nick" placeholder="Ник" autocomplete="username">
                 <input type="password" id="login-pass" placeholder="Пароль" autocomplete="current-password">
-                <div class="recaptcha-wrap"><div id="recaptcha-container"></div></div>
                 <button onclick="handleLogin()" id="login-btn">Войти</button>
             </div>
 
-            <!-- ФОРМА РЕГИСТРАЦИИ -->
             <div id="form-register" class="auth-form">
                 <p class="auth-hint">Создай новый аккаунт с подтверждением почты</p>
                 <input type="text" id="reg-nick" placeholder="Ник" autocomplete="username">
@@ -188,6 +191,8 @@
                 <button onclick="handleRegister()" id="register-btn">Создать аккаунт</button>
             </div>
 
+            <div class="recaptcha-wrap"><div id="recaptcha-container"></div></div>
+
             <div class="divider"><span>или</span></div>
 
             <button class="btn-google" onclick="handleGoogleLogin()" id="google-btn">
@@ -200,576 +205,646 @@
         </div>
     </div>
 
-    <!-- ОСТАЛЬНОЙ ИНТЕРФЕЙС -->
-    <div id="overlay" onclick="toggleSidebar()"></div>
+    <!-- ============ ОСНОВНОЙ ИНТЕРФЕЙС ============ -->
+    <div id="main-screen">
+        <div id="overlay" onclick="toggleSidebar()"></div>
+        <aside id="sidebar">
+            <div id="sidebar-header">
+                <div class="user-row">
+                    <div class="user-panel" id="user-panel">—</div>
+                    <button class="btn-logout" onclick="handleLogout()">Выйти</button>
+                </div>
+                <div class="mode-toggle">
+                    <button id="mode-text-btn" class="mode-btn active" onclick="setMode('text')">💬 Текст</button>
+                    <button id="mode-img-btn" class="mode-btn" onclick="setMode('image')">🎨 Картинки</button>
+                </div>
+                <button id="new-chat-btn" onclick="createNewChat(currentMode)">+ Новый чат</button>
+            </div>
+            <div id="chat-list"></div>
+        </aside>
 
-    <div id="sidebar">
-        <div id="sidebar-header">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                <div class="user-panel" id="user-panel" style="margin:0; flex:1; overflow:hidden; text-overflow:ellipsis;">Загрузка...</div>
-                <button class="btn-logout" onclick="handleLogout()">Выйти</button>
+        <section id="main">
+            <header>
+                <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+                <img class="logo" src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость">
+                <h1>Котость ИИ</h1>
+                <div class="limit-badge" id="limit-badge">Лимит: ...</div>
+            </header>
+            <div id="chat-box"></div>
+            <div class="input-area">
+                <select id="model-select" class="model-selector"></select>
+                <div class="input-row">
+                    <label class="file-label" title="Прикрепить файл">📁<input type="file" id="file-input" accept=".txt,.py,.js,.json,.html"></label>
+                    <textarea id="user-input" placeholder="Задай вопрос..." rows="1" oninput="this.style.height='';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+                    <button id="send-btn" onclick="sendMessage()">▶</button>
+                </div>
             </div>
-            <div class="mode-toggle">
-                <button id="mode-text-btn" class="mode-btn active" onclick="setMode('text')">💬 Текст</button>
-                <button id="mode-img-btn" class="mode-btn" onclick="setMode('image')">🎨 Картинки</button>
-            </div>
-            <button id="new-chat-btn" onclick="createNewChat(currentMode)">+ Новый чат</button>
-        </div>
-        <div id="chat-list"></div>
+        </section>
     </div>
 
-    <div id="main">
-        <header>
-            <button id="menu-btn" onclick="toggleSidebar()">☰</button>
-            <img class="logo" src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость">
-            <h1>Котость ИИ</h1>
-            <div class="limit-badge" id="limit-badge">Лимит: ...</div>
-        </header>
-        <div id="chat-box"></div>
-        <div class="input-area">
-            <select id="model-select" class="model-selector"></select>
-            <div class="input-row">
-                <label class="file-label" title="Прикрепить файл">📁<input type="file" id="file-input" accept=".txt,.py,.js,.json,.html"></label>
-                <textarea id="user-input" placeholder="Задай вопрос или опиши картинку..." rows="1" oninput="this.style.height='';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
-                <button id="send-btn" onclick="sendMessage()">▶</button>
-            </div>
-        </div>
-    </div>
+</div>
 
-    <!-- ============ СКРИПТЫ ============ -->
-    <script src="https://www.google.com/recaptcha/api.js?render=explicit&onload=onRecaptchaApiLoad" async defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- ============ СКРИПТЫ ============ -->
+<script src="https://www.google.com/recaptcha/api.js?render=explicit&onload=onRecaptchaApiLoad" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        // ⚠️ ВСТАВЬ СВОЙ КОНФИГ FIREBASE
-        const firebaseConfig = {
-            apiKey: "ТВОЙ_API_KEY",
-            authDomain: "ТВОЙ_PROJECT.firebaseapp.com",
-            projectId: "ТВОЙ_PROJECT_ID",
-            storageBucket: "ТВОЙ_PROJECT.appspot.com",
-            messagingSenderId: "ТВОЙ_SENDER_ID",
-            appId: "ТВОЙ_APP_ID"
-        };
-
-        let firebaseReady = false;
-        try {
-            // Проверяем, что конфиг реально заполнен
-            if (Object.values(firebaseConfig).some(v => String(v).startsWith('ТВОЙ'))) {
-                console.warn('⚠️ Firebase конфиг НЕ заполнен. Google-вход работать не будет.');
-                window.firebaseReady = false;
-            } else {
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                setPersistence(auth, browserLocalPersistence).catch(console.error);
-                window.firebaseAuth = auth;
-                window.firebaseSignInWithPopup = signInWithPopup;
-                window.firebaseGoogleProvider = GoogleAuthProvider;
-                window.firebaseSignOut = signOut;
-                window.firebaseReady = true;
-
-                onAuthStateChanged(auth, (user) => {
-                    if (user && typeof window.handleGoogleUser === 'function') {
-                        window.handleGoogleUser(user);
-                    }
-                });
-            }
-        } catch (e) {
-            console.error('Firebase init error:', e);
-            window.firebaseReady = false;
-        }
-    </script>
-
-    <script>
-    /* ==================== КОНФИГУРАЦИЯ ==================== */
-    const FIREBASE_DB = "https://roblox-ab6e1-default-rtdb.firebaseio.com/users";
-    const ADMIN_NICK = "daiilbv";
-    const ADMIN_PASS = "daniil2016";
-    const RECAPTCHA_SITE_KEY = "6Le3bEIuAAAAANIBloLtCye4bJ72UwscE_l2XGI9";
-    const EMAILJS_PUBLIC_KEY  = "rJg3ofNZeQkZ6EbKK";
-    const EMAILJS_SERVICE_ID  = "service_ahe53t7";
-    const EMAILJS_TEMPLATE_ID = "template_klin6cc";
-    const CODE_TTL = 5 * 60 * 1000;
-    const RESEND_COOLDOWN = 60 * 1000;
-
-    /* ==================== СОСТОЯНИЕ ==================== */
-    let recaptchaWidgetId = null;
-    let captchaToken = null;
-    let pendingCode = null, pendingEmail = null, pendingNick = null, pendingTime = 0, lastSendTime = 0;
-    let currentUser = null;
-    let isAdmin = false;
-    let chats = JSON.parse(localStorage.getItem('kotost_chats_v11')) || [];
-    let currentChatId = null;
-    let currentMode = 'text';
-    let codeStore = {};
-    let codeCounter = 0;
-
-    /* ==================== УТИЛИТЫ ==================== */
-    function setAuthStatus(t, cls = '') { const el = document.getElementById('auth-status'); el.textContent = t; el.className = cls; }
-    function setCodeStatus(t, cls = '') { const el = document.getElementById('code-status'); el.textContent = t; el.className = 'code-status ' + cls; }
-    function genCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
-    function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
-    function getRealTime() { return Date.now(); }
-
-    /* ==================== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ==================== */
-    function switchAuthTab(tab) {
-        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
-        if (tab === 'login') {
-            document.querySelectorAll('.auth-tab')[0].classList.add('active');
-            document.getElementById('form-login').classList.add('active');
-        } else {
-            document.querySelectorAll('.auth-tab')[1].classList.add('active');
-            document.getElementById('form-register').classList.add('active');
-        }
-        setAuthStatus('', '');
-    }
-
-    /* ==================== reCAPTCHA ==================== */
-    function onRecaptchaApiLoad() {
-        if (typeof grecaptcha === 'undefined') return;
-        try {
-            recaptchaWidgetId = grecaptcha.render('recaptcha-container', {
-                sitekey: RECAPTCHA_SITE_KEY, theme: 'dark',
-                callback: (token) => { captchaToken = token; setAuthStatus('✅ Капча пройдена', 'ok'); },
-                'expired-callback': () => { captchaToken = null; setAuthStatus('⏰ Капча истекла', 'err'); },
-                'error-callback': () => { captchaToken = null; setAuthStatus('❌ Ошибка капчи', 'err'); }
-            });
-        } catch (e) { console.error('reCAPTCHA:', e); }
-    }
-    function resetCaptcha() {
-        if (recaptchaWidgetId !== null && typeof grecaptcha !== 'undefined') { try { grecaptcha.reset(recaptchaWidgetId); } catch {} }
-        captchaToken = null;
-    }
-
-    /* ==================== EMAILJS ==================== */
-    function initEmailJS() {
-        if (typeof emailjs === 'undefined') { console.warn('❌ EmailJS SDK не загрузился'); return false; }
-        try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); return true; }
-        catch (e) { console.error('EmailJS init error:', e); return false; }
-    }
-    window.addEventListener('load', () => setTimeout(initEmailJS, 300));
-
-    async function sendVerifyCode() {
-        const nick = document.getElementById('reg-nick').value.trim();
-        const email = document.getElementById('reg-email').value.trim();
-        const btn = document.getElementById('send-code-btn');
-
-        if (!nick) return setCodeStatus('Сначала введи ник', 'err');
-        if (!validateEmail(email)) return setCodeStatus('Неверный формат email', 'err');
-
-        const now = Date.now();
-        if (now - lastSendTime < RESEND_COOLDOWN) {
-            const left = Math.ceil((RESEND_COOLDOWN - (now - lastSendTime)) / 1000);
-            return setCodeStatus(`Подожди ${left} сек`, 'err');
-        }
-
-        try {
-            const res = await fetch(`${FIREBASE_DB}.json?shallow=true`);
-            if (res.ok) {
-                const all = await res.json() || {};
-                for (const otherNick of Object.keys(all)) {
-                    if (otherNick === nick) continue;
-                    const ur = await fetch(`${FIREBASE_DB}/${otherNick}/email.json`);
-                    if (ur.ok) {
-                        const e = await ur.json();
-                        if (e && e.toLowerCase() === email.toLowerCase()) return setCodeStatus('Этот email занят', 'err');
-                    }
-                }
-            }
-        } catch (e) { console.warn("Ошибка проверки email:", e); }
-
-        btn.disabled = true; btn.textContent = '...'; setCodeStatus('Отправляем...', 'info');
-        const code = genCode();
-
-        try {
-            if (typeof emailjs === 'undefined' || typeof emailjs.send !== 'function') {
-                initEmailJS(); await new Promise(r => setTimeout(r, 500));
-            }
-            if (typeof emailjs === 'undefined') throw new Error('EmailJS не загрузился');
-
-            const resp = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                to_email: email, nick: nick, code: code, from_name: 'Котость ИИ'
-            }, EMAILJS_PUBLIC_KEY);
-
-            if (resp && (resp.status === 200 || resp.text === 'OK')) {
-                pendingCode = code; pendingEmail = email; pendingNick = nick; pendingTime = Date.now(); lastSendTime = Date.now();
-                document.getElementById('code-group').style.display = 'block';
-                document.getElementById('reg-code').focus();
-                setCodeStatus('✅ Код отправлен. Проверь почту и спам.', 'ok');
-            } else { throw new Error(JSON.stringify(resp)); }
-        } catch (e) {
-            console.error('EmailJS error:', e);
-            setCodeStatus('❌ Ошибка: ' + (e.text || e.message || 'проверь EmailJS'), 'err');
-        } finally { btn.disabled = false; btn.textContent = 'Код'; }
-    }
-
-    function verifyCode(inputCode) {
-        if (!pendingCode) return { ok: false, reason: 'Сначала нажми «Код»' };
-        if (Date.now() - pendingTime > CODE_TTL) return { ok: false, reason: 'Код истёк' };
-        if (inputCode !== pendingCode) return { ok: false, reason: 'Неверный код' };
-        return { ok: true };
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        const ci = document.getElementById('reg-code');
-        if (!ci) return;
-        ci.addEventListener('input', () => {
-            const v = ci.value.replace(/\D/g, '').slice(0, 6); ci.value = v;
-            if (v.length === 6) {
-                const r = verifyCode(v);
-                if (r.ok) setCodeStatus('✅ Код подтверждён', 'ok');
-                else setCodeStatus('❌ ' + r.reason, 'err');
-            }
-        });
-    });
-
-    /* ==================== ВХОД ==================== */
-    async function handleLogin() {
-        const nick = document.getElementById('login-nick').value.trim();
-        const pass = document.getElementById('login-pass').value.trim();
-        const btn = document.getElementById('login-btn');
-
-        if (!nick || !pass) return setAuthStatus('Заполни ник и пароль', 'err');
-        if (!captchaToken) return setAuthStatus('Пройди капчу', 'err');
-
-        btn.disabled = true; setAuthStatus('Проверяем...', 'info');
-
-        try {
-            if (nick === ADMIN_NICK && pass === ADMIN_PASS) {
-                isAdmin = true; currentUser = nick; startApp(); return;
-            }
-            const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
-            const data = await res.json();
-            if (data) {
-                if (data.password !== pass) { resetCaptcha(); return setAuthStatus('❌ Неверный пароль', 'err'); }
-                currentUser = nick; startApp(); return;
-            } else { resetCaptcha(); setAuthStatus('❌ Аккаунт не найден. Создай новый.', 'err'); return; }
-        } catch (e) {
-            console.error(e); resetCaptcha(); setAuthStatus('Ошибка: ' + e.message, 'err');
-        } finally { btn.disabled = false; }
-    }
-
-    /* ==================== РЕГИСТРАЦИЯ ==================== */
-    async function handleRegister() {
-        const nick = document.getElementById('reg-nick').value.trim();
-        const pass = document.getElementById('reg-pass').value.trim();
-        const email = document.getElementById('reg-email').value.trim();
-        const codeInput = document.getElementById('reg-code').value.trim();
-        const btn = document.getElementById('register-btn');
-
-        if (!nick || !pass) return setAuthStatus('Заполни ник и пароль', 'err');
-        if (!validateEmail(email)) return setAuthStatus('Укажи корректный email', 'err');
-        if (!captchaToken) return setAuthStatus('Пройди капчу', 'err');
-
-        btn.disabled = true; setAuthStatus('Создаём...', 'info');
-
-        try {
-            if (pendingEmail !== email) { resetCaptcha(); return setAuthStatus('Сначала нажми «Код»', 'err'); }
-            const vr = verifyCode(codeInput);
-            if (!vr.ok) { resetCaptcha(); return setAuthStatus('❌ ' + vr.reason, 'err'); }
-
-            const checkRes = await fetch(`${FIREBASE_DB}/${nick}.json`);
-            if (await checkRes.json()) { resetCaptcha(); return setAuthStatus('❌ Этот ник уже занят', 'err'); }
-
-            const newUser = { password: pass, email: email, email_verified: true, limit: 5, limit_time: Date.now(), sub: 0, role: 'user', created: new Date().toISOString() };
-            const put = await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(newUser) });
-            if (!put.ok) throw new Error('Firebase: ' + put.status);
-
-            pendingCode = null; pendingEmail = null; pendingNick = null;
-            currentUser = nick; startApp();
-        } catch (e) {
-            console.error(e); resetCaptcha(); setAuthStatus('Ошибка: ' + e.message, 'err');
-        } finally { btn.disabled = false; }
-    }
-
-    /* ==================== ВХОД ЧЕРЕЗ GOOGLE ==================== */
-    async function handleGoogleLogin() {
-        if (!window.firebaseReady) {
-            setAuthStatus('⚠️ Google-вход не настроен. Открой код и заполни firebaseConfig (инструкция в консоли).', 'err');
-            console.log('%c📖 КАК НАСТРОИТЬ GOOGLE ВХОД:', 'color:#ff7f00;font-size:16px;font-weight:bold');
-            console.log('1. Зайди на https://console.firebase.google.com/');
-            console.log('2. Создай проект → добавь Web-приложение');
-            console.log('3. Скопируй firebaseConfig и вставь в код (блок <script type="module">)');
-            console.log('4. Authentication → Sign-in method → включи Google');
-            console.log('5. Authentication → Settings → Authorized domains → добавь localhost и свой домен');
-            return;
-        }
-        try {
-            const provider = new window.firebaseGoogleProvider();
-            await window.firebaseSignInWithPopup(window.firebaseAuth, provider);
-        } catch (e) {
-            console.error("Google login error:", e);
-            let msg = e.message || String(e);
-            if (e.code === 'auth/unauthorized-domain') {
-                msg = 'Домен не авторизован в Firebase. Зайди в Firebase Console → Authentication → Settings → Authorized domains → добавь "' + location.hostname + '"';
-            } else if (e.code === 'auth/popup-blocked') {
-                msg = 'Браузер заблокировал всплывающее окно. Разреши popup для этого сайта и попробуй снова.';
-            } else if (e.code === 'auth/popup-closed-by-user') {
-                msg = 'Окно Google закрыто. Попробуй ещё раз.';
-            } else if (e.code === 'auth/operation-not-allowed') {
-                msg = 'Google-вход не включён в Firebase. Authentication → Sign-in method → Google → Enable.';
-            } else if (e.code === 'auth/invalid-api-key' || msg.includes('API key')) {
-                msg = 'Неверный firebaseConfig. Проверь apiKey в Firebase Console.';
-            }
-            setAuthStatus('❌ ' + msg, 'err');
-        }
-    }
-
-    window.handleGoogleUser = async (user) => {
-        try {
-            const nick = user.displayName || user.email.split('@')[0];
-            const email = user.email;
-            const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
-            let data = await res.json();
-            if (!data) {
-                data = { password: 'google_oauth_' + user.uid, email: email, email_verified: true, limit: 5, limit_time: Date.now(), sub: 0, role: 'user', created: new Date().toISOString() };
-                await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(data) });
-            }
-            currentUser = nick;
-            isAdmin = false;
-            startApp();
-        } catch (e) {
-            console.error("Ошибка Google-пользователя:", e);
-            setAuthStatus('Ошибка: ' + e.message, 'err');
-        }
+    const firebaseConfig = {
+        apiKey: "AIzaSyDTUIYYPcKXySQcajVi0mB0lLL07nmOQwE",
+        authDomain: "roblox-ab6e1.firebaseapp.com",
+        databaseURL: "https://roblox-ab6e1-default-rtdb.firebaseio.com",
+        projectId: "roblox-ab6e1",
+        storageBucket: "roblox-ab6e1.firebasestorage.app",
+        messagingSenderId: "500452713209",
+        appId: "1:500452713209:web:495be362ec407cb3f43828",
+        measurementId: "G-NM4H5P4ZNK"
     };
 
-    /* ==================== ВЫХОД ==================== */
-    async function handleLogout() {
-        try {
-            if (window.firebaseReady && window.firebaseSignOut) await window.firebaseSignOut(window.firebaseAuth);
-        } catch (e) { console.warn("Firebase signOut:", e); }
-        currentUser = null;
-        isAdmin = false;
-        localStorage.removeItem('kotost_chats_v11');
-        location.reload();
-    }
+    try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        setPersistence(auth, browserLocalPersistence).catch(console.error);
 
-    /* ==================== ГОСТЬ ==================== */
-    function loginGuest() {
-        if (!captchaToken) return setAuthStatus('Пройди капчу для входа гостем', 'err');
-        currentUser = "guest_" + Math.floor(Math.random() * 99999);
-        isAdmin = false; startApp();
-    }
+        window.firebaseAuth = auth;
+        window.firebaseSignInWithPopup = signInWithPopup;
+        window.firebaseGoogleProvider = GoogleAuthProvider;
+        window.firebaseSignOut = signOut;
+        window.firebaseReady = true;
 
-    function startApp() {
-        document.getElementById('auth-screen').style.display = 'none';
-        document.getElementById('user-panel').innerText = `Ник: ${currentUser}`;
-        setMode('text'); createNewChat('text'); updateLimitUI();
-        chats = JSON.parse(localStorage.getItem('kotost_chats_v11')) || [];
-        renderChatList();
-    }
-
-    /* ==================== ЛИМИТЫ ==================== */
-    async function checkLimit() {
-        if (isAdmin) return true;
-        const now = getRealTime();
-        let limitData = { limit: 5, limit_time: now, sub: 0 };
-        if (!currentUser.startsWith("guest_")) {
-            try {
-                const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`);
-                limitData = await res.json();
-                if (limitData && limitData.sub > now) return true;
-            } catch (e) { console.warn("Не удалось проверить лимит:", e); }
-        } else {
-            let gData = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{}');
-            if (!gData.limit_time) gData = { limit: 5, limit_time: now };
-            limitData = gData;
-        }
-        if (limitData && now - limitData.limit_time > 3600000) {
-            limitData.limit = 5; limitData.limit_time = now;
-            await updateLimitData(limitData);
-        }
-        if (limitData && limitData.limit <= 0) {
-            alert("Лимит 5 вопросов в час исчерпан! Купите подписку.");
-            window.open('https://kotos-ai.trademc.org/', '_blank');
-            return false;
-        }
-        if (limitData) { limitData.limit--; await updateLimitData(limitData); }
-        return true;
-    }
-
-    async function updateLimitData(data) {
-        if (!currentUser.startsWith("guest_")) {
-            try { await fetch(`${FIREBASE_DB}/${currentUser}.json`, { method: 'PATCH', body: JSON.stringify({ limit: data.limit, limit_time: data.limit_time }) }); } catch(e) {}
-        } else { localStorage.setItem('kotost_guest_limit', JSON.stringify(data)); }
-        updateLimitUI(data);
-    }
-
-    async function updateLimitUI(data = null) {
-        const badge = document.getElementById('limit-badge');
-        if (isAdmin) { badge.innerText = "ADMIN ♾️"; return; }
-        if (!data) {
-            const now = getRealTime();
-            if (!currentUser.startsWith("guest_")) {
-                try { const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`); data = await res.json(); if (data && data.sub > now) { badge.innerText = "PREMIUM ✅"; return; } } catch(e) {}
-            } else { data = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{"limit":5}'); }
-        }
-        badge.innerText = `Лимит: ${data && data.limit !== undefined ? data.limit : 5}/5`;
-    }
-
-    /* ==================== ЧАТ ==================== */
-    const CAT_SOUND_URL = "https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/meow.wav";
-    const meowSound = new Audio(CAT_SOUND_URL);
-    const playMeow = () => { meowSound.currentTime = 0; meowSound.play().catch(() => {}); };
-
-    const chatBox = document.getElementById('chat-box');
-    const userInput = document.getElementById('user-input');
-    const sendBtn = document.getElementById('send-btn');
-    const chatList = document.getElementById('chat-list');
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    const modelSelect = document.getElementById('model-select');
-    const btnText = document.getElementById('mode-text-btn');
-    const btnImg = document.getElementById('mode-img-btn');
-
-    function saveChats() {
-        localStorage.setItem('kotost_chats_v11', JSON.stringify(chats));
-        renderChatList();
-    }
-
-    function toggleSidebar() {
-        if (window.innerWidth <= 768) { sidebar.classList.toggle('open'); overlay.classList.toggle('show'); }
-    }
-
-    function updateModelList(mode) {
-        modelSelect.innerHTML = mode === 'text'
-            ? `<option value="openai">🧠 OpenAI (Баланс)</option><option value="openai-fast">⚡ OpenAI Fast (Скорость)</option><option value="deepseek-reasoning">🤔 DeepSeek (Рассуждает)</option>`
-            : `<option value="flux">🎨 Flux (Реалистичные фото)</option><option value="turbo">⚡ Turbo (Быстрые картинки)</option>`;
-    }
-
-    function setMode(mode) {
-        currentMode = mode; btnText.classList.toggle('active', mode === 'text'); btnImg.classList.toggle('active', mode === 'image');
-        updateModelList(mode);
-        const modeChats = chats.filter(c => c.type === mode);
-        if (modeChats.length > 0) switchChat(modeChats[0].id); else createNewChat(mode);
-        userInput.placeholder = mode === 'text' ? "Задай вопрос..." : "Опиши картинку...";
-    }
-
-    function createNewChat(mode = 'text') {
-        const newChat = { id: Date.now().toString(), type: mode, title: mode === 'text' ? "Новый чат" : "Новый рисунок", messages: [{ role: 'assistant', content: mode === 'text' ? 'Мяу! Я Котость. Готова помочь! 🎄' : 'Мяу! Опиши, что нарисовать! 🎨' }] };
-        chats.unshift(newChat); currentChatId = newChat.id; saveChats(); switchChat(newChat.id);
-        if (window.innerWidth <= 768 && sidebar.classList.contains('open')) toggleSidebar();
-    }
-
-    function deleteChat(id, event) {
-        event.stopPropagation();
-        if (confirm("Удалить этот чат?")) {
-            chats = chats.filter(c => c.id !== id);
-            if (currentChatId === id) {
-                const remaining = chats.filter(c => c.type === currentMode);
-                if (remaining.length > 0) switchChat(remaining[0].id); else createNewChat(currentMode);
-            } else saveChats();
-        }
-    }
-
-    function switchChat(id) {
-        currentChatId = id; const chat = chats.find(c => c.id === id); if (!chat) return;
-        currentMode = chat.type || 'text'; btnText.classList.toggle('active', currentMode === 'text'); btnImg.classList.toggle('active', currentMode === 'image');
-        updateModelList(currentMode); chatBox.innerHTML = '';
-        chat.messages.forEach(msg => renderMessage(msg.role === 'user' ? 'user' : 'bot', msg.content)); renderChatList();
-    }
-
-    function renderChatList() {
-        chatList.innerHTML = '';
-        chats.filter(c => c.type === currentMode).forEach(chat => {
-            const div = document.createElement('div');
-            div.className = `chat-item ${chat.id === currentChatId ? 'active' : ''}`;
-            div.innerHTML = `<span class="chat-title">${chat.title}</span><button class="delete-chat-btn" onclick="deleteChat('${chat.id}', event)">✕</button>`;
-            div.onclick = () => { switchChat(chat.id); if (window.innerWidth <= 768) toggleSidebar(); };
-            chatList.appendChild(div);
+        onAuthStateChanged(auth, (user) => {
+            if (user && typeof window.handleGoogleUser === 'function') {
+                window.handleGoogleUser(user);
+            }
         });
+    } catch (e) {
+        console.error('Firebase init error:', e);
+        window.firebaseReady = false;
+    }
+</script>
+
+<script>
+/* ==================== КОНФИГУРАЦИЯ ==================== */
+const FIREBASE_DB = "https://roblox-ab6e1-default-rtdb.firebaseio.com/users";
+const ADMIN_NICK = "daiilbv";
+const ADMIN_PASS = "daniil2016";
+const RECAPTCHA_SITE_KEY = "6Le3bEIuAAAAANIBloLtCye4bJ72UwscE_l2XGI9";
+const EMAILJS_PUBLIC_KEY  = "rJg3ofNZeQkZ6EbKK";
+const EMAILJS_SERVICE_ID  = "service_ahe53t7";
+const EMAILJS_TEMPLATE_ID = "template_klin6cc";
+const CODE_TTL = 5 * 60 * 1000;
+const RESEND_COOLDOWN = 60 * 1000;
+const STORAGE_USER = 'kotost_user';
+const STORAGE_ADMIN = 'kotost_admin';
+const STORAGE_CHATS = 'kotost_chats_v12';
+
+/* ==================== СОСТОЯНИЕ ==================== */
+let recaptchaWidgetId = null;
+let captchaToken = null;
+let pendingCode = null, pendingEmail = null, pendingNick = null, pendingTime = 0, lastSendTime = 0;
+let currentUser = null;
+let isAdmin = false;
+let chats = [];
+let currentChatId = null;
+let currentMode = 'text';
+let codeStore = {};
+let codeCounter = 0;
+
+/* ==================== УТИЛИТЫ ==================== */
+function setAuthStatus(t, cls = '') { const el = document.getElementById('auth-status'); el.textContent = t; el.className = cls; }
+function setCodeStatus(t, cls = '') { const el = document.getElementById('code-status'); el.textContent = t; el.className = 'code-status ' + cls; }
+function genCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
+function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+
+/* ==================== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ==================== */
+function switchAuthTab(tab) {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    if (tab === 'login') {
+        document.getElementById('tab-login').classList.add('active');
+        document.getElementById('form-login').classList.add('active');
+    } else {
+        document.getElementById('tab-register').classList.add('active');
+        document.getElementById('form-register').classList.add('active');
+    }
+    setAuthStatus('', '');
+}
+
+/* ==================== reCAPTCHA ==================== */
+function onRecaptchaApiLoad() {
+    if (typeof grecaptcha === 'undefined') return;
+    try {
+        recaptchaWidgetId = grecaptcha.render('recaptcha-container', {
+            sitekey: RECAPTCHA_SITE_KEY, theme: 'dark',
+            callback: (token) => { captchaToken = token; setAuthStatus('✅ Капча пройдена', 'ok'); },
+            'expired-callback': () => { captchaToken = null; setAuthStatus('⏰ Капча истекла', 'err'); },
+            'error-callback': () => { captchaToken = null; setAuthStatus('❌ Ошибка капчи', 'err'); }
+        });
+    } catch (e) { console.error('reCAPTCHA:', e); }
+}
+function resetCaptcha() {
+    if (recaptchaWidgetId !== null && typeof grecaptcha !== 'undefined') { try { grecaptcha.reset(recaptchaWidgetId); } catch {} }
+    captchaToken = null;
+}
+
+/* ==================== EMAILJS ==================== */
+function initEmailJS() {
+    if (typeof emailjs === 'undefined') return false;
+    try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); return true; }
+    catch (e) { console.error('EmailJS init:', e); return false; }
+}
+window.addEventListener('load', () => setTimeout(initEmailJS, 300));
+
+async function sendVerifyCode() {
+    const nick = document.getElementById('reg-nick').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const btn = document.getElementById('send-code-btn');
+
+    if (!nick) return setCodeStatus('Сначала введи ник', 'err');
+    if (!validateEmail(email)) return setCodeStatus('Неверный формат email', 'err');
+
+    const now = Date.now();
+    if (now - lastSendTime < RESEND_COOLDOWN) {
+        const left = Math.ceil((RESEND_COOLDOWN - (now - lastSendTime)) / 1000);
+        return setCodeStatus(`Подожди ${left} сек`, 'err');
     }
 
-    function renderMessage(sender, text) {
-        const msgDiv = document.createElement('div');
-        msgDiv.classList.add('message', sender === 'user' ? 'user-msg' : 'bot-msg');
-        const contentDiv = document.createElement('div'); contentDiv.style.whiteSpace = 'pre-wrap';
-        let htmlText = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-            .replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
-                const id = 'code_' + (codeCounter++); codeStore[id] = code;
-                return `<div class="code-container"><div class="code-header"><span>${lang || 'text'}</span><div class="code-actions">${lang==='html'?`<button onclick="runHtml('${id}')">▶ Запустить</button>`:''}<button onclick="copyCode('${id}')">Копировать</button></div></div><pre><code id="${id}">${code}</code></pre></div>`;
-            })
-            .replace(/!\[(.*?)\]\((.*?)\)/g, (match, alt, url) => `<div class="image-wrapper"><div style="position: relative; display: inline-block;"><img src="${url}" class="generated-image"><div class="watermark">Котость ИИ</div></div><a href="${url}" target="_blank" class="download-img-btn">⬇ Скачать</a></div>`);
-        contentDiv.innerHTML = htmlText; msgDiv.appendChild(contentDiv); chatBox.appendChild(msgDiv); chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    window.copyCode = (id) => navigator.clipboard.writeText(codeStore[id]).then(() => alert("Скопировано!"));
-    window.runHtml = (id) => { const w = window.open(); w.document.write(codeStore[id]); w.document.close(); };
-
-    /* ==================== ИИ (КАСКАД) ==================== */
-    async function fetchAI(messages) {
-        try {
-            const r = await fetch("https://api.llm7.io/v1/chat/completions", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' }, body: JSON.stringify({ model: 'gpt-4o-mini', messages }) });
-            if (r.ok) { const data = await r.json(); if (data.choices?.[0]?.message?.content) return data.choices[0].message.content; }
-        } catch (e) { console.warn('LLM7:', e.message); }
-
-        try {
-            await new Promise(r => setTimeout(r, 500));
-            const r = await fetch("https://text.pollinations.ai/openai", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Referer': 'https://google.com' }, body: JSON.stringify({ model: 'openai', messages }) });
-            if (r.ok) { const data = await r.json(); if (data.choices?.[0]?.message?.content) return data.choices[0].message.content; }
-        } catch (e) { console.warn('Pollinations POST:', e.message); }
-
-        try {
-            await new Promise(r => setTimeout(r, 500));
-            const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')?.content || 'Привет';
-            const r = await fetch(`https://text.pollinations.ai/${encodeURIComponent(lastUserMsg)}`);
-            if (r.ok) { const text = await r.text(); if (text && text.length > 3) return text; }
-        } catch (e) { console.warn('Pollinations GET:', e.message); }
-
-        try {
-            await new Promise(r => setTimeout(r, 500));
-            const r = await fetch("https://api.llm7.io/v1/chat/completions", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' }, body: JSON.stringify({ model: 'deepseek-chat', messages }) });
-            if (r.ok) { const data = await r.json(); if (data.choices?.[0]?.message?.content) return data.choices[0].message.content; }
-        } catch (e) { console.warn('LLM7 DeepSeek:', e.message); }
-
-        throw new Error("Все бесплатные AI-сервисы сейчас недоступны. Попробуй через 1-2 минуты, мяу.");
-    }
-
-    async function sendMessage() {
-        const prompt = userInput.value.trim();
-        const fileInput = document.getElementById('file-input');
-        if (!prompt && !fileInput.files[0]) return;
-        if (!(await checkLimit())) return;
-        if (!currentChatId) createNewChat(currentMode);
-        const currentChat = chats.find(c => c.id === currentChatId);
-
-        userInput.disabled = true; sendBtn.disabled = true; sendBtn.textContent = "..."; userInput.style.height = '46px';
-
-        let finalPrompt = prompt;
-        if (fileInput.files[0]) {
-            const text = await fileInput.files[0].text();
-            finalPrompt += `\n\n[Файл: ${fileInput.files[0].name}]\n\`\`\`\n${text.substring(0, 1500)}\n\`\`\``;
+    try {
+        const res = await fetch(`${FIREBASE_DB}.json?shallow=true`);
+        if (res.ok) {
+            const all = await res.json() || {};
+            for (const otherNick of Object.keys(all)) {
+                if (otherNick === nick) continue;
+                const ur = await fetch(`${FIREBASE_DB}/${otherNick}/email.json`);
+                if (ur.ok) {
+                    const e = await ur.json();
+                    if (e && e.toLowerCase() === email.toLowerCase()) return setCodeStatus('Этот email занят', 'err');
+                }
+            }
         }
+    } catch {}
 
-        renderMessage('user', finalPrompt); currentChat.messages.push({ role: 'user', content: finalPrompt });
-        if (currentChat.messages.length === 2) currentChat.title = (prompt || "Файл").substring(0, 25) + '...';
-        saveChats(); userInput.value = ''; fileInput.value = ''; playMeow();
+    btn.disabled = true; btn.textContent = '...'; setCodeStatus('Отправляем...', 'info');
+    const code = genCode();
 
-        if (currentChat.type === 'image') {
-            try {
-                const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt + ", masterpiece, best quality")}?width=1024&height=1024&nologo=true&safe=true`;
-                const markdownImg = `![${prompt}](${imgUrl})`;
-                await new Promise(r => setTimeout(r, 1500));
-                renderMessage('bot', `Мяу! Вот твоя картинка:\n${markdownImg}`);
-                currentChat.messages.push({ role: 'assistant', content: markdownImg }); saveChats(); playMeow();
-            } catch (e) { renderMessage('bot', "Мяу... Не удалось нарисовать."); }
-            finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
-            return;
+    try {
+        if (typeof emailjs === 'undefined' || typeof emailjs.send !== 'function') {
+            initEmailJS(); await new Promise(r => setTimeout(r, 500));
         }
+        if (typeof emailjs === 'undefined') throw new Error('EmailJS не загрузился');
 
+        const resp = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            to_email: email, nick: nick, code: code, from_name: 'Котость ИИ'
+        }, EMAILJS_PUBLIC_KEY);
+
+        if (resp && (resp.status === 200 || resp.text === 'OK')) {
+            pendingCode = code; pendingEmail = email; pendingNick = nick; pendingTime = Date.now(); lastSendTime = Date.now();
+            document.getElementById('code-group').style.display = 'block';
+            document.getElementById('reg-code').focus();
+            setCodeStatus('✅ Код отправлен. Проверь почту и спам.', 'ok');
+        } else { throw new Error(JSON.stringify(resp)); }
+    } catch (e) {
+        setCodeStatus('❌ ' + (e.text || e.message || 'проверь EmailJS'), 'err');
+    } finally { btn.disabled = false; btn.textContent = 'Код'; }
+}
+
+function verifyCode(inputCode) {
+    if (!pendingCode) return { ok: false, reason: 'Сначала нажми «Код»' };
+    if (Date.now() - pendingTime > CODE_TTL) return { ok: false, reason: 'Код истёк' };
+    if (inputCode !== pendingCode) return { ok: false, reason: 'Неверный код' };
+    return { ok: true };
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const ci = document.getElementById('reg-code');
+    if (!ci) return;
+    ci.addEventListener('input', () => {
+        const v = ci.value.replace(/\D/g, '').slice(0, 6); ci.value = v;
+        if (v.length === 6) {
+            const r = verifyCode(v);
+            if (r.ok) setCodeStatus('✅ Код подтверждён', 'ok');
+            else setCodeStatus('❌ ' + r.reason, 'err');
+        }
+    });
+});
+
+/* ==================== ВХОД ==================== */
+async function handleLogin() {
+    const nick = document.getElementById('login-nick').value.trim();
+    const pass = document.getElementById('login-pass').value.trim();
+    const btn = document.getElementById('login-btn');
+
+    if (!nick || !pass) return setAuthStatus('Заполни ник и пароль', 'err');
+    if (!captchaToken) return setAuthStatus('Пройди капчу', 'err');
+
+    btn.disabled = true; setAuthStatus('Проверяем...', 'info');
+
+    try {
+        if (nick === ADMIN_NICK && pass === ADMIN_PASS) {
+            isAdmin = true; currentUser = nick; startApp(); return;
+        }
+        const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
+        const data = await res.json();
+        if (data) {
+            if (data.password !== pass) { resetCaptcha(); return setAuthStatus('❌ Неверный пароль', 'err'); }
+            currentUser = nick; isAdmin = false; startApp(); return;
+        } else { resetCaptcha(); setAuthStatus('❌ Аккаунт не найден. Создай новый.', 'err'); return; }
+    } catch (e) {
+        console.error(e); resetCaptcha(); setAuthStatus('Ошибка: ' + e.message, 'err');
+    } finally { btn.disabled = false; }
+}
+
+/* ==================== РЕГИСТРАЦИЯ ==================== */
+async function handleRegister() {
+    const nick = document.getElementById('reg-nick').value.trim();
+    const pass = document.getElementById('reg-pass').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const codeInput = document.getElementById('reg-code').value.trim();
+    const btn = document.getElementById('register-btn');
+
+    if (!nick || !pass) return setAuthStatus('Заполни ник и пароль', 'err');
+    if (!validateEmail(email)) return setAuthStatus('Укажи корректный email', 'err');
+    if (!captchaToken) return setAuthStatus('Пройди капчу', 'err');
+
+    btn.disabled = true; setAuthStatus('Создаём...', 'info');
+
+    try {
+        if (pendingEmail !== email) { resetCaptcha(); return setAuthStatus('Сначала нажми «Код»', 'err'); }
+        const vr = verifyCode(codeInput);
+        if (!vr.ok) { resetCaptcha(); return setAuthStatus('❌ ' + vr.reason, 'err'); }
+
+        const checkRes = await fetch(`${FIREBASE_DB}/${nick}.json`);
+        if (await checkRes.json()) { resetCaptcha(); return setAuthStatus('❌ Этот ник уже занят', 'err'); }
+
+        const newUser = {
+            password: pass, email: email, email_verified: true,
+            limit: 5, limit_time: Date.now(), sub: 0,
+            role: 'user', created: new Date().toISOString()
+        };
+        const put = await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(newUser) });
+        if (!put.ok) throw new Error('Firebase: ' + put.status);
+
+        pendingCode = null; pendingEmail = null; pendingNick = null;
+        currentUser = nick; isAdmin = false; startApp();
+    } catch (e) {
+        console.error(e); resetCaptcha(); setAuthStatus('Ошибка: ' + e.message, 'err');
+    } finally { btn.disabled = false; }
+}
+
+/* ==================== GOOGLE ВХОД ==================== */
+async function handleGoogleLogin() {
+    if (!window.firebaseReady) {
+        setAuthStatus('⚠️ Firebase не инициализирован', 'err');
+        return;
+    }
+    try {
+        const provider = new window.firebaseGoogleProvider();
+        await window.firebaseSignInWithPopup(window.firebaseAuth, provider);
+    } catch (e) {
+        console.error("Google login error:", e);
+        let msg = e.message || String(e);
+        if (e.code === 'auth/unauthorized-domain') {
+            msg = 'Домен "' + location.hostname + '" не авторизован. Firebase → Authentication → Settings → Authorized domains → добавь его.';
+        } else if (e.code === 'auth/popup-blocked') {
+            msg = 'Браузер заблокировал окно Google. Разреши popup для сайта.';
+        } else if (e.code === 'auth/popup-closed-by-user') {
+            msg = 'Окно Google закрыто.';
+        } else if (e.code === 'auth/operation-not-allowed') {
+            msg = 'Google-вход не включён. Firebase → Authentication → Sign-in method → Google → Enable.';
+        } else if (e.code === 'auth/invalid-api-key') {
+            msg = 'Неверный apiKey в firebaseConfig.';
+        }
+        setAuthStatus('❌ ' + msg, 'err');
+    }
+}
+
+window.handleGoogleUser = async (user) => {
+    try {
+        const nick = user.displayName || user.email.split('@')[0];
+        const email = user.email;
+        const res = await fetch(`${FIREBASE_DB}/${nick}.json`);
+        let data = await res.json();
+        if (!data) {
+            data = { password: 'google_oauth_' + user.uid, email: email, email_verified: true, limit: 5, limit_time: Date.now(), sub: 0, role: 'user', created: new Date().toISOString() };
+            await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(data) });
+        }
+        currentUser = nick;
+        isAdmin = false;
+        startApp();
+    } catch (e) {
+        console.error("Ошибка Google-пользователя:", e);
+        setAuthStatus('Ошибка: ' + e.message, 'err');
+    }
+};
+
+/* ==================== ГОСТЬ ==================== */
+function loginGuest() {
+    if (!captchaToken) return setAuthStatus('Пройди капчу для входа гостем', 'err');
+    currentUser = "guest_" + Math.floor(Math.random() * 99999);
+    isAdmin = false; startApp();
+}
+
+/* ==================== СТАРТ/ВЫХОД ==================== */
+function startApp() {
+    // Сохраняем в localStorage — теперь после F5 не разлогинит
+    localStorage.setItem(STORAGE_USER, currentUser);
+    localStorage.setItem(STORAGE_ADMIN, isAdmin ? '1' : '0');
+
+    document.getElementById('auth-screen').classList.add('hidden');
+    document.getElementById('main-screen').classList.add('active');
+    document.getElementById('user-panel').innerText = `Ник: ${currentUser}`;
+    document.getElementById('user-panel').title = currentUser;
+
+    chats = JSON.parse(localStorage.getItem(STORAGE_CHATS)) || [];
+    updateModelList('text');
+    setMode('text');
+    updateLimitUI();
+}
+
+async function handleLogout() {
+    try {
+        if (window.firebaseReady && window.firebaseSignOut) await window.firebaseSignOut(window.firebaseAuth);
+    } catch (e) { console.warn("Firebase signOut:", e); }
+    localStorage.removeItem(STORAGE_USER);
+    localStorage.removeItem(STORAGE_ADMIN);
+    localStorage.removeItem(STORAGE_CHATS);
+    location.reload();
+}
+
+function restoreSession() {
+    const saved = localStorage.getItem(STORAGE_USER);
+    if (!saved) return false;
+    currentUser = saved;
+    isAdmin = localStorage.getItem(STORAGE_ADMIN) === '1';
+    startApp();
+    return true;
+}
+
+/* ==================== ЛИМИТЫ ==================== */
+async function checkLimit() {
+    if (isAdmin) return true;
+    const now = Date.now();
+    let limitData = { limit: 5, limit_time: now, sub: 0 };
+    if (!currentUser.startsWith("guest_")) {
         try {
-            const apiMessages = [{ role: 'system', content: 'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу".' }, ...currentChat.messages.slice(-8)];
-            const aiText = await fetchAI(apiMessages);
-            renderMessage('bot', aiText); currentChat.messages.push({ role: 'assistant', content: aiText }); saveChats(); playMeow();
-        } catch (error) { renderMessage('bot', "Мяу... " + error.message); }
+            const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`);
+            limitData = await res.json();
+            if (limitData && limitData.sub > now) return true;
+        } catch (e) { console.warn("Не удалось проверить лимит:", e); }
+    } else {
+        let gData = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{}');
+        if (!gData.limit_time) gData = { limit: 5, limit_time: now };
+        limitData = gData;
+    }
+    if (limitData && now - limitData.limit_time > 3600000) {
+        limitData.limit = 5; limitData.limit_time = now;
+        await updateLimitData(limitData);
+    }
+    if (limitData && limitData.limit <= 0) {
+        alert("Лимит 5 вопросов в час исчерпан! Купите подписку.");
+        window.open('https://kotos-ai.trademc.org/', '_blank');
+        return false;
+    }
+    if (limitData) { limitData.limit--; await updateLimitData(limitData); }
+    return true;
+}
+
+async function updateLimitData(data) {
+    if (!currentUser.startsWith("guest_")) {
+        try { await fetch(`${FIREBASE_DB}/${currentUser}.json`, { method: 'PATCH', body: JSON.stringify({ limit: data.limit, limit_time: data.limit_time }) }); } catch(e) {}
+    } else { localStorage.setItem('kotost_guest_limit', JSON.stringify(data)); }
+    updateLimitUI(data);
+}
+
+async function updateLimitUI(data = null) {
+    const badge = document.getElementById('limit-badge');
+    if (isAdmin) { badge.innerText = "ADMIN ♾️"; return; }
+    if (!data) {
+        const now = Date.now();
+        if (!currentUser.startsWith("guest_")) {
+            try { const res = await fetch(`${FIREBASE_DB}/${currentUser}.json`); data = await res.json(); if (data && data.sub > now) { badge.innerText = "PREMIUM ✅"; return; } } catch(e) {}
+        } else { data = JSON.parse(localStorage.getItem('kotost_guest_limit') || '{"limit":5}'); }
+    }
+    badge.innerText = `Лимит: ${data && data.limit !== undefined ? data.limit : 5}/5`;
+}
+
+/* ==================== ЧАТ ==================== */
+const CAT_SOUND_URL = "https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/meow.wav";
+const meowSound = new Audio(CAT_SOUND_URL);
+const playMeow = () => { meowSound.currentTime = 0; meowSound.play().catch(() => {}); };
+
+const chatBox = document.getElementById('chat-box');
+const userInput = document.getElementById('user-input');
+const sendBtn = document.getElementById('send-btn');
+const chatList = document.getElementById('chat-list');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const modelSelect = document.getElementById('model-select');
+const btnText = document.getElementById('mode-text-btn');
+const btnImg = document.getElementById('mode-img-btn');
+
+function saveChats() {
+    localStorage.setItem(STORAGE_CHATS, JSON.stringify(chats));
+    renderChatList();
+}
+
+function toggleSidebar() {
+    if (window.innerWidth <= 768) { sidebar.classList.toggle('open'); overlay.classList.toggle('show'); }
+}
+
+function updateModelList(mode) {
+    modelSelect.innerHTML = mode === 'text'
+        ? `<option value="openai">🧠 OpenAI (Баланс)</option><option value="openai-fast">⚡ OpenAI Fast (Скорость)</option><option value="deepseek-reasoning">🤔 DeepSeek (Рассуждает)</option>`
+        : `<option value="flux">🎨 Flux (Реалистичные фото)</option><option value="turbo">⚡ Turbo (Быстрые картинки)</option>`;
+}
+
+function setMode(mode) {
+    currentMode = mode; btnText.classList.toggle('active', mode === 'text'); btnImg.classList.toggle('active', mode === 'image');
+    updateModelList(mode);
+    const modeChats = chats.filter(c => c.type === mode);
+    if (modeChats.length > 0) switchChat(modeChats[0].id); else createNewChat(mode);
+    userInput.placeholder = mode === 'text' ? "Задай вопрос..." : "Опиши картинку...";
+}
+
+function createNewChat(mode = 'text') {
+    const newChat = { id: Date.now().toString(), type: mode, title: mode === 'text' ? "Новый чат" : "Новый рисунок", messages: [{ role: 'assistant', content: mode === 'text' ? 'Мяу! Я Котость. Готова помочь! 🎄' : 'Мяу! Опиши, что нарисовать! 🎨' }] };
+    chats.unshift(newChat); currentChatId = newChat.id; saveChats(); switchChat(newChat.id);
+    if (window.innerWidth <= 768 && sidebar.classList.contains('open')) toggleSidebar();
+}
+
+function deleteChat(id, event) {
+    event.stopPropagation();
+    if (confirm("Удалить этот чат?")) {
+        chats = chats.filter(c => c.id !== id);
+        if (currentChatId === id) {
+            const remaining = chats.filter(c => c.type === currentMode);
+            if (remaining.length > 0) switchChat(remaining[0].id); else createNewChat(currentMode);
+        } else saveChats();
+    }
+}
+
+function switchChat(id) {
+    currentChatId = id; const chat = chats.find(c => c.id === id); if (!chat) return;
+    currentMode = chat.type || 'text'; btnText.classList.toggle('active', currentMode === 'text'); btnImg.classList.toggle('active', currentMode === 'image');
+    updateModelList(currentMode); chatBox.innerHTML = '';
+    chat.messages.forEach(msg => renderMessage(msg.role === 'user' ? 'user' : 'bot', msg.content)); renderChatList();
+}
+
+function renderChatList() {
+    chatList.innerHTML = '';
+    chats.filter(c => c.type === currentMode).forEach(chat => {
+        const div = document.createElement('div');
+        div.className = `chat-item ${chat.id === currentChatId ? 'active' : ''}`;
+        div.innerHTML = `<span class="chat-title">${chat.title}</span><button class="delete-chat-btn" onclick="deleteChat('${chat.id}', event)">✕</button>`;
+        div.onclick = () => { switchChat(chat.id); if (window.innerWidth <= 768) toggleSidebar(); };
+        chatList.appendChild(div);
+    });
+}
+
+/* ==================== РЕНДЕР СООБЩЕНИЙ (ИСПРАВЛЕН) ==================== */
+function renderMessage(sender, text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('message', sender === 'user' ? 'user-msg' : 'bot-msg');
+    const contentDiv = document.createElement('div');
+    contentDiv.style.whiteSpace = 'pre-wrap';
+
+    // 1. Сначала извлекаем блоки кода и СОХРАНЯЕМ ОРИГИНАЛ в codeStore
+    const codeBlocks = [];
+    let processed = String(text).replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
+        const id = 'code_' + (codeCounter++);
+        codeStore[id] = code;              // ← ОРИГИНАЛЬНЫЙ код, без escaping
+        const placeholder = `\x00CODEBLOCK${codeBlocks.length}\x00`;
+        codeBlocks.push({ id, lang, code, placeholder });
+        return placeholder;
+    });
+
+    // 2. Escaping остального текста
+    processed = processed
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    // 3. Картинки
+    processed = processed.replace(/!\[(.*?)\]\((.*?)\)/g, (match, alt, url) =>
+        `<div class="image-wrapper"><div style="position: relative; display: inline-block;"><img src="${url}" class="generated-image"><div class="watermark">Котость ИИ</div></div><a href="${url}" target="_blank" class="download-img-btn">⬇ Скачать</a></div>`
+    );
+
+    // 4. Восстанавливаем блоки кода с правильным escaping ТОЛЬКО для отображения
+    codeBlocks.forEach(({ id, lang, code, placeholder }) => {
+        const escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const html = `<div class="code-container"><div class="code-header"><span>${lang || 'text'}</span><div class="code-actions">${lang==='html'?`<button onclick="runHtml('${id}')">▶ Запустить</button>`:''}<button onclick="copyCode('${id}')">Копировать</button></div></div><pre><code id="${id}">${escaped}</code></pre></div>`;
+        processed = processed.replace(placeholder, html);
+    });
+
+    contentDiv.innerHTML = processed;
+    msgDiv.appendChild(contentDiv);
+    chatBox.appendChild(msgDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+window.copyCode = (id) => {
+    navigator.clipboard.writeText(codeStore[id]).then(() => alert("Скопировано!")).catch(() => alert("Не удалось скопировать"));
+};
+
+/* ==================== ЗАПУСК HTML-ИГР (Blob URL) ==================== */
+window.runHtml = (id) => {
+    const html = codeStore[id];
+    if (!html) return alert('Код не найден');
+
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const w = window.open(url, '_blank');
+
+    if (!w) {
+        alert('Браузер заблокировал окно. Разреши всплывающие окна для этого сайта и попробуй снова.');
+        URL.revokeObjectURL(url);
+        return;
+    }
+
+    // Освобождаем память через минуту
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+};
+
+/* ==================== ИИ (каскад) ==================== */
+async function fetchAI(messages) {
+    try {
+        const r = await fetch("https://api.llm7.io/v1/chat/completions", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' }, body: JSON.stringify({ model: 'gpt-4o-mini', messages }) });
+        if (r.ok) { const data = await r.json(); if (data.choices?.[0]?.message?.content) return data.choices[0].message.content; }
+    } catch (e) { console.warn('LLM7:', e.message); }
+
+    try {
+        await new Promise(r => setTimeout(r, 500));
+        const r = await fetch("https://text.pollinations.ai/openai", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Referer': 'https://google.com' }, body: JSON.stringify({ model: 'openai', messages }) });
+        if (r.ok) { const data = await r.json(); if (data.choices?.[0]?.message?.content) return data.choices[0].message.content; }
+    } catch (e) { console.warn('Pollinations POST:', e.message); }
+
+    try {
+        await new Promise(r => setTimeout(r, 500));
+        const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')?.content || 'Привет';
+        const r = await fetch(`https://text.pollinations.ai/${encodeURIComponent(lastUserMsg)}`);
+        if (r.ok) { const text = await r.text(); if (text && text.length > 3) return text; }
+    } catch (e) { console.warn('Pollinations GET:', e.message); }
+
+    try {
+        await new Promise(r => setTimeout(r, 500));
+        const r = await fetch("https://api.llm7.io/v1/chat/completions", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer free' }, body: JSON.stringify({ model: 'deepseek-chat', messages }) });
+        if (r.ok) { const data = await r.json(); if (data.choices?.[0]?.message?.content) return data.choices[0].message.content; }
+    } catch (e) { console.warn('LLM7 DeepSeek:', e.message); }
+
+    throw new Error("Все бесплатные AI-сервисы недоступны. Попробуй через 1-2 минуты, мяу.");
+}
+
+async function sendMessage() {
+    const prompt = userInput.value.trim();
+    const fileInput = document.getElementById('file-input');
+    if (!prompt && !fileInput.files[0]) return;
+    if (!(await checkLimit())) return;
+    if (!currentChatId) createNewChat(currentMode);
+    const currentChat = chats.find(c => c.id === currentChatId);
+
+    userInput.disabled = true; sendBtn.disabled = true; sendBtn.textContent = "..."; userInput.style.height = '46px';
+
+    let finalPrompt = prompt;
+    if (fileInput.files[0]) {
+        const text = await fileInput.files[0].text();
+        finalPrompt += `\n\n[Файл: ${fileInput.files[0].name}]\n\`\`\`\n${text.substring(0, 1500)}\n\`\`\``;
+    }
+
+    renderMessage('user', finalPrompt); currentChat.messages.push({ role: 'user', content: finalPrompt });
+    if (currentChat.messages.length === 2) currentChat.title = (prompt || "Файл").substring(0, 25) + '...';
+    saveChats(); userInput.value = ''; fileInput.value = ''; playMeow();
+
+    if (currentChat.type === 'image') {
+        try {
+            const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt + ", masterpiece, best quality")}?width=1024&height=1024&nologo=true&safe=true`;
+            const markdownImg = `![${prompt}](${imgUrl})`;
+            await new Promise(r => setTimeout(r, 1500));
+            renderMessage('bot', `Мяу! Вот твоя картинка:\n${markdownImg}`);
+            currentChat.messages.push({ role: 'assistant', content: markdownImg }); saveChats(); playMeow();
+        } catch (e) { renderMessage('bot', "Мяу... Не удалось нарисовать."); }
         finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
+        return;
     }
 
-    userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
-    </script>
+    try {
+        const apiMessages = [{ role: 'system', content: 'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу".' }, ...currentChat.messages.slice(-8)];
+        const aiText = await fetchAI(apiMessages);
+        renderMessage('bot', aiText); currentChat.messages.push({ role: 'assistant', content: aiText }); saveChats(); playMeow();
+    } catch (error) { renderMessage('bot', "Мяу... " + error.message); }
+    finally { userInput.disabled = false; sendBtn.disabled = false; sendBtn.textContent = "▶"; userInput.focus(); }
+}
+
+userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+
+/* ==================== ВОССТАНОВЛЕНИЕ СЕССИИ ПРИ СТАРТЕ ==================== */
+window.addEventListener('DOMContentLoaded', () => {
+    // Пытаемся восстановить сессию из localStorage
+    if (!restoreSession()) {
+        // Иначе показываем экран входа (он уже виден по умолчанию)
+    }
+});
+</script>
 </body>
 </html>
