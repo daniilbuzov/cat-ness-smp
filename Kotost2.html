@@ -22,6 +22,7 @@
         ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
         #app { width: 100%; height: 100vh; height: 100dvh; display: flex; }
 
+        /* ===== AUTH ===== */
         #auth-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 24px 16px; overflow-y: auto; background: radial-gradient(circle at 20% 20%, rgba(255,127,0,0.08), transparent 45%), radial-gradient(circle at 80% 80%, rgba(255,179,0,0.05), transparent 50%), var(--bg); }
         #auth-screen.hidden { display: none; }
         .auth-box { background: var(--panel); padding: 24px 22px; border-radius: 18px; border: 2px solid var(--accent); box-shadow: 0 0 25px var(--accent-glow); width: 100%; max-width: 440px; margin: auto 0; }
@@ -47,13 +48,14 @@
         #code-group input { text-align: center; letter-spacing: 6px; font-size: 20px; font-weight: bold; font-family: 'Consolas', monospace; }
         .code-status { font-size: 12px; text-align: center; min-height: 16px; margin-bottom: 6px; }
         .code-status.ok { color: var(--ok); } .code-status.err { color: var(--red); } .code-status.info { color: var(--text-dim); }
-        .recaptcha-wrap { display: flex; justify-content: center; margin: 8px 0 10px; min-height: 78px; }
+        .captcha-wrap { display: flex; justify-content: center; margin: 8px 0 10px; min-height: 78px; }
         .divider { display: flex; align-items: center; margin: 12px 0; color: var(--text-dim); font-size: 12px; }
         .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
         .divider span { padding: 0 10px; }
         #auth-status { font-size: 13px; min-height: 18px; margin-top: 6px; line-height: 1.4; font-weight: 500; text-align: center; }
         #auth-status.err { color: var(--red); } #auth-status.ok { color: var(--ok); } #auth-status.info { color: var(--text-dim); }
 
+        /* ===== MAIN ===== */
         #main-screen { flex: 1; display: none; flex-direction: row; }
         #main-screen.active { display: flex; }
         #sidebar { width: 280px; background: var(--panel-glass); backdrop-filter: blur(20px); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; transition: transform 0.3s, width 0.3s; overflow: hidden; }
@@ -64,7 +66,8 @@
         .brand-mini-text { font-size: 16px; font-weight: 800; color: var(--gold); line-height: 1.2; }
         .brand-mini-sub { font-size: 10px; color: var(--text-dim); font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
         .user-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-        .user-panel { background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; color: var(--gold); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .user-panel { background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; color: var(--gold); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+        .user-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--accent); flex-shrink: 0; }
         .btn-icon { background: transparent; border: 1px solid var(--border); color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: inherit; }
         .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
         #admin-btn { display: none; background: linear-gradient(135deg, #ffd700, #ff8c00); border: none; color: #000; padding: 8px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; font-family: inherit; }
@@ -149,6 +152,7 @@
         #toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: rgba(0,0,0,0.9); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 13px; z-index: 9999; transition: 0.3s; opacity: 0; pointer-events: none; border: 1px solid var(--accent); max-width: 90vw; text-align: center; }
         #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
+        /* ===== MODALS ===== */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .modal-box { background: var(--panel); border: 2px solid var(--gold); border-radius: 16px; width: 100%; max-width: 620px; max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; }
         .modal-box h3 { padding: 16px 20px; margin: 0; color: var(--gold); font-size: 18px; border-bottom: 1px solid var(--border); }
@@ -189,6 +193,14 @@
         .date-input { color-scheme: dark; }
         .server-time-info { font-size: 10px; color: var(--text-dim); text-align: center; margin-top: 8px; }
 
+        /* ===== SANDBOX ===== */
+        #sandbox-modal { z-index: 7000; }
+        .sandbox-editor { width: 100%; min-height: 180px; font-family: 'Consolas', monospace; font-size: 13px; background: #1a1005; color: #b3e5b3; border: 1px solid var(--border); border-radius: 8px; padding: 12px; resize: vertical; }
+        .sandbox-output { margin-top: 12px; padding: 12px; background: #0d0802; border: 1px solid var(--border); border-radius: 8px; min-height: 80px; font-family: 'Consolas', monospace; font-size: 13px; color: #b3e5b3; white-space: pre-wrap; }
+        .sandbox-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+        .sandbox-tab { flex: 1; padding: 8px; border: 1px solid var(--border); background: rgba(0,0,0,0.3); color: var(--text-muted); border-radius: 8px; cursor: pointer; font-weight: bold; font-family: inherit; }
+        .sandbox-tab.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
         @media (max-width: 768px) {
             #sidebar { position: fixed; top: 0; left: 0; height: 100dvh; width: 260px; transform: translateX(-100%); }
             #sidebar.open { transform: translateX(0); }
@@ -217,6 +229,7 @@
 
 <div id="app">
 
+    <!-- ===== AUTH ===== -->
     <div id="auth-screen">
         <div class="auth-box">
             <div class="auth-header">
@@ -246,7 +259,10 @@
                 </div>
                 <button onclick="handleRegister()" id="register-btn">Создать аккаунт</button>
             </div>
-            <div class="recaptcha-wrap"><div id="recaptcha-container"></div></div>
+            <!-- NCaptcha (hCaptcha) -->
+            <div class="captcha-wrap">
+                <div class="h-captcha" data-sitekey="ef5e7fe2-097e-4de4-9fc6-faa28caa73b0" data-theme="dark"></div>
+            </div>
             <div class="divider"><span>или</span></div>
             <button class="btn-google" onclick="handleGoogleLogin()" id="google-btn">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G">
@@ -258,6 +274,7 @@
         </div>
     </div>
 
+    <!-- ===== MAIN ===== -->
     <div id="main-screen">
         <div id="overlay" onclick="toggleSidebar()"></div>
 
@@ -296,6 +313,8 @@
                     <button id="menu-btn" onclick="toggleSidebar()">☰</button>
                     <div class="header-title" id="header-title">Котость ИИ</div>
                     <div class="header-buttons">
+                        <button class="header-btn" onclick="openSandbox()" title="Песочница">🧪</button>
+                        <button class="header-btn" onclick="shareChat()" title="Поделиться">🔗</button>
                         <button class="header-btn" onclick="exportChatTxt()" title=".txt">📥</button>
                         <button class="header-btn" onclick="exportChatJson()" title=".json">💾</button>
                         <button class="header-btn" onclick="clearCurrentChat()" title="Очистить">🗑️</button>
@@ -328,7 +347,7 @@
         </section>
     </div>
 
-    <!-- АДМИН -->
+    <!-- ===== ADMIN MODAL ===== -->
     <div id="admin-modal" class="modal-overlay" style="display:none;">
         <div class="modal-box">
             <h3>👑 Админ-панель</h3>
@@ -394,6 +413,7 @@
         </div>
     </div>
 
+    <!-- ===== PROMO MODAL ===== -->
     <div id="promo-user-modal" class="modal-overlay" style="display:none;">
         <div class="modal-box" style="max-width: 440px;">
             <h3>🎁 Активировать промокод</h3>
@@ -407,11 +427,33 @@
         </div>
     </div>
 
+    <!-- ===== SANDBOX MODAL ===== -->
+    <div id="sandbox-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-box" style="max-width: 700px;">
+            <h3>🧪 Песочница кода</h3>
+            <div class="modal-body">
+                <div class="sandbox-tabs">
+                    <button class="sandbox-tab active" id="sandbox-tab-html" onclick="switchSandboxTab('html')">HTML</button>
+                    <button class="sandbox-tab" id="sandbox-tab-python" onclick="switchSandboxTab('python')">Python</button>
+                </div>
+                <textarea id="sandbox-editor" class="sandbox-editor" placeholder="Введите код..."></textarea>
+                <div style="display:flex; gap:8px; margin-top:10px;">
+                    <button class="btn-accent" style="flex:1;" onclick="runSandbox()">▶ Запустить</button>
+                    <button class="btn-secondary" style="flex:1;" onclick="clearSandboxOutput()">🗑 Очистить вывод</button>
+                </div>
+                <div id="sandbox-output" class="sandbox-output">Вывод появится здесь...</div>
+            </div>
+            <button class="modal-close-btn" onclick="closeSandbox()">Закрыть</button>
+        </div>
+    </div>
+
 </div>
 
 <div id="toast"></div>
 
-<script src="https://www.google.com/recaptcha/api.js?render=explicit&onload=onRecaptchaApiLoad" async defer></script>
+<!-- ===== SCRIPTS ===== -->
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script type="module">
@@ -444,8 +486,9 @@ const FIREBASE_DB = FIREBASE_ROOT + "/users";
 const FIREBASE_KEYS = FIREBASE_ROOT + "/kotost_keys";
 const FIREBASE_PROMOS = FIREBASE_ROOT + "/kotost_promos";
 const FIREBASE_USAGE = FIREBASE_ROOT + "/kotost_usage";
+const FIREBASE_PUBLIC = FIREBASE_ROOT + "/kotost_public_chats";
 const ADMIN_NICK = "daiilbv", ADMIN_PASS = "daniil2016";
-const RECAPTCHA_SITE_KEY = "6Le3bEIuAAAAANIBloLtCye4bJ72UwscE_l2XGI9";
+const HCAPTCHA_SITE_KEY = "ef5e7fe2-097e-4de4-9fc6-faa28caa73b0"; // NCaptcha (hCaptcha)
 const EMAILJS_PUBLIC_KEY = "rJg3ofNZeQkZ6EbKK";
 const EMAILJS_SERVICE_ID = "service_ahe53t7";
 const EMAILJS_TEMPLATE_ID = "template_klin6cc";
@@ -453,17 +496,14 @@ const CODE_TTL = 5 * 60 * 1000, RESEND_COOLDOWN = 60 * 1000;
 const UNLIMITED_TIMESTAMP = 9999999999999;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
-
-/* ★ НОВЫЕ ЛИМИТЫ */
-const LIMIT_GUEST = 3;      // гость
-const LIMIT_USER = 10;      // зареганный
-
+const LIMIT_GUEST = 3;
+const LIMIT_USER = 10;
 const STORAGE_USER = 'kotost_user', STORAGE_ADMIN = 'kotost_admin';
 const STORAGE_CHATS = 'kotost_chats_v20';
+const STORAGE_AVATAR = 'kotost_avatar';
 
 /* ==================== СЕРВЕРНОЕ ВРЕМЯ ==================== */
-/* Берём из HTTP-заголовка Date от Firebase — не зависит от часов ПК */
-let serverTimeOffset = 0;        // serverTime - Date.now() (UTC ms)
+let serverTimeOffset = 0;
 let serverTimeSynced = false;
 let serverTimeLastSync = 0;
 
@@ -476,32 +516,25 @@ async function syncServerTime(force = false) {
         const t1 = Date.now();
         const dateHeader = res.headers.get('date');
         if (!dateHeader) return;
-        // Дата в формате GMT, парсим в ms
         const serverUTC = new Date(dateHeader).getTime();
-        // Компенсируем задержку: берём среднюю точку между запросом и ответом
         const midpoint = Math.round((t0 + t1) / 2);
         serverTimeOffset = serverUTC - midpoint;
         serverTimeSynced = true;
         serverTimeLastSync = Date.now();
-        console.log(`[Время] Синхронизировано с Firebase. Оффсет: ${serverTimeOffset} ms`);
+        console.log(`[Время] Оффсет: ${serverTimeOffset} ms`);
     } catch (e) {
-        console.warn('[Время] Не удалось синхронизировать с сервером:', e.message);
+        console.warn('[Время] Ошибка синхронизации:', e.message);
     }
 }
 
-/* Синхронная функция — серверное время в UTC ms */
-function serverNow() {
-    return Date.now() + serverTimeOffset;
-}
+function serverNow() { return Date.now() + serverTimeOffset; }
 
-/* Часовой пояс ПК (только для отображения) */
 function getTZ() {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone; }
     catch { return 'UTC'; }
 }
 
-/* ==================== ФОРМАТИРОВАНИЕ ВРЕМЕНИ ==================== */
-/* Оставшееся время подписки */
+/* ==================== ФОРМАТИРОВАНИЕ ==================== */
 function formatSubTime(subMs) {
     const diff = subMs - serverNow();
     if (diff <= 0) return '';
@@ -514,26 +547,19 @@ function formatSubTime(subMs) {
     return `${mins}м`;
 }
 
-/* Время сброса лимита — в часовом поясе ПК */
 function formatResetTime(resetMs) {
     try {
-        const tz = getTZ();
         return new Date(resetMs).toLocaleTimeString('ru-RU', {
-            hour: '2-digit', minute: '2-digit',
-            timeZone: tz
+            hour: '2-digit', minute: '2-digit', timeZone: getTZ()
         });
     } catch {
         return new Date(resetMs).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
     }
 }
 
-/* Полная дата в TZ ПК */
 function formatFullDate(ms) {
-    try {
-        return new Date(ms).toLocaleString('ru-RU', { timeZone: getTZ() });
-    } catch {
-        return new Date(ms).toLocaleString('ru-RU');
-    }
+    try { return new Date(ms).toLocaleString('ru-RU', { timeZone: getTZ() }); }
+    catch { return new Date(ms).toLocaleString('ru-RU'); }
 }
 
 /* ==================== УТИЛИТЫ ==================== */
@@ -546,7 +572,6 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;'
 function plural(n, one, two, five) { const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return one; if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return two; return five; }
 
 /* ==================== СОСТОЯНИЕ ==================== */
-let recaptchaWidgetId = null, captchaToken = null;
 let pendingCode = null, pendingEmail = null, pendingNick = null, pendingTime = 0, lastSendTime = 0;
 let currentUser = null, isAdmin = false;
 let chats = [], currentChatId = null, currentMode = 'text';
@@ -554,6 +579,7 @@ let currentModel = 'openai';
 let currentPixelSize = 16;
 let codeStore = {}, codeCounter = 0;
 let isTyping = false;
+let currentAvatar = null;
 
 const PIXEL_SIZES = [8, 16, 24, 32, 48, 64, 96, 128];
 const QUICK_PROMPTS = {
@@ -563,6 +589,7 @@ const QUICK_PROMPTS = {
     pixel: ['🧱 Кирпичная стена', '🌿 Трава', '🪨 Камень', '💧 Вода', '🔥 Лава', '❄️ Снег', '🪵 Дерево', '🏖️ Песок']
 };
 
+/* ==================== АВТОРИЗАЦИЯ ==================== */
 function switchAuthTab(tab) {
     document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
@@ -571,18 +598,18 @@ function switchAuthTab(tab) {
     setAuthStatus('', '');
 }
 
-function onRecaptchaApiLoad() {
-    if (typeof grecaptcha === 'undefined') return;
-    try {
-        recaptchaWidgetId = grecaptcha.render('recaptcha-container', {
-            sitekey: RECAPTCHA_SITE_KEY, theme: 'dark',
-            callback: (t) => { captchaToken = t; setAuthStatus('✅ Капча пройдена', 'ok'); },
-            'expired-callback': () => { captchaToken = null; setAuthStatus('⏰ Капча истекла', 'err'); },
-            'error-callback': () => { captchaToken = null; setAuthStatus('❌ Ошибка капчи', 'err'); }
-        });
-    } catch (e) { console.error(e); }
+function getCaptchaToken() {
+    if (typeof hcaptcha !== 'undefined') {
+        return hcaptcha.getResponse();
+    }
+    return null;
 }
-function resetCaptcha() { if (recaptchaWidgetId !== null && typeof grecaptcha !== 'undefined') { try { grecaptcha.reset(recaptchaWidgetId); } catch {} } captchaToken = null; }
+
+function resetCaptcha() {
+    if (typeof hcaptcha !== 'undefined') {
+        try { hcaptcha.reset(); } catch {}
+    }
+}
 
 function initEmailJS() { if (typeof emailjs === 'undefined') return false; try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); return true; } catch (e) { return false; } }
 window.addEventListener('load', () => setTimeout(initEmailJS, 300));
@@ -642,7 +669,8 @@ async function handleLogin() {
     const pass = document.getElementById('login-pass').value.trim();
     const btn = document.getElementById('login-btn');
     if (!nick || !pass) return setAuthStatus('Заполни ник и пароль', 'err');
-    if (!captchaToken) return setAuthStatus('Пройди капчу', 'err');
+    const captchaToken = getCaptchaToken();
+    if (!captchaToken) return setAuthStatus('Пройди NCaptcha', 'err');
     btn.disabled = true; setAuthStatus('Проверяем...', 'info');
     try {
         if (nick === ADMIN_NICK && pass === ADMIN_PASS) { isAdmin = true; currentUser = nick; startApp(); return; }
@@ -664,7 +692,8 @@ async function handleRegister() {
     const btn = document.getElementById('register-btn');
     if (!nick || !pass) return setAuthStatus('Заполни ник и пароль', 'err');
     if (!validateEmail(email)) return setAuthStatus('Укажи корректный email', 'err');
-    if (!captchaToken) return setAuthStatus('Пройди капчу', 'err');
+    const captchaToken = getCaptchaToken();
+    if (!captchaToken) return setAuthStatus('Пройди NCaptcha', 'err');
     btn.disabled = true; setAuthStatus('Создаём...', 'info');
     try {
         if (pendingEmail !== email) { resetCaptcha(); return setAuthStatus('Сначала нажми «Код»', 'err'); }
@@ -703,12 +732,15 @@ window.handleGoogleUser = async (user) => {
             data = { password: 'google_oauth_' + user.uid, email, email_verified: true, limit: LIMIT_USER, limit_time: serverNow(), sub: 0, role: 'user', created: new Date().toISOString() };
             await fetch(`${FIREBASE_DB}/${nick}.json`, { method: 'PUT', body: JSON.stringify(data) });
         }
-        currentUser = nick; isAdmin = false; startApp();
+        currentUser = nick; isAdmin = false;
+        if (user.photoURL) { currentAvatar = user.photoURL; localStorage.setItem(STORAGE_AVATAR, currentAvatar); }
+        startApp();
     } catch (e) { setAuthStatus('Ошибка: ' + e.message, 'err'); }
 };
 
 function loginGuest() {
-    if (!captchaToken) return setAuthStatus('Пройди капчу для гостя', 'err');
+    const captchaToken = getCaptchaToken();
+    if (!captchaToken) return setAuthStatus('Пройди NCaptcha для гостя', 'err');
     currentUser = "guest_" + Math.floor(Math.random() * 99999); isAdmin = false; startApp();
 }
 
@@ -717,8 +749,7 @@ function startApp() {
     localStorage.setItem(STORAGE_ADMIN, isAdmin ? '1' : '0');
     document.getElementById('auth-screen').classList.add('hidden');
     document.getElementById('main-screen').classList.add('active');
-    document.getElementById('user-panel').innerText = currentUser;
-    document.getElementById('user-panel').title = currentUser;
+    renderUserPanel();
     document.getElementById('admin-btn').style.display = isAdmin ? 'block' : 'none';
     document.getElementById('promo-btn').style.display = currentUser.startsWith('guest_') ? 'none' : 'block';
     chats = JSON.parse(localStorage.getItem(STORAGE_CHATS)) || [];
@@ -726,9 +757,20 @@ function startApp() {
     setMode('text'); updateLimitUI(); renderChatList();
 }
 
+function renderUserPanel() {
+    const panel = document.getElementById('user-panel');
+    const avatar = currentAvatar || localStorage.getItem(STORAGE_AVATAR);
+    if (avatar) {
+        panel.innerHTML = `<img src="${avatar}" class="user-avatar" alt="Аватар"> <span>${escapeHtml(currentUser)}</span>`;
+    } else {
+        panel.textContent = currentUser;
+    }
+    panel.title = currentUser;
+}
+
 async function handleLogout() {
     try { if (window.firebaseReady && window.firebaseSignOut) await window.firebaseSignOut(window.firebaseAuth); } catch (e) {}
-    localStorage.removeItem(STORAGE_USER); localStorage.removeItem(STORAGE_ADMIN); localStorage.removeItem(STORAGE_CHATS);
+    localStorage.removeItem(STORAGE_USER); localStorage.removeItem(STORAGE_ADMIN); localStorage.removeItem(STORAGE_CHATS); localStorage.removeItem(STORAGE_AVATAR);
     location.reload();
 }
 
@@ -736,10 +778,11 @@ function restoreSession() {
     const saved = localStorage.getItem(STORAGE_USER);
     if (!saved) return false;
     currentUser = saved; isAdmin = localStorage.getItem(STORAGE_ADMIN) === '1';
+    currentAvatar = localStorage.getItem(STORAGE_AVATAR);
     startApp(); return true;
 }
 
-/* ==================== ЛИМИТЫ (SERVER TIME) ==================== */
+/* ==================== ЛИМИТЫ ==================== */
 async function checkLimit() {
     if (isAdmin) return true;
     await syncServerTime();
@@ -760,7 +803,6 @@ async function checkLimit() {
         limitData = g;
     }
 
-    // Сброс раз в час
     if (now - limitData.limit_time > HOUR_MS) {
         limitData.limit = maxLimit;
         limitData.limit_time = now;
@@ -791,7 +833,6 @@ async function updateLimitData(data) {
     updateLimitUI(data);
 }
 
-/* ★ НОВЫЙ БЕЙДЖ: показывает время сброса или оставшееся время подписки */
 async function updateLimitUI(data = null) {
     const badge = document.getElementById('limit-badge');
     if (isAdmin) {
@@ -810,7 +851,6 @@ async function updateLimitUI(data = null) {
         }
     }
 
-    // Подписка
     if (data && data.sub > now) {
         const timeLeft = formatSubTime(data.sub);
         badge.innerText = `∞ ${timeLeft}`;
@@ -827,7 +867,6 @@ async function updateLimitUI(data = null) {
     badge.title = `Лимит ${cur}/${maxLimit}. Сброс в ${resetTime} (${getTZ()})`;
 }
 
-/* Обновление бейджа раз в 30 сек — время сброса идёт от серверного времени */
 setInterval(() => { if (currentUser) updateLimitUI(); }, 30000);
 
 /* ==================== ПРОМОКОДЫ ==================== */
@@ -1039,10 +1078,7 @@ async function createPromo() {
 
     let expiresAt = 0;
     if (expiresRaw) {
-        // Конец дня в TZ пользователя → в UTC ms
-        const tz = getTZ();
         const midnight = new Date(expiresRaw + 'T23:59:59');
-        // Просто берём это время как локальное
         expiresAt = midnight.getTime();
         if (expiresAt < serverNow()) return toast('Дата окончания уже прошла');
     }
@@ -1103,6 +1139,40 @@ function downloadGeneratedCode() {
     const ext = lang === 'html' ? 'html' : 'py';
     downloadBlob(new Blob([code], { type: 'text/plain;charset=utf-8' }), `kotost_client_${Date.now()}.${ext}`);
     toast(`⬇️ .${ext} скачан`);
+}
+
+/* ==================== ПУБЛИЧНЫЕ ССЫЛКИ ==================== */
+async function shareChat() {
+    const chat = chats.find(c => c.id === currentChatId);
+    if (!chat || chat.messages.length === 0) return toast('Чат пуст');
+    try {
+        const publicId = 'pub_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
+        const payload = { title: chat.title, type: chat.type, messages: chat.messages, created: serverNow() };
+        await fetch(`${FIREBASE_PUBLIC}/${publicId}.json`, { method: 'PUT', body: JSON.stringify(payload) });
+        const url = `${location.origin}${location.pathname}?public=${publicId}`;
+        await navigator.clipboard.writeText(url).catch(() => {});
+        toast(`🔗 Ссылка скопирована: ${url}`);
+    } catch (e) { toast('Ошибка: ' + e.message); }
+}
+
+async function loadPublicChat(publicId) {
+    try {
+        const res = await fetch(`${FIREBASE_PUBLIC}/${publicId}.json`);
+        const data = await res.json();
+        if (!data || !data.messages) return toast('Чат не найден');
+        // Создаём локальную копию
+        const newChat = {
+            id: 'public_' + publicId,
+            type: data.type || 'text',
+            title: (data.title || 'Публичный чат') + ' (копия)',
+            messages: data.messages
+        };
+        chats.unshift(newChat);
+        currentChatId = newChat.id;
+        saveChats();
+        switchChat(newChat.id);
+        toast('📋 Публичный чат загружен');
+    } catch (e) { toast('Ошибка загрузки'); }
 }
 
 /* ==================== ЧАТ ==================== */
@@ -1251,12 +1321,14 @@ function renderMessage(sender, text, idx = -1) {
     codeBlocks.forEach(({ id, lang, code, ph }) => {
         const escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         const ext = lang === 'html' ? 'html' : lang === 'python' ? 'py' : (lang === 'js' || lang === 'javascript') ? 'js' : lang === 'css' ? 'css' : 'txt';
-        const html = `<pre class="msg-code-pre"><code>${escaped}</code></pre>` +
-            `<div class="msg-code-actions">` +
-                (lang === 'html' ? `<button class="inline-btn" onclick="runHtml('${id}')">▶ Запустить</button>` : '') +
-                `<button class="inline-btn" onclick="copyCode('${id}')">📋 Копировать</button>` +
+        const isPython = lang === 'python' || lang === 'py';
+        let html = `<pre class="msg-code-pre"><code>${escaped}</code></pre>` +
+            `<div class="msg-code-actions">`;
+        if (lang === 'html') html += `<button class="inline-btn" onclick="runHtml('${id}')">▶ Запустить HTML</button>`;
+        if (isPython) html += `<button class="inline-btn" onclick="runPython('${id}')">🐍 Запустить Python</button>`;
+        html += `<button class="inline-btn" onclick="copyCode('${id}')">📋 Копировать</button>` +
                 `<button class="inline-btn" onclick="downloadCode('${id}', '${ext}')">⬇ .${ext}</button>` +
-            `</div>`;
+                `</div>`;
         processed = processed.replace(ph, html);
     });
 
@@ -1293,6 +1365,20 @@ window.runHtml = (id) => {
     if (!w) { toast('Разреши всплывающие'); URL.revokeObjectURL(url); return; }
     setTimeout(() => URL.revokeObjectURL(url), 60000);
 };
+
+window.runPython = async (id) => {
+    const code = codeStore[id]; if (!code) return toast('Код не найден');
+    toast('⏳ Загружаю Python...');
+    try {
+        const pyodide = await loadPyodide();
+        const result = await pyodide.runPythonAsync(code);
+        toast('✅ Python выполнен. Результат: ' + (result !== undefined ? String(result).substring(0, 200) : 'OK'));
+        // Вывод можно показать в модальном окне, но для простоты ограничимся тостом
+    } catch (e) {
+        toast('❌ Ошибка Python: ' + e.message);
+    }
+};
+
 window.downloadCode = (id, ext) => {
     const code = codeStore[id]; if (!code) return toast('Код не найден');
     downloadBlob(new Blob([code], { type: 'text/plain;charset=utf-8' }), `kotost_code_${Date.now()}.${ext}`);
@@ -1538,30 +1624,68 @@ function scrollToTop() { chatBox.scrollTo({ top: 0, behavior: 'smooth' }); }
 
 userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
 
+/* ==================== ПЕСОЧНИЦА ==================== */
+let sandboxMode = 'html';
+
+function openSandbox() {
+    document.getElementById('sandbox-modal').style.display = 'flex';
+    switchSandboxTab('html');
+}
+function closeSandbox() { document.getElementById('sandbox-modal').style.display = 'none'; }
+function switchSandboxTab(tab) {
+    sandboxMode = tab;
+    document.getElementById('sandbox-tab-html').classList.toggle('active', tab === 'html');
+    document.getElementById('sandbox-tab-python').classList.toggle('active', tab === 'python');
+    const editor = document.getElementById('sandbox-editor');
+    if (tab === 'html') {
+        editor.placeholder = '<h1>Привет, Котость!</h1>\n<script>alert("Мяу!")<\/script>';
+        editor.value = '<h1 style="color:#ff7f00">Привет, Котость!</h1>\n<p>Это HTML-песочница.</p>\n<button onclick="alert(\'Мяу!\')">Нажми</button>';
+    } else {
+        editor.placeholder = 'print("Привет, Котость!")\nfor i in range(5):\n    print(i)';
+        editor.value = 'print("Привет, Котость!")\nfor i in range(5):\n    print(i)';
+    }
+}
+async function runSandbox() {
+    const code = document.getElementById('sandbox-editor').value;
+    const output = document.getElementById('sandbox-output');
+    output.textContent = 'Выполняется...';
+    if (sandboxMode === 'html') {
+        const blob = new Blob([code], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const w = window.open(url, '_blank');
+        if (!w) { output.textContent = 'Разреши всплывающие окна'; URL.revokeObjectURL(url); return; }
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        output.textContent = 'HTML открыт в новом окне.';
+    } else {
+        try {
+            const pyodide = await loadPyodide();
+            // Перехватываем stdout
+            pyodide.setStdout({ batched: (msg) => { output.textContent += msg + '\n'; } });
+            output.textContent = '';
+            await pyodide.runPythonAsync(code);
+            output.textContent += '\n✅ Выполнено.';
+        } catch (e) {
+            output.textContent = '❌ Ошибка: ' + e.message;
+        }
+    }
+}
+function clearSandboxOutput() { document.getElementById('sandbox-output').textContent = 'Вывод появится здесь...'; }
+
 /* ==================== ИНИЦИАЛИЗАЦИЯ ==================== */
 async function init() {
-    // Показываем часовой пояс и синхронизацию на экране входа
     const tz = getTZ();
     const info = document.getElementById('server-time-info');
     if (info) info.textContent = `⏱ Часовой пояс: ${tz}`;
 
-    // Синхронизация с сервером Firebase
     await syncServerTime(true);
     const offsetSec = Math.round(serverTimeOffset / 1000);
     if (info) info.textContent = `⏱ Часовой пояс: ${tz} · Сервер: ${offsetSec >= 0 ? '+' : ''}${offsetSec}с`;
 
-    // Периодическая синхронизация раз в 5 минут
     setInterval(() => syncServerTime(), 5 * 60 * 1000);
 
-    // Восстанавливаем сессию
-    restoreSession();
-}
+    // Проверяем публичную ссылку
+    const urlParams = new URLSearchParams(location.search);
+    const publicId = urlParams.get('public');
 
-document.addEventListener('DOMContentLoaded', () => {
-    const pi = document.getElementById('promo-user-input');
-    if (pi) pi.addEventListener('keydown', (e) => { if (e.key === 'Enter') activatePromo(); });
-    init();
-});
-</script>
-</body>
-</html>
+    if (!restoreSession() && publicId) {
+        // Если не залоги
