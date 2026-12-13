@@ -37,13 +37,16 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Tahoma,Geneva
 .code-status{font-size:12px;text-align:center;min-height:16px;margin-bottom:6px}
 .code-status.ok{color:var(--ok)}.code-status.err{color:var(--red)}.code-status.info{color:var(--text-dim)}
 
-/* HCAPTCHA — OРАНЖЕВАЯ */
-.captcha-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0;padding:16px 12px 14px;background:linear-gradient(135deg,rgba(255,127,0,.15),rgba(255,179,0,.06));border:2px solid var(--accent);border-radius:16px;box-shadow:0 0 22px rgba(255,127,0,.28),inset 0 0 12px rgba(255,127,0,.06)}
-.captcha-label{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
-.captcha-label span{font-size:16px;animation:catPulse 1.8s ease-in-out infinite}
-@keyframes catPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-#h-captcha-container{min-height:78px;display:flex;justify-content:center;align-items:center}
-.captcha-status{font-size:11px;color:var(--text-dim);text-align:center;min-height:14px}
+/* КАПЧА — СВОЯ, ОРАНЖЕВАЯ */
+.captcha-wrap{margin:14px 0}
+.robot-check{display:flex;align-items:center;gap:14px;padding:16px 18px;background:linear-gradient(135deg,rgba(255,127,0,.15),rgba(255,179,0,.06));border:2px solid var(--accent);border-radius:14px;cursor:pointer;user-select:none;transition:all .2s}
+.robot-check:hover{background:linear-gradient(135deg,rgba(255,127,0,.25),rgba(255,179,0,.12));box-shadow:0 0 22px rgba(255,127,0,.3)}
+.robot-check input{display:none}
+.robot-check .check-box{width:30px;height:30px;border:2px solid var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:transparent;transition:all .2s;font-size:18px;flex-shrink:0;background:rgba(0,0,0,.3)}
+.robot-check input:checked+.check-box{background:var(--accent);color:#000}
+.robot-check .check-text{flex:1;color:var(--gold);font-weight:bold;font-size:14px}
+.robot-check .check-icon{font-size:22px}
+.captcha-status{font-size:11px;text-align:center;margin-top:6px;min-height:14px;color:var(--text-dim)}
 .captcha-status.ok{color:var(--ok)}.captcha-status.err{color:var(--red)}
 
 .divider{display:flex;align-items:center;margin:12px 0;color:var(--text-dim);font-size:12px}
@@ -105,7 +108,6 @@ header{position:relative;flex-shrink:0;overflow:hidden;border-bottom:2px solid v
 .limit-badge{background:rgba(211,47,47,.9);color:#fff;padding:6px 12px;border-radius:12px;font-size:12px;font-weight:bold;backdrop-filter:blur(10px);white-space:nowrap}
 .limit-badge.unlimited{background:rgba(74,222,128,.9);color:#000}
 
-/* Поиск по чату */
 #chat-search{position:absolute;top:60px;right:16px;background:var(--panel);border:2px solid var(--accent);border-radius:10px;padding:8px;display:none;z-index:50;box-shadow:var(--shadow);gap:6px}
 #chat-search.show{display:flex}
 #chat-search input{background:rgba(0,0,0,.3);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;outline:none;width:180px}
@@ -121,10 +123,20 @@ header{position:relative;flex-shrink:0;overflow:hidden;border-bottom:2px solid v
 .msg-actions{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0;transition:opacity .2s;background:rgba(0,0,0,.5);padding:2px;border-radius:6px}
 .message:hover .msg-actions{opacity:1}
 .msg-actions button{background:transparent;border:none;color:#fff;font-size:12px;padding:4px 6px;border-radius:4px;cursor:pointer;font-family:inherit}
+
 .msg-code-pre{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:8px 0 0;overflow-x:auto;font-family:'Consolas',monospace;font-size:13px;line-height:1.5;color:#b3e5b3;white-space:pre;word-break:normal}
-.msg-code-actions{display:flex;gap:6px;margin:4px 0;flex-wrap:wrap}
-.inline-btn{background:rgba(255,127,0,.12);color:var(--gold);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;font-family:inherit}
+.code-editable{width:100%;min-height:80px;max-height:400px;resize:vertical;display:block;outline:none}
+.code-editable:focus{border-color:var(--accent);box-shadow:0 0 10px rgba(255,127,0,.2)}
+.msg-code-actions{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
+.inline-btn{background:rgba(255,127,0,.12);color:var(--gold);border:1px solid var(--border);padding:6px 12px;border-radius:6px;font-size:12px;font-weight:bold;cursor:pointer;font-family:inherit}
 .inline-btn:hover{background:var(--accent);color:#000}
+.inline-btn.run{background:linear-gradient(135deg,#4ade80,#22c55e);color:#000;border-color:#22c55e}
+.inline-btn.run:hover{background:#22c55e;color:#fff}
+.code-output{margin-top:8px}
+.code-output iframe{width:100%;height:400px;border:1px solid var(--border);border-radius:8px;background:#fff;display:block}
+.code-output pre{padding:12px;background:#0d0802;border:1px solid var(--border);border-radius:8px;font-family:'Consolas',monospace;font-size:13px;color:#b3e5b3;white-space:pre-wrap;margin:0;max-height:300px;overflow-y:auto}
+.code-output .out-header{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+
 .typing-indicator{display:inline-flex;gap:4px;align-items:center;padding:6px 0}
 .typing-indicator span{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:typing 1.2s infinite}
 .typing-indicator span:nth-child(2){animation-delay:.2s}
@@ -142,7 +154,12 @@ mark.search-hit{background:var(--gold);color:#000;padding:0 2px;border-radius:2p
 .empty-chat h2{color:var(--gold);font-size:32px;font-weight:800;margin-bottom:10px;letter-spacing:1px}
 .empty-chat p{color:var(--text-muted);font-size:14px;max-width:400px;line-height:1.6}
 
-.input-area{background:var(--panel-glass);backdrop-filter:blur(20px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);flex-shrink:0}
+.input-area{background:var(--panel-glass);backdrop-filter:blur(20px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);flex-shrink:0;max-height:70vh;overflow-y:auto}
+.input-tabs{display:flex;gap:4px;background:rgba(0,0,0,.3);padding:4px;border-radius:8px}
+.input-tab{flex:1;background:none;border:none;color:var(--text-dim);padding:6px 8px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:12px;font-family:inherit}
+.input-tab.active{background:var(--accent);color:#000}
+.input-panel{display:none;flex-direction:column;gap:8px}
+.input-panel.active{display:flex}
 .chips-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 .chips-row::-webkit-scrollbar{height:3px}
 .chip{background:rgba(0,0,0,.35);border:1px solid var(--border);color:var(--text-muted);padding:6px 14px;border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:inherit}
@@ -153,14 +170,21 @@ mark.search-hit{background:var(--gold);color:#000;padding:0 2px;border-radius:2p
 .input-row{display:flex;gap:8px;align-items:flex-end;width:100%}
 textarea{flex:1;background:rgba(0,0,0,.3);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:12px 18px;font-family:inherit;font-size:15px;resize:none;height:46px;max-height:140px;outline:none;min-width:0}
 textarea:focus{border-color:var(--accent)}
-.icon-round{background:rgba(0,0,0,.3);color:var(--gold);border:1px solid var(--gold);border-radius:50%;cursor:pointer;font-size:18px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit}
+.icon-round{background:rgba(0,0,0,.3);color:var(--gold);border:1px solid var(--gold);border-radius:50%;cursor:pointer;font-size:18px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit;transition:all .15s}
+.icon-round:hover{background:var(--accent);color:#000}
 .icon-round.recording{background:var(--red);color:#fff;border-color:var(--red);animation:recPulse 1s infinite}
 @keyframes recPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 #send-btn{background:linear-gradient(135deg,var(--accent),var(--gold));color:#000;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit}
 #send-btn:disabled{background:#555;color:#888;cursor:not-allowed}
 #send-btn.stop-btn{background:linear-gradient(135deg,#f87171,#dc2626);color:#fff;font-size:16px}
 #file-input{display:none}
-.char-counter{font-size:10px;color:var(--text-dim);text-align:right;padding-right:52px;margin-top:-4px}
+
+.code-lang-row{display:flex;gap:4px}
+.code-lang{flex:1;background:rgba(0,0,0,.3);border:1px solid var(--border);color:var(--text-muted);padding:8px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:12px;font-family:inherit}
+.code-lang.active{background:var(--accent);color:#000;border-color:var(--accent)}
+.code-textarea{width:100%;min-height:120px;max-height:280px;background:rgba(0,0,0,.4);color:#b3e5b3;border:1px solid var(--border);border-radius:8px;padding:12px;font-family:'Consolas',monospace;font-size:13px;resize:vertical;outline:none;line-height:1.5;white-space:pre;overflow-x:auto}
+.code-textarea:focus{border-color:var(--accent)}
+
 #scroll-top{position:absolute;bottom:90px;right:20px;background:var(--accent);color:#000;border:none;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:20px;font-weight:bold;display:none;z-index:10;font-family:inherit}
 #scroll-top.show{display:flex;align-items:center;justify-content:center}
 #toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(0,0,0,.9);color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;z-index:9999;transition:.3s;opacity:0;pointer-events:none;border:1px solid var(--accent);max-width:90vw;text-align:center}
@@ -178,7 +202,6 @@ textarea:focus{border-color:var(--accent)}
 .modal-body label{display:block;font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;font-weight:600}
 .modal-body .field-group{margin-bottom:12px}
 .modal-body .field-hint{font-size:10px;color:var(--text-dim);margin-top:-6px;margin-bottom:8px}
-.modal-body textarea{min-height:220px;font-family:'Consolas',monospace;font-size:12px;resize:vertical}
 .modal-buttons{display:flex;gap:8px;margin-bottom:16px}
 .modal-buttons button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px;font-family:inherit}
 .btn-grant{background:linear-gradient(135deg,#4ade80,#22c55e);color:#000}
@@ -204,13 +227,6 @@ textarea:focus{border-color:var(--accent)}
 .promo-input-big{text-align:center;letter-spacing:3px;font-size:22px;font-weight:bold;font-family:'Consolas',monospace;text-transform:uppercase}
 .date-input{color-scheme:dark}
 
-#sandbox-modal{z-index:7000}
-.sandbox-editor{width:100%;min-height:180px;font-family:'Consolas',monospace;font-size:13px;background:#1a1005;color:#b3e5b3;border:1px solid var(--border);border-radius:8px;padding:12px;resize:vertical}
-.sandbox-output{margin-top:12px;padding:12px;background:#0d0802;border:1px solid var(--border);border-radius:8px;min-height:80px;max-height:220px;overflow-y:auto;font-family:'Consolas',monospace;font-size:13px;color:#b3e5b3;white-space:pre-wrap}
-.sandbox-tabs{display:flex;gap:4px;margin-bottom:12px}
-.sandbox-tab{flex:1;padding:8px;border:1px solid var(--border);background:rgba(0,0,0,.3);color:var(--text-muted);border-radius:8px;cursor:pointer;font-weight:bold;font-family:inherit}
-.sandbox-tab.active{background:var(--accent);color:#000;border-color:var(--accent)}
-
 @media(max-width:768px){
 #sidebar{position:fixed;top:0;left:0;height:100dvh;width:260px;transform:translateX(-100%)}
 #sidebar.open{transform:translateX(0)}
@@ -234,6 +250,7 @@ textarea{height:44px;font-size:15px}
 .mode-btn{font-size:10px}
 #chat-search{top:52px;right:8px}
 #chat-search input{width:140px}
+.code-output iframe{height:280px}
 }
 </style>
 </head>
@@ -268,11 +285,15 @@ textarea{height:44px;font-size:15px}
 <button onclick="handleRegister()" id="register-btn">Создать аккаунт</button>
 </div>
 
-<!-- ОРАНЖЕВАЯ HCAPTCHA -->
+<!-- СВОЯ ОРАНЖЕВАЯ КАПЧА -->
 <div class="captcha-wrap">
-<div class="captcha-label"><span>🐱</span> Подтверди, что ты не робот</div>
-<div id="h-captcha-container"></div>
-<div class="captcha-status" id="captcha-status">Пройди проверку для продолжения</div>
+<label class="robot-check">
+<input type="checkbox" id="robot-check" onchange="onRobotCheck(this)">
+<span class="check-box">✓</span>
+<span class="check-text">Я не робот</span>
+<span class="check-icon">🐱</span>
+</label>
+<div class="captcha-status" id="captcha-status">Отметь галочку для продолжения</div>
 </div>
 
 <div class="divider"><span>или</span></div>
@@ -317,7 +338,7 @@ textarea{height:44px;font-size:15px}
 <div class="header-title" id="header-title">Котость ИИ</div>
 <div class="header-buttons">
 <button class="header-btn" onclick="toggleChatSearch()" title="Поиск">🔍</button>
-<button class="header-btn" onclick="openSandbox()" title="Песочница">🧪</button>
+<button class="header-btn" onclick="openCodePanel()" title="Песочница кода">💻</button>
 <button class="header-btn" onclick="shareChat()" title="Поделиться">🔗</button>
 <button class="header-btn" onclick="exportChatMd()" title=".md">📄</button>
 <button class="header-btn" onclick="clearCurrentChat()" title="Очистить">🗑️</button>
@@ -336,13 +357,19 @@ textarea{height:44px;font-size:15px}
 <div class="empty-chat">
 <img src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость">
 <h2>Котость</h2>
-<p>Задай вопрос, попроси код или нарисуй картинку — я помогу!</p>
+<p>Задай вопрос, попроси код или нарисуй картинку — я помогу! Код можно редактировать и запускать прямо в чате.</p>
 </div>
 </div>
 
 <button id="scroll-top" onclick="scrollToTop()">↑</button>
 
 <div class="input-area">
+<div class="input-tabs">
+<button class="input-tab active" id="input-tab-chat" onclick="setInputMode('chat')">💬 Чат</button>
+<button class="input-tab" id="input-tab-code" onclick="setInputMode('code')">💻 Код</button>
+</div>
+
+<div class="input-panel active" id="panel-chat">
 <div class="chips-row" id="chips-models"></div>
 <div class="chips-row" id="chips-size" style="display:none;"></div>
 <div class="chips-row" id="quick-prompts"></div>
@@ -352,7 +379,20 @@ textarea{height:44px;font-size:15px}
 <textarea id="user-input" placeholder="Задай вопрос..." rows="1" oninput="updateCharCount()"></textarea>
 <button id="send-btn" onclick="sendMessage()">▶</button>
 </div>
-<div class="char-counter" id="char-counter"></div>
+</div>
+
+<div class="input-panel" id="panel-code">
+<div class="code-lang-row">
+<button class="code-lang active" id="lang-html" onclick="setCodeLang('html')">🌐 HTML</button>
+<button class="code-lang" id="lang-python" onclick="setCodeLang('python')">🐍 Python</button>
+</div>
+<textarea id="code-input" class="code-textarea" spellcheck="false" placeholder="Напиши HTML или Python и нажми Запустить..."></textarea>
+<div style="display:flex;gap:8px;">
+<button class="btn-accent" style="flex:1;" onclick="runCodePanel()">▶ Запустить</button>
+<button class="btn-secondary" style="flex:1;" onclick="clearCodePanel()">🗑 Очистить</button>
+</div>
+<div id="code-panel-output" class="code-output" style="display:none;"></div>
+</div>
 </div>
 </section>
 </div>
@@ -365,7 +405,6 @@ textarea{height:44px;font-size:15px}
 <button class="admin-tab active" data-tab="limits" onclick="switchAdminTab('limits')">♾️</button>
 <button class="admin-tab" data-tab="keys" onclick="switchAdminTab('keys')">🔑</button>
 <button class="admin-tab" data-tab="promos" onclick="switchAdminTab('promos')">🎁</button>
-<button class="admin-tab" data-tab="code" onclick="switchAdminTab('code')">📝</button>
 </div>
 <div class="modal-body">
 <div id="admin-tab-limits" class="admin-tab-content active">
@@ -389,20 +428,6 @@ textarea{height:44px;font-size:15px}
 <button class="btn-accent" style="width:100%;margin-bottom:16px;" onclick="createPromo()">+ Создать промокод</button>
 <div id="promos-list">Загрузка...</div>
 </div>
-<div id="admin-tab-code" class="admin-tab-content">
-<input id="code-key" placeholder="API-ключ (KT-XXXX-XXXX-XXXX)">
-<input id="code-prompt" placeholder="Промпт по умолчанию">
-<select id="code-lang" onchange="generateCodeExample()">
-<option value="html">HTML / JavaScript</option>
-<option value="python">Python (stdlib)</option>
-</select>
-<button class="btn-accent" style="width:100%;margin-bottom:10px;" onclick="generateCodeExample()">⚡ Сгенерировать</button>
-<textarea id="code-output" readonly placeholder="Здесь появится код..."></textarea>
-<div class="modal-buttons">
-<button class="btn-secondary" onclick="copyGeneratedCode()">📋 Копировать</button>
-<button class="btn-accent" onclick="downloadGeneratedCode()">⬇ Скачать</button>
-</div>
-</div>
 </div>
 <button class="modal-close-btn" onclick="closeAdmin()">Закрыть</button>
 </div>
@@ -422,31 +447,9 @@ textarea{height:44px;font-size:15px}
 </div>
 </div>
 
-<!-- SANDBOX -->
-<div id="sandbox-modal" class="modal-overlay" style="display:none;">
-<div class="modal-box" style="max-width:700px;">
-<h3>🧪 Песочница кода</h3>
-<div class="modal-body">
-<div class="sandbox-tabs">
-<button class="sandbox-tab active" id="sandbox-tab-html" onclick="switchSandboxTab('html')">🌐 HTML</button>
-<button class="sandbox-tab" id="sandbox-tab-python" onclick="switchSandboxTab('python')">🐍 Python</button>
-</div>
-<textarea id="sandbox-editor" class="sandbox-editor"></textarea>
-<div style="display:flex;gap:8px;margin-top:10px;">
-<button class="btn-accent" style="flex:1;" onclick="runSandbox()">▶ Запустить</button>
-<button class="btn-secondary" style="flex:1;" onclick="clearSandboxOutput()">🗑 Очистить</button>
-</div>
-<div id="sandbox-output" class="sandbox-output">Вывод появится здесь...</div>
-</div>
-<button class="modal-close-btn" onclick="closeSandbox()">Закрыть</button>
-</div>
-</div>
-
 </div>
 <div id="toast"></div>
 
-<!-- HCAPTCHA с кастомной темой -->
-<script src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=onHCaptchaLoad&custom=true" async defer></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
@@ -463,10 +466,8 @@ const FIREBASE_ROOT="https://roblox-ab6e1-default-rtdb.firebaseio.com";
 const FIREBASE_DB=FIREBASE_ROOT+"/users";
 const FIREBASE_KEYS=FIREBASE_ROOT+"/kotost_keys";
 const FIREBASE_PROMOS=FIREBASE_ROOT+"/kotost_promos";
-const FIREBASE_USAGE=FIREBASE_ROOT+"/kotost_usage";
 const FIREBASE_PUBLIC=FIREBASE_ROOT+"/kotost_public_chats";
 const ADMIN_NICK="daiilbv",ADMIN_PASS="daniil2016";
-const HCAPTCHA_SITE_KEY="ef5e7fe2-097e-4de4-9fc6-faa28caa73b0";
 const EMAILJS_PUBLIC_KEY="rJg3ofNZeQkZ6EbKK";
 const EMAILJS_SERVICE_ID="service_ahe53t7";
 const EMAILJS_TEMPLATE_ID="template_klin6cc";
@@ -500,10 +501,12 @@ let currentUser=null,isAdmin=false;
 let chats=[],currentChatId=null,currentMode='text';
 let currentModel='openai',currentPixelSize=16;
 let codeStore={},codeCounter=0,isTyping=false,currentAvatar=null;
-let sandboxMode='html',pyodideInstance=null;
-let hcaptchaWidgetId=null;
+let pyodideInstance=null,pyodideLoading=false;
 let currentAbortController=null;
 let recognition=null,isRecording=false;
+let robotChecked=false;
+let inputMode='chat';
+let codeLang='html';
 
 const PIXEL_SIZES=[8,16,24,32,48,64,96,128];
 const QUICK_PROMPTS={
@@ -512,72 +515,35 @@ image:['🎨 Кот в космосе','🌅 Закат на море','🐉 Д�
 pixel:['🧱 Кирпичная стена','🌿 Трава','🪨 Камень','💧 Вода','🔥 Лава','❄️ Снег','🪵 Дерево','🏖️ Песок']
 };
 
-/* ===== HCAPTCHA — ОРАНЖЕВАЯ ПАЛИТРА ===== */
-function onHCaptchaLoad(){
-  try{
-    hcaptchaWidgetId = hcaptcha.render('h-captcha-container', {
-      sitekey: HCAPTCHA_SITE_KEY,
-      theme: {
-        palette: {
-          primary: {
-            main: '#ff7f00'
-          },
-          text: {
-            heading: '#ffeedd',
-            body: '#c9b8a8'
-          }
-        }
-      },
-      callback: function(token){
-        const el=document.getElementById('captcha-status');
-        if(el){el.textContent='✅ Проверка пройдена';el.className='captcha-status ok';}
-      },
-      'expired-callback': function(){
-        const el=document.getElementById('captcha-status');
-        if(el){el.textContent='⏰ Проверка истекла';el.className='captcha-status err';}
-      },
-      'error-callback': function(){
-        const el=document.getElementById('captcha-status');
-        if(el){el.textContent='❌ Ошибка капчи';el.className='captcha-status err';}
-      }
-    });
-  }catch(e){
-    console.error('hCaptcha render error:',e);
-    // Fallback: пробуем отрендерить автоматически
-    try{
-      document.getElementById('h-captcha-container').className = 'h-captcha';
-      document.getElementById('h-captcha-container').setAttribute('data-sitekey', HCAPTCHA_SITE_KEY);
-      document.getElementById('h-captcha-container').setAttribute('data-theme', 'dark');
-      if(typeof hcaptcha!=='undefined' && hcaptcha.render){
-        hcaptchaWidgetId = hcaptcha.render(document.getElementById('h-captcha-container'));
-      }
-    }catch(e2){console.error('Fallback failed:',e2);}
-  }
+/* ===== КАПЧА ===== */
+function onRobotCheck(el){
+  robotChecked=el.checked;
+  const status=document.getElementById('captcha-status');
+  if(robotChecked){status.textContent='✅ Проверка пройдена';status.className='captcha-status ok';}
+  else{status.textContent='Отметь галочку для продолжения';status.className='captcha-status';}
+}
+function getCaptchaToken(){return robotChecked?'ok':null;}
+function resetCaptcha(){
+  robotChecked=false;
+  const cb=document.getElementById('robot-check');
+  if(cb)cb.checked=false;
+  const status=document.getElementById('captcha-status');
+  if(status){status.textContent='Отметь галочку для продолжения';status.className='captcha-status';}
 }
 
-function getCaptchaToken(){
-  try{
-    if(typeof hcaptcha!=='undefined'&&hcaptcha.getResponse){
-      if(hcaptchaWidgetId!==null){
-        const r=hcaptcha.getResponse(hcaptchaWidgetId);
-        return r&&r.length>0?r:null;
-      }
-      const r=hcaptcha.getResponse();
-      return r&&r.length>0?r:null;
-    }
-  }catch(e){}
-  return null;
+/* ===== PYODIDE ===== */
+async function ensurePyodide(){
+  if(pyodideInstance)return pyodideInstance;
+  if(pyodideLoading){while(pyodideLoading){await new Promise(r=>setTimeout(r,100));}return pyodideInstance;}
+  pyodideLoading=true;
+  try{pyodideInstance=await loadPyodide();}
+  catch(e){throw new Error('Не удалось загрузить Python: '+e.message);}
+  finally{pyodideLoading=false;}
+  return pyodideInstance;
 }
-function resetCaptcha(){
-  try{
-    if(typeof hcaptcha!=='undefined'&&hcaptcha.reset){
-      if(hcaptchaWidgetId!==null) hcaptcha.reset(hcaptchaWidgetId);
-      else hcaptcha.reset();
-    }
-  }catch(e){}
-  const el=document.getElementById('captcha-status');
-  if(el){el.textContent='Пройди проверку для продолжения';el.className='captcha-status';}
-}
+window.addEventListener('load',()=>{
+  setTimeout(()=>{if(typeof loadPyodide==='function'){ensurePyodide().catch(()=>{});}},2000);
+});
 
 /* ===== EMAIL ===== */
 function initEmailJS(){if(typeof emailjs==='undefined')return false;try{emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});return true;}catch(e){return false;}}
@@ -618,7 +584,7 @@ const nick=document.getElementById('login-nick').value.trim();
 const pass=document.getElementById('login-pass').value.trim();
 const btn=document.getElementById('login-btn');
 if(!nick||!pass)return setAuthStatus('Заполни ник и пароль','err');
-if(!getCaptchaToken())return setAuthStatus('Пройди оранжевую капчу 🐱','err');
+if(!getCaptchaToken())return setAuthStatus('Отметь «Я не робот» 🐱','err');
 btn.disabled=true;setAuthStatus('Проверяем...','info');
 try{
 if(nick===ADMIN_NICK&&pass===ADMIN_PASS){isAdmin=true;currentUser=nick;startApp();return;}
@@ -637,7 +603,7 @@ const codeInput=document.getElementById('reg-code').value.trim();
 const btn=document.getElementById('register-btn');
 if(!nick||!pass)return setAuthStatus('Заполни ник и пароль','err');
 if(!validateEmail(email))return setAuthStatus('Укажи корректный email','err');
-if(!getCaptchaToken())return setAuthStatus('Пройди оранжевую капчу 🐱','err');
+if(!getCaptchaToken())return setAuthStatus('Отметь «Я не робот» 🐱','err');
 btn.disabled=true;setAuthStatus('Создаём...','info');
 try{
 if(pendingEmail!==email){resetCaptcha();return setAuthStatus('Сначала нажми «Код»','err');}
@@ -654,10 +620,10 @@ currentUser=nick;isAdmin=false;startApp();
 finally{btn.disabled=false;}
 }
 
-async function handleGoogleLogin(){if(!window.firebaseReady)return setAuthStatus('⚠️ Firebase не инициализирован','err');try{const provider=new window.firebaseGoogleProvider();await window.firebaseSignInWithPopup(window.firebaseAuth,provider);}catch(e){let msg=e.message||String(e);if(e.code==='auth/unauthorized-domain')msg='Домен не авторизован в Firebase';else if(e.code==='auth/popup-blocked')msg='Разреши popup';setAuthStatus('❌ '+msg,'err');}}
+async function handleGoogleLogin(){if(!window.firebaseReady)return setAuthStatus('⚠️ Firebase не инициализирован','err');try{const provider=new window.firebaseGoogleProvider();await window.firebaseSignInWithPopup(window.firebaseAuth,provider);}catch(e){let msg=e.message||String(e);if(e.code==='auth/unauthorized-domain')msg='Домен не авторизован';else if(e.code==='auth/popup-blocked')msg='Разреши popup';setAuthStatus('❌ '+msg,'err');}}
 window.handleGoogleUser=async(user)=>{try{const nick=user.displayName||user.email.split('@')[0];const email=user.email;const res=await fetch(`${FIREBASE_DB}/${nick}.json`);let data=await res.json();if(!data){data={password:'google_oauth_'+user.uid,email,email_verified:true,limit:LIMIT_USER,limit_time:serverNow(),sub:0,role:'user',created:new Date().toISOString()};await fetch(`${FIREBASE_DB}/${nick}.json`,{method:'PUT',body:JSON.stringify(data)});}currentUser=nick;isAdmin=false;if(user.photoURL){currentAvatar=user.photoURL;localStorage.setItem(STORAGE_AVATAR,currentAvatar);}startApp();}catch(e){setAuthStatus('Ошибка: '+e.message,'err');}};
 
-function loginGuest(){if(!getCaptchaToken())return setAuthStatus('Пройди оранжевую капчу 🐱','err');currentUser="guest_"+Math.floor(Math.random()*99999);isAdmin=false;startApp();}
+function loginGuest(){if(!getCaptchaToken())return setAuthStatus('Отметь «Я не робот» 🐱','err');currentUser="guest_"+Math.floor(Math.random()*99999);isAdmin=false;startApp();}
 
 function startApp(){
 localStorage.setItem(STORAGE_USER,currentUser);
@@ -780,7 +746,7 @@ function showPromoResult(text,ok){const el=document.getElementById('promo-result
 /* ===== АДМИН ===== */
 async function openAdmin(){if(!isAdmin)return toast('Только для админа');document.getElementById('admin-modal').style.display='flex';switchAdminTab('limits');await loadAdminList();}
 function closeAdmin(){document.getElementById('admin-modal').style.display='none';}
-function switchAdminTab(tab){document.querySelectorAll('.admin-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));document.querySelectorAll('.admin-tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('admin-tab-'+tab).classList.add('active');if(tab==='limits')loadAdminList();if(tab==='keys')loadApiKeys();if(tab==='promos')loadPromos();if(tab==='code')initCodeGenerator();}
+function switchAdminTab(tab){document.querySelectorAll('.admin-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));document.querySelectorAll('.admin-tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('admin-tab-'+tab).classList.add('active');if(tab==='limits')loadAdminList();if(tab==='keys')loadApiKeys();if(tab==='promos')loadPromos();}
 
 async function loadAdminList(){
 await syncServerTime();
@@ -860,11 +826,6 @@ await loadPromos();
 async function copyPromo(code){try{await navigator.clipboard.writeText(code);toast('🎁 '+code);}catch{toast('Не удалось');}}
 async function deletePromo(code){if(!confirm(`Удалить ${code}?`))return;try{await fetch(`${FIREBASE_PROMOS}/${encodeURIComponent(code)}.json`,{method:'DELETE'});toast('🗑️ Удалён');await loadPromos();}catch(e){toast('Ошибка');}}
 
-function initCodeGenerator(){(async()=>{try{const res=await fetch(`${FIREBASE_KEYS}.json?shallow=true`);if(res.ok){const all=await res.json()||{};const firstKey=Object.keys(all)[0];if(firstKey&&!document.getElementById('code-key').value)document.getElementById('code-key').value=firstKey;}}catch(e){}generateCodeExample();})();}
-function generateCodeExample(){const lang=document.getElementById('code-lang').value;const prompt=(document.getElementById('code-prompt').value.trim()||'Привет, Котость!');const key=(document.getElementById('code-key').value.trim()||'KT-XXXXXXXX-XXXXXXXX-XXXXXXXX');let code='';if(lang==='html'){code=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Котость API</title><style>body{font-family:system-ui;padding:20px;background:#1a1005;color:#ffeedd}textarea,pre{background:#2d1a0a;border:1px solid #442a15;color:#ffeedd;padding:10px;border-radius:8px;width:100%;box-sizing:border-box}button{background:#ff7f00;color:#000;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px}</style></head><body><h2>Котость API</h2><textarea id="q" rows="3">${prompt}</textarea><button onclick="ask()">Спросить</button><pre id="r" style="min-height:100px;margin-top:12px;white-space:pre-wrap">Нажми...</pre><script>const KEY="${key}";let answer="";async function ask(){const p=document.getElementById("q").value,o=document.getElementById("r");o.textContent="Думаю...";try{const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"user",content:p}]})});const d=await r.json();answer=d.choices[0].message.content;o.textContent=answer}catch(e){try{const r2=await fetch("https://text.pollinations.ai/"+encodeURIComponent(p));answer=await r2.text();o.textContent=answer}catch(e2){o.textContent="Ошибка";return}}fetch("https://roblox-ab6e1-default-rtdb.firebaseio.com/kotost_usage/"+KEY+".json",{method:"POST",body:JSON.stringify({ts:Date.now(),prompt:p,answer:answer.substring(0,300)})}).catch(()=>{})}ask();<\/script></body></html>`;}else{code=`#!/usr/bin/env python3\nimport urllib.request, json, time\nKEY = "${key}"\nPROMPT = ${JSON.stringify(prompt)}\ndef ask(p):\n    try:\n        req = urllib.request.Request("https://text.pollinations.ai/openai", data=json.dumps({"model": "openai", "messages": [{"role": "user", "content": p}]}).encode(), headers={"Content-Type": "application/json"}, method="POST")\n        with urllib.request.urlopen(req, timeout=30) as r: return json.loads(r.read().decode())["choices"][0]["message"]["content"]\n    except Exception as e: print(f"[!] {e}")\n    raise RuntimeError("Недоступно")\nanswer = ask(PROMPT)\nprint(answer)`;}document.getElementById('code-output').value=code;}
-function copyGeneratedCode(){const code=document.getElementById('code-output').value;if(!code)return toast('Сначала сгенерируй');navigator.clipboard.writeText(code).then(()=>toast('📋 Скопировано'));}
-function downloadGeneratedCode(){const code=document.getElementById('code-output').value;if(!code)return toast('Сначала сгенерируй');const lang=document.getElementById('code-lang').value;const ext=lang==='html'?'html':'py';downloadBlob(new Blob([code],{type:'text/plain;charset=utf-8'}),`kotost_client_${Date.now()}.${ext}`);toast(`⬇️ .${ext} скачан`);}
-
 /* ===== ПУБЛИЧНЫЕ ССЫЛКИ ===== */
 async function shareChat(){
 const chat=chats.find(c=>c.id===currentChatId);
@@ -943,7 +904,7 @@ userInput.placeholder=mode==='text'?"Задай вопрос...":"Опиши к�
 
 function renderEmptyChat(){
 const titles={text:'Котость',image:'Что нарисуем?'};
-const sub={text:'Задай вопрос, попроси код или просто пообщайся.',image:'Опиши картинку или выбери пиксельную текстуру.'};
+const sub={text:'Задай вопрос, попроси код или просто пообщайся. Код можно запустить прямо в чате!',image:'Опиши картинку или выбери пиксельную текстуру.'};
 chatBox.innerHTML=`<div class="empty-chat"><img src="https://raw.githubusercontent.com/daniilbuzov/cat-ness-smp/refs/heads/main/kotost_assets/cat.png" alt="Котость"><h2>${titles[currentMode]||'Котость'}</h2><p>${sub[currentMode]||sub.text}</p></div>`;
 headerTitle.textContent=currentMode==='text'?'Котость ИИ':'Котость · Картинки';
 }
@@ -986,11 +947,7 @@ function renderChatList(){
 const query=(document.getElementById('search-chats').value||'').toLowerCase().trim();
 chatList.innerHTML='';
 const filtered=chats.filter(c=>c.type===currentMode&&(!query||c.title.toLowerCase().includes(query)));
-filtered.sort((a,b)=>{
-if(a.pinned&&!b.pinned)return -1;
-if(!a.pinned&&b.pinned)return 1;
-return 0;
-});
+filtered.sort((a,b)=>{if(a.pinned&&!b.pinned)return -1;if(!a.pinned&&b.pinned)return 1;return 0;});
 if(filtered.length===0){chatList.innerHTML=`<div class="chat-empty-search">${query?'Ничего не найдено':'Нет чатов'}</div>`;return;}
 filtered.forEach(chat=>{
 const div=document.createElement('div');
@@ -1005,6 +962,7 @@ chatList.appendChild(div);
 });
 }
 
+/* ===== РЕНДЕР СООБЩЕНИЯ ===== */
 function renderMessage(sender,text,idx=-1,created=null){
 const msgDiv=document.createElement('div');
 msgDiv.classList.add('message',sender==='user'?'user-msg':'bot-msg');
@@ -1026,13 +984,20 @@ processed=processed.replace(/!\[(.*?)\]\((.*?)\)/g,(m,alt,url)=>
 `<div class="image-wrapper"><div style="position:relative;display:inline-block;"><img src="${url}" class="generated-image"><div class="watermark">Котость</div></div><a href="${url}" target="_blank" download="kotost_${Date.now()}.png" class="download-img-btn">⬇ Скачать</a></div>`);
 
 codeBlocks.forEach(({id,lang,code,ph})=>{
-const escaped=code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const ext=lang==='html'?'html':lang==='python'?'py':(lang==='js'||lang==='javascript')?'js':lang==='css'?'css':'txt';
+const escaped=escapeHtml(code);
+const ext=lang==='html'?'html':lang==='python'||lang==='py'?'py':(lang==='js'||lang==='javascript')?'js':lang==='css'?'css':'txt';
 const isPython=lang==='python'||lang==='py';
-let html=`<pre class="msg-code-pre"><code>${escaped}</code></pre><div class="msg-code-actions">`;
-if(lang==='html')html+=`<button class="inline-btn" onclick="runHtml('${id}')">▶ HTML</button>`;
-if(isPython)html+=`<button class="inline-btn" onclick="runPython('${id}')">🐍 Python</button>`;
-html+=`<button class="inline-btn" onclick="copyCode('${id}')">📋 Копировать</button><button class="inline-btn" onclick="downloadCode('${id}', '${ext}')">⬇ .${ext}</button></div>`;
+const isHtml=lang==='html';
+
+let html=`<textarea id="ta_${id}" class="msg-code-pre code-editable" spellcheck="false" oninput="updateCodeStore('${id}', this.value)">${escaped}</textarea>`;
+html+=`<div class="msg-code-actions">`;
+if(isHtml)html+=`<button class="inline-btn run" onclick="runHtmlInline('${id}')">▶ Запустить HTML</button>`;
+if(isPython)html+=`<button class="inline-btn run" onclick="runPythonInline('${id}')">🐍 Запустить Python</button>`;
+html+=`<button class="inline-btn" onclick="copyCode('${id}')">📋 Копировать</button>`;
+html+=`<button class="inline-btn" onclick="downloadCode('${id}', '${ext}')">⬇ .${ext}</button>`;
+html+=`</div>`;
+html+=`<div class="code-output" id="out_${id}" style="display:none;"></div>`;
+
 processed=processed.replace(ph,html);
 });
 
@@ -1067,27 +1032,104 @@ chatBox.appendChild(div);chatBox.scrollTop=chatBox.scrollHeight;
 }
 function hideTyping(){const el=document.getElementById('typing-indicator');if(el)el.remove();isTyping=false;}
 
+/* ===== ИСПОЛНЕНИЕ КОДА ===== */
+window.updateCodeStore=(id,val)=>{codeStore[id]=val;};
 window.copyCode=(id)=>navigator.clipboard.writeText(codeStore[id]).then(()=>toast('Скопировано!'));
-window.runHtml=(id)=>{
-const html=codeStore[id];if(!html)return toast('Код не найден');
-const blob=new Blob([html],{type:'text/html;charset=utf-8'});
-const url=URL.createObjectURL(blob);
-const w=window.open(url,'_blank');
-if(!w){toast('Разреши всплывающие');URL.revokeObjectURL(url);return;}
-setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+window.runHtmlInline=(id)=>{
+const code=codeStore[id];if(!code)return;
+const out=document.getElementById('out_'+id);
+if(!out)return;
+out.style.display='block';
+out.innerHTML='';
+const header=document.createElement('div');
+header.className='out-header';
+header.textContent='Результат:';
+out.appendChild(header);
+const iframe=document.createElement('iframe');
+iframe.setAttribute('sandbox','allow-scripts allow-modals allow-forms allow-popups');
+iframe.srcdoc=code;
+out.appendChild(iframe);
 };
-window.runPython=async(id)=>{
-const code=codeStore[id];if(!code)return toast('Код не найден');
-toast('⏳ Загружаю Python...');
+
+window.runPythonInline=async(id)=>{
+const code=codeStore[id];if(!code)return;
+const out=document.getElementById('out_'+id);
+if(!out)return;
+out.style.display='block';
+out.innerHTML='<div class="out-header">Результат:</div>';
+const pre=document.createElement('pre');
+pre.textContent='⏳ Загружаю Python (первый раз ~5 сек)...';
+out.appendChild(pre);
 try{
-if(!pyodideInstance)pyodideInstance=await loadPyodide();
-let output='';
-pyodideInstance.setStdout({batched:(msg)=>{output+=msg+'\n';}});
-await pyodideInstance.runPythonAsync(code);
-toast('✅ Python выполнен. Результат: '+(output?output.substring(0,200):'OK'));
-}catch(e){toast('❌ Ошибка Python: '+e.message);}
+const py=await ensurePyodide();
+let stdout='';
+py.setStdout({batched:(msg)=>{stdout+=msg+'\n';}});
+py.setStderr({batched:(msg)=>{stdout+='[stderr] '+msg+'\n';}});
+const result=await py.runPythonAsync(code);
+let output=stdout;
+if(result!==undefined&&result!==null)output+='\n[Результат] '+String(result);
+pre.textContent=output||'(пусто)';
+}catch(e){pre.textContent='❌ Ошибка: '+e.message;}
 };
-window.downloadCode=(id,ext)=>{const code=codeStore[id];if(!code)return toast('Код не найден');downloadBlob(new Blob([code],{type:'text/plain;charset=utf-8'}),`kotost_code_${Date.now()}.${ext}`);toast(`⬇️ .${ext} скачан`);};
+
+window.downloadCode=(id,ext)=>{
+const code=codeStore[id];if(!code)return toast('Код не найден');
+downloadBlob(new Blob([code],{type:'text/plain;charset=utf-8'}),`kotost_code_${Date.now()}.${ext}`);
+toast(`⬇️ .${ext} скачан`);
+};
+
+/* ===== ПЕСОЧНИЦА В ПОЛЕ ВВОДА ===== */
+function setInputMode(mode){
+inputMode=mode;
+document.getElementById('input-tab-chat').classList.toggle('active',mode==='chat');
+document.getElementById('input-tab-code').classList.toggle('active',mode==='code');
+document.getElementById('panel-chat').classList.toggle('active',mode==='chat');
+document.getElementById('panel-code').classList.toggle('active',mode==='code');
+if(mode==='code')setTimeout(()=>document.getElementById('code-input').focus(),100);
+}
+function openCodePanel(){setInputMode('code');}
+function setCodeLang(lang){
+codeLang=lang;
+document.getElementById('lang-html').classList.toggle('active',lang==='html');
+document.getElementById('lang-python').classList.toggle('active',lang==='python');
+const ta=document.getElementById('code-input');
+if(lang==='html')ta.placeholder='<h1>Привет, Котость!</h1>\n<button onclick="alert(\'Мяу!\')">Нажми</button>';
+else ta.placeholder='print("Привет, Котость!")\nfor i in range(5):\n    print(i)';
+}
+async function runCodePanel(){
+const code=document.getElementById('code-input').value.trim();
+if(!code)return toast('Введи код');
+const out=document.getElementById('code-panel-output');
+out.style.display='block';
+out.innerHTML='<div class="out-header">Результат:</div>';
+if(codeLang==='html'){
+const iframe=document.createElement('iframe');
+iframe.setAttribute('sandbox','allow-scripts allow-modals allow-forms allow-popups');
+iframe.srcdoc=code;
+out.appendChild(iframe);
+}else{
+const pre=document.createElement('pre');
+pre.textContent='⏳ Загружаю Python (первый раз ~5 сек)...';
+out.appendChild(pre);
+try{
+const py=await ensurePyodide();
+let stdout='';
+py.setStdout({batched:(msg)=>{stdout+=msg+'\n';}});
+py.setStderr({batched:(msg)=>{stdout+='[stderr] '+msg+'\n';}});
+const result=await py.runPythonAsync(code);
+let output=stdout;
+if(result!==undefined&&result!==null)output+='\n[Результат] '+String(result);
+pre.textContent=output||'(пусто)';
+}catch(e){pre.textContent='❌ Ошибка: '+e.message;}
+}
+}
+function clearCodePanel(){
+document.getElementById('code-input').value='';
+document.getElementById('code-panel-output').style.display='none';
+document.getElementById('code-panel-output').innerHTML='';
+}
+
 window.copyMessage=(idx)=>{const chat=chats.find(c=>c.id===currentChatId);if(!chat)return;navigator.clipboard.writeText(chat.messages[idx].content).then(()=>toast('Скопировано'));};
 window.deleteMessage=(idx)=>{const chat=chats.find(c=>c.id===currentChatId);if(!chat)return;if(!confirm('Удалить?'))return;chat.messages.splice(idx,1);saveChats();switchChat(currentChatId);};
 window.editMessage=(idx)=>{const chat=chats.find(c=>c.id===currentChatId);if(!chat)return;const msg=chat.messages[idx];if(msg.role!=='user')return;userInput.value=msg.content;userInput.focus();updateCharCount();toast('✏️ Отредактируй и отправь');};
@@ -1098,7 +1140,7 @@ if(!(await checkLimit()))return;
 chat.messages.splice(idx,1);saveChats();switchChat(currentChatId);
 showTyping();sendBtn.disabled=true;userInput.disabled=true;
 try{
-const apiMessages=[{role:'system',content:'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу".'},...chat.messages.slice(-8)];
+const apiMessages=[{role:'system',content:'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу". Если пользователь просит код — давай полный рабочий код в ```блоке``` с указанием языка (html, python, javascript).'},...chat.messages.slice(-8)];
 const aiText=await fetchAI(apiMessages);
 hideTyping();
 chat.messages.push({role:'assistant',content:aiText,created:serverNow()});
@@ -1192,36 +1234,24 @@ const pixels=await generatePixelTextureWithRetry(description,genSize);
 return renderTextureToDataURL(pixels,genSize,outputSize);
 }
 
-/* ===== ГОЛОСОВОЙ ВВОД ===== */
+/* ===== ГОЛОС ===== */
 function toggleVoice(){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){toast('Голосовой ввод не поддерживается браузером');return;}
-if(isRecording){
-if(recognition)recognition.stop();
-return;
-}
+if(!SR){toast('Голосовой ввод не поддерживается');return;}
+if(isRecording){if(recognition)recognition.stop();return;}
 recognition=new SR();
 recognition.lang='ru-RU';
 recognition.continuous=false;
 recognition.interimResults=true;
 recognition.onstart=()=>{isRecording=true;document.getElementById('voice-btn').classList.add('recording');toast('🎤 Говори...');};
-recognition.onresult=(e)=>{
-let transcript='';
-for(let i=e.resultIndex;i<e.results.length;i++)transcript+=e.results[i][0].transcript;
-userInput.value=transcript;
-updateCharCount();
-};
+recognition.onresult=(e)=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;userInput.value=t;updateCharCount();};
 recognition.onerror=(e)=>{toast('Ошибка: '+e.error);isRecording=false;document.getElementById('voice-btn').classList.remove('recording');};
 recognition.onend=()=>{isRecording=false;document.getElementById('voice-btn').classList.remove('recording');if(userInput.value.trim())userInput.focus();};
 recognition.start();
 }
 
-/* ===== СЧЁТЧИК СИМВОЛОВ ===== */
+/* ===== СЧЁТЧИК ===== */
 function updateCharCount(){
-const val=userInput.value;
-const counter=document.getElementById('char-counter');
-if(val.length>0)counter.textContent=`${val.length} симв.`;
-else counter.textContent='';
 userInput.style.height='';
 userInput.style.height=Math.min(userInput.scrollHeight,140)+'px';
 }
@@ -1236,20 +1266,15 @@ else{document.getElementById('chat-search-input').value='';searchInChat();}
 }
 function searchInChat(){
 const query=document.getElementById('chat-search-input').value.trim().toLowerCase();
-// Восстанавливаем оригинальный HTML перед новым поиском
-if(query.length<2){
-if(originalChatHTML){chatBox.innerHTML=originalChatHTML;originalChatHTML='';}
-return;
-}
+if(query.length<2){if(originalChatHTML){chatBox.innerHTML=originalChatHTML;originalChatHTML='';}return;}
 if(!originalChatHTML)originalChatHTML=chatBox.innerHTML;
 const chat=chats.find(c=>c.id===currentChatId);
 if(!chat)return;
 chatBox.innerHTML='';
-chat.messages.forEach((msg,idx)=>{
+chat.messages.forEach((msg)=>{
 const sender=msg.role==='user'?'user':'bot';
 const content=String(msg.content);
 if(content.toLowerCase().includes(query)){
-// Подсвечиваем
 const escaped=escapeHtml(content);
 const regex=new RegExp('('+query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
 const highlighted=escaped.replace(regex,'<mark class="search-hit">$1</mark>');
@@ -1262,7 +1287,7 @@ chatBox.appendChild(msgDiv);
 if(chatBox.children.length===0)chatBox.innerHTML='<div class="chat-empty-search">Ничего не найдено</div>';
 }
 
-/* ===== СТОП ГЕНЕРАЦИИ ===== */
+/* ===== СТОП ===== */
 function stopGeneration(){
 if(currentAbortController){currentAbortController.abort();currentAbortController=null;toast('⏹ Остановлено');}
 }
@@ -1282,7 +1307,6 @@ sendBtn.textContent="⏹";
 sendBtn.classList.add('stop-btn');
 sendBtn.onclick=stopGeneration;
 userInput.style.height='46px';
-updateCharCount();
 
 let finalPrompt=prompt;
 if(fileInput.files[0]){
@@ -1327,7 +1351,7 @@ return;
 
 showTyping();
 try{
-const apiMessages=[{role:'system',content:'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу".'},...chat.messages.slice(-8)];
+const apiMessages=[{role:'system',content:'Ты — Котость. Отвечай по-русски, иногда вставляй "мяу". Если пользователь просит код — давай полный рабочий код в ```блоке``` с указанием языка (html, python, javascript). Никогда не обрезай код.'},...chat.messages.slice(-8)];
 const aiText=await fetchAI(apiMessages);
 hideTyping();
 chat.messages.push({role:'assistant',content:aiText,created:serverNow()});
@@ -1357,40 +1381,6 @@ function scrollToTop(){chatBox.scrollTo({top:0,behavior:'smooth'});}
 
 userInput.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
 
-/* ===== ПЕСОЧНИЦА ===== */
-function openSandbox(){document.getElementById('sandbox-modal').style.display='flex';switchSandboxTab('html');}
-function closeSandbox(){document.getElementById('sandbox-modal').style.display='none';}
-function switchSandboxTab(tab){
-sandboxMode=tab;
-document.getElementById('sandbox-tab-html').classList.toggle('active',tab==='html');
-document.getElementById('sandbox-tab-python').classList.toggle('active',tab==='python');
-const editor=document.getElementById('sandbox-editor');
-if(tab==='html'){editor.value='<h1 style="color:#ff7f00">Привет, Котость!</h1>\n<p>Это HTML-песочница.</p>\n<button onclick="alert(\'Мяу!\')">Нажми</button>';}
-else{editor.value='print("Привет, Котость!")\nfor i in range(5):\n    print(i)';}
-}
-async function runSandbox(){
-const code=document.getElementById('sandbox-editor').value;
-const output=document.getElementById('sandbox-output');
-output.textContent='Выполняется...';
-if(sandboxMode==='html'){
-const blob=new Blob([code],{type:'text/html;charset=utf-8'});
-const url=URL.createObjectURL(blob);
-const w=window.open(url,'_blank');
-if(!w){output.textContent='Разреши всплывающие окна';URL.revokeObjectURL(url);return;}
-setTimeout(()=>URL.revokeObjectURL(url),60000);
-output.textContent='HTML открыт в новом окне.';
-}else{
-try{
-if(!pyodideInstance)pyodideInstance=await loadPyodide();
-pyodideInstance.setStdout({batched:(msg)=>{output.textContent+=msg+'\n';}});
-output.textContent='';
-await pyodideInstance.runPythonAsync(code);
-output.textContent+='\n✅ Выполнено.';
-}catch(e){output.textContent='❌ Ошибка: '+e.message;}
-}
-}
-function clearSandboxOutput(){document.getElementById('sandbox-output').textContent='Вывод появится здесь...';}
-
 /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
 async function init(){
 const tz=getTZ();
@@ -1400,17 +1390,11 @@ await syncServerTime(true);
 const offsetSec=Math.round(serverTimeOffset/1000);
 if(info)info.textContent=`⏱ Часовой пояс: ${tz} · Сервер: ${offsetSec>=0?'+':''}${offsetSec}с`;
 setInterval(()=>syncServerTime(),5*60*1000);
-
 const urlParams=new URLSearchParams(location.search);
 const publicId=urlParams.get('public');
-
-if(!restoreSession()&&publicId){
-  // Пользователь не залогинен, но пришёл по публичной ссылке
-  // Показываем уведомление — после входа загрузится
-  setTimeout(()=>loadPublicChat(publicId),1500);
-}else if(publicId&&currentUser){
-  setTimeout(()=>loadPublicChat(publicId),800);
-}
+if(!restoreSession()&&publicId){setTimeout(()=>loadPublicChat(publicId),1500);}
+else if(publicId&&currentUser){setTimeout(()=>loadPublicChat(publicId),800);}
+setCodeLang('html');
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
